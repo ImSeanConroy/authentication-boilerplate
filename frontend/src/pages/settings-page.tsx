@@ -37,7 +37,7 @@ const SettingsPage = () => {
   }
 
   return (
-    <div className="flex min-h-svh w-full items-center justify-center bg-accent p-3 sm:p-4 md:p-6">
+    <div className="flex min-h-svh w-full items-start justify-center bg-accent p-3 sm:p-4 md:p-6">
       <Card className="w-full max-w-2xl">
         <CardHeader className="space-y-1 pb-2">
           <div className="flex items-center justify-between gap-3">
@@ -67,7 +67,7 @@ const SettingsPage = () => {
               <TabsTrigger value="social">Linked accounts</TabsTrigger>
             </TabsList>
 
-            <TabsContent value="profile">
+            <TabsContent value="profile" className="min-h-80 md:min-h-96">
               <ProfileSettingsTab
                 user={{
                   name: session.user.name,
@@ -77,15 +77,21 @@ const SettingsPage = () => {
               />
             </TabsContent>
 
-            <TabsContent value="security">
-              <SecuritySettingsTab email={session.user.email} />
+            <TabsContent value="security" className="min-h-80 md:min-h-96">
+              <SecuritySettingsTab
+                email={session.user.email}
+                isTwoFactorEnabled={Boolean(
+                  (session.user as { twoFactorEnabled?: boolean }).twoFactorEnabled
+                )}
+                onStatusChanged={() => navigate(0)}
+              />
             </TabsContent>
 
-            <TabsContent value="sessions">
+            <TabsContent value="sessions" className="min-h-80 md:min-h-96">
               <SessionManagementTab currentSessionToken={session.session.token} />
             </TabsContent>
 
-            <TabsContent value="social">
+            <TabsContent value="social" className="min-h-80 md:min-h-96">
               <SocialAuthTab />
             </TabsContent>
           </Tabs>

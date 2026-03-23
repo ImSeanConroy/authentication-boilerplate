@@ -13,6 +13,8 @@ const AccountDeletion = () => {
 
       <BetterAuthButton
         requireAreYouSure
+        areYouSureTitle="Delete your account?"
+        areYouSureDescription="Your account and all associated data will be permanently deleted. This cannot be undone."
         variant="destructive"
         className="w-full"
         successMessage="Account deletion initiated. Please check your email to confirm."

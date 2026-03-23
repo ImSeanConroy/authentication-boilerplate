@@ -1,21 +1,21 @@
-"use client";
+"use client"
 
-import { Controller, useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import z from "zod";
+import { Controller, useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import z from "zod"
 import {
   Field,
   FieldContent,
   FieldError,
   FieldGroup,
   FieldLabel,
-} from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { Spinner } from "@/components/ui/spinner";
-import { authClient } from "@/lib/auth/auth-client";
-import { toFrontendUrl } from "@/lib/auth/auth-urls";
-import { toast } from "sonner";
+} from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
+import { Button } from "@/components/ui/button"
+import { Spinner } from "@/components/ui/spinner"
+import { authClient } from "@/lib/auth/auth-client"
+import { toFrontendUrl } from "@/lib/auth/auth-urls"
+import { toast } from "sonner"
 
 const registerFormSchema = z.object({
   name: z.string().min(3, { message: "A name is required" }),
@@ -30,11 +30,11 @@ const registerFormSchema = z.object({
     .regex(/[!@#$%^&*(),.?":{}|<>]/, {
       message: "Password must contain at least one special character",
     }),
-});
-type ValidationSchemaType = z.infer<typeof registerFormSchema>;
+})
+type ValidationSchemaType = z.infer<typeof registerFormSchema>
 
 interface RegisterFormProps {
-  onNeedsEmailVerification: (email: string) => void;
+  onNeedsEmailVerification: (email: string) => void
 }
 
 const RegisterForm = ({ onNeedsEmailVerification }: RegisterFormProps) => {
@@ -45,20 +45,20 @@ const RegisterForm = ({ onNeedsEmailVerification }: RegisterFormProps) => {
       email: "",
       password: "",
     },
-  });
+  })
 
   async function handleRegister(data: ValidationSchemaType) {
     const res = await authClient.signUp.email(
       { ...data, callbackURL: toFrontendUrl("/") },
       {
         onError: (error) => {
-          toast.error(error.error.message || "Failed to sign up");
+          toast.error(error.error.message || "Failed to sign up")
         },
-      },
-    );
+      }
+    )
 
     if (res.error == null && !res.data.user.emailVerified) {
-      onNeedsEmailVerification(data.email);
+      onNeedsEmailVerification(data.email)
     }
   }
 
@@ -69,7 +69,7 @@ const RegisterForm = ({ onNeedsEmailVerification }: RegisterFormProps) => {
           name="name"
           control={form.control}
           render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}  className="gap-2">
+            <Field data-invalid={fieldState.invalid} className="gap-2">
               <FieldLabel htmlFor="form-register-name">Name</FieldLabel>
               <FieldContent className="gap-2">
                 <Input
@@ -80,7 +80,9 @@ const RegisterForm = ({ onNeedsEmailVerification }: RegisterFormProps) => {
                   placeholder="Enter your full name"
                   disabled={form.formState.isSubmitting}
                 />
-                {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+                {fieldState.invalid && (
+                  <FieldError errors={[fieldState.error]} />
+                )}
               </FieldContent>
             </Field>
           )}
@@ -90,7 +92,7 @@ const RegisterForm = ({ onNeedsEmailVerification }: RegisterFormProps) => {
           name="email"
           control={form.control}
           render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}  className="gap-2">
+            <Field data-invalid={fieldState.invalid} className="gap-2">
               <FieldLabel htmlFor="form-register-email">Email</FieldLabel>
               <FieldContent className="gap-2">
                 <Input
@@ -102,7 +104,9 @@ const RegisterForm = ({ onNeedsEmailVerification }: RegisterFormProps) => {
                   placeholder="Enter your email address"
                   disabled={form.formState.isSubmitting}
                 />
-                {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+                {fieldState.invalid && (
+                  <FieldError errors={[fieldState.error]} />
+                )}
               </FieldContent>
             </Field>
           )}
@@ -112,7 +116,7 @@ const RegisterForm = ({ onNeedsEmailVerification }: RegisterFormProps) => {
           name="password"
           control={form.control}
           render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}  className="gap-2">
+            <Field data-invalid={fieldState.invalid} className="gap-2">
               <FieldLabel htmlFor="form-register-password">Password</FieldLabel>
               <FieldContent className="gap-2">
                 <Input
@@ -124,7 +128,9 @@ const RegisterForm = ({ onNeedsEmailVerification }: RegisterFormProps) => {
                   placeholder="Create a secure password"
                   disabled={form.formState.isSubmitting}
                 />
-                {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+                {fieldState.invalid && (
+                  <FieldError errors={[fieldState.error]} />
+                )}
               </FieldContent>
             </Field>
           )}
@@ -134,12 +140,12 @@ const RegisterForm = ({ onNeedsEmailVerification }: RegisterFormProps) => {
       <Button
         type="submit"
         disabled={form.formState.isSubmitting}
-        className="w-full cursor-pointer"
+        className="w-full"
       >
         {form.formState.isSubmitting && <Spinner />} Create account
       </Button>
     </form>
-  );
-};
+  )
+}
 
-export default RegisterForm;
+export default RegisterForm

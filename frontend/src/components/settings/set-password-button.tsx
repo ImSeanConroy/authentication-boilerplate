@@ -1,24 +1,51 @@
 "use client";
 
-import BetterAuthButton from "@/components/general/better-auth-button";
+import { ActionButton } from "@/components/general/action-button";
 import { authClient } from "@/lib/auth/auth-client";
 import { toFrontendUrl } from "@/lib/auth/auth-urls";
 
 const SetPasswordButton = ({ email }: { email: string }) => {
   return (
-    <BetterAuthButton
+    <ActionButton
       variant="outline"
       className="w-full"
-      successMessage="Password reset email sent"
-      action={() => {
-        return authClient.requestPasswordReset({
+      action={async () => {
+        const result = await authClient.requestPasswordReset({
           email,
           redirectTo: toFrontendUrl("/auth/reset-password"),
         });
+
+        if (result.error) {
+          return {
+            error: true,
+            message: result.error.message || "Failed to send password setup email",
+          };
+        }
+
+        const status =
+          "data" in result &&
+          result.data &&
+          typeof result.data === "object" &&
+          "status" in result.data
+            ? Boolean(result.data.status)
+            : true;
+
+        const message =
+          "data" in result &&
+          result.data &&
+          typeof result.data === "object" &&
+          "message" in result.data &&
+          typeof result.data.message === "string"
+            ? result.data.message
+            : status
+              ? "Password setup email sent"
+              : "Could not send password setup email";
+
+        return { error: !status, message };
       }}
     >
       Send password setup email
-    </BetterAuthButton>
+    </ActionButton>
   );
 };
 

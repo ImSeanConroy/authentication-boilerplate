@@ -4,6 +4,9 @@ import { drizzleAdapter } from "@better-auth/drizzle-adapter";
 import { passkey } from "@better-auth/passkey";
 import { db } from "../../db/db.js";
 import { config } from "../../common/config/app.config.js";
+import sendPasswordResetEmail from "../email/password-reset-email.js";
+import sendEmailVerificationEmail from "../email/email-verification-email.js";
+import sendDeleteAccountVerificationEmail from "../email/delete-account-email.js";
 
 const hasGoogleOAuth =
   !!config.GOOGLE_CLIENT_ID && !!config.GOOGLE_CLIENT_SECRET;
@@ -15,11 +18,22 @@ export const auth = betterAuth({
   secret: config.BETTER_AUTH_SECRET,
   trustedOrigins: config.TRUSTED_ORIGINS,
   user: {
+    changeEmail: {
+      enabled: true,
+      sendChangeEmailConfirmation: async ({ user, url, newEmail }) => {
+        await sendEmailVerificationEmail({
+          user: { ...user, email: newEmail },
+          url,
+        });
+      },
+    },
     deleteUser: {
       enabled: true,
       sendDeleteAccountVerification: async ({ user, url }) => {
-        // Development-friendly default sender; wire an email service for production.
-        console.log(`Delete account verification for ${user.email}: ${url}`);
+        await sendDeleteAccountVerificationEmail({
+          user,
+          url,
+        });
       },
     },
   },
@@ -27,16 +41,14 @@ export const auth = betterAuth({
     enabled: true,
     requireEmailVerification: true,
     sendResetPassword: async ({ user, url }) => {
-      // Development-friendly default sender; wire an email service for production.
-      console.log(`Password reset for ${user.email}: ${url}`);
+      await sendPasswordResetEmail({ user, url });
     },
   },
   emailVerification: {
     autoSignInAfterVerification: true,
     sendOnSignUp: true,
     sendVerificationEmail: async ({ user, url }) => {
-      // Development-friendly default sender; wire an email service for production.
-      console.log(`Verify email for ${user.email}: ${url}`);
+      await sendEmailVerificationEmail({ user, url });
     },
   },
   socialProviders: {

@@ -3,15 +3,23 @@
 import { useEffect, useState } from "react";
 import type { Account } from "better-auth";
 import { authClient } from "@/lib/auth/auth-client";
+import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import ChangePasswordForm from "@/components/settings/change-password-form";
 import SetPasswordButton from "@/components/settings/set-password-button";
+import TwoFactorAuthentication from "@/components/settings/two-factor-authentication";
 
 interface SecuritySettingsTabProps {
   email: string;
+  isTwoFactorEnabled: boolean;
+  onStatusChanged: () => void;
 }
 
-const SecuritySettingsTab = ({ email }: SecuritySettingsTabProps) => {
+const SecuritySettingsTab = ({
+  email,
+  isTwoFactorEnabled,
+  onStatusChanged,
+}: SecuritySettingsTabProps) => {
   const [isLoadingAccounts, setIsLoadingAccounts] = useState(true);
   const [hasPasswordAccount, setHasPasswordAccount] = useState(false);
 
@@ -51,30 +59,56 @@ const SecuritySettingsTab = ({ email }: SecuritySettingsTabProps) => {
     );
   }
 
-  return hasPasswordAccount ? (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-base">Change password</CardTitle>
-        <CardDescription>
-          Update your password for improved account security.
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <ChangePasswordForm />
-      </CardContent>
-    </Card>
-  ) : (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-base">Set password</CardTitle>
-        <CardDescription>
-          We will send a password setup email to your inbox.
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <SetPasswordButton email={email} />
-      </CardContent>
-    </Card>
+  return (
+    <div className="space-y-4">
+      {hasPasswordAccount ? (
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">Change password</CardTitle>
+            <CardDescription>
+              Update your password for improved account security.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <ChangePasswordForm />
+          </CardContent>
+        </Card>
+      ) : (
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">Set password</CardTitle>
+            <CardDescription>
+              We will send a password setup email to your inbox.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <SetPasswordButton email={email} />
+          </CardContent>
+        </Card>
+      )}
+
+      {hasPasswordAccount ? (
+        <Card>
+          <CardHeader>
+            <div className="flex items-center justify-between gap-3">
+              <CardTitle className="text-base">Two-factor authentication</CardTitle>
+              <Badge variant={isTwoFactorEnabled ? "default" : "secondary"}>
+                {isTwoFactorEnabled ? "Enabled" : "Disabled"}
+              </Badge>
+            </div>
+            <CardDescription>
+              Add an extra verification step to protect your account.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <TwoFactorAuthentication
+              isEnabled={isTwoFactorEnabled}
+              onStatusChanged={onStatusChanged}
+            />
+          </CardContent>
+        </Card>
+      ) : null}
+    </div>
   );
 };
 

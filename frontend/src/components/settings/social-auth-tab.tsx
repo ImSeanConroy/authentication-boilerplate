@@ -142,6 +142,7 @@ const SocialAuthTab = () => {
                       type="button"
                       size="sm"
                       variant="destructive"
+                      className="w-24 justify-center"
                       onClick={async () => {
                         const result = await unlinkSocialAccount(provider);
                         if (result.error) {
@@ -155,13 +156,16 @@ const SocialAuthTab = () => {
                       Unlink
                     </Button>
                   ) : (
-                    <Badge variant="outline">Only sign-in method</Badge>
+                    <Badge variant="outline" className="w-24 justify-center">
+                      Only sign-in method
+                    </Badge>
                   )
                 ) : (
                   <Button
                     type="button"
                     size="sm"
                     variant="outline"
+                    className="w-24 justify-center"
                     onClick={async () => {
                       const result = await linkSocialAccount(provider);
                       if (result.error) {

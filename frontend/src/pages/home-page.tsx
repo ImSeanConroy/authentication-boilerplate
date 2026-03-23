@@ -33,7 +33,7 @@ export default function Home() {
         </CardHeader>
         <CardContent className="space-y-3">
           <Button asChild className="w-full" variant="outline" size="lg">
-            <Link to={PROTECTED_ROUTES.SETTINGS}>Open settings</Link>
+            <Link to={PROTECTED_ROUTES.SETTINGS}>Settings</Link>
           </Button>
 
           <BetterAuthButton

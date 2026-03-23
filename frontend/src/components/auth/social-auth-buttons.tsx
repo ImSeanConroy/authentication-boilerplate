@@ -36,7 +36,7 @@ const SocialAuthButtons = () => {
         }}
       >
         <Icon />
-        {SUPPORTED_OAUTH_PROVIDER_DETAILS[provider].name}
+        Continue with {SUPPORTED_OAUTH_PROVIDER_DETAILS[provider].name}
       </ActionButton>
     )
   })

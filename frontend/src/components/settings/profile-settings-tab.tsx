@@ -11,9 +11,15 @@ import { Input } from "@/components/ui/input";
 import { Field, FieldContent, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Spinner } from "@/components/ui/spinner";
 import AccountDeletion from "@/components/settings/account-deletion";
+import { toFrontendUrl } from "@/lib/auth/auth-urls";
+import { PROTECTED_ROUTES } from "@/routes/common/route-paths";
 
 const profileSchema = z.object({
   name: z.string().min(2, { message: "Please enter your name" }),
+  email: z
+    .string()
+    .min(8, { message: "Please enter your email" })
+    .email({ message: "Please enter a valid email address" }),
 });
 
 type ProfileSchema = z.infer<typeof profileSchema>;
@@ -29,19 +35,48 @@ interface ProfileSettingsTabProps {
 const ProfileSettingsTab = ({ user, onSaved }: ProfileSettingsTabProps) => {
   const form = useForm<ProfileSchema>({
     resolver: zodResolver(profileSchema),
-    values: {
+    defaultValues: {
       name: user.name,
+      email: user.email,
     },
   });
 
   const saveProfile = async (values: ProfileSchema) => {
-    const result = await authClient.updateUser({ name: values.name });
-    if (result.error) {
-      toast.error(result.error.message || "Failed to update profile");
+    const promises = [
+      authClient.updateUser({
+        name: values.name,
+      }),
+    ];
+
+    if (values.email !== user.email) {
+      promises.push(
+        authClient.changeEmail({
+          newEmail: values.email,
+          callbackURL: toFrontendUrl(PROTECTED_ROUTES.SETTINGS),
+        })
+      );
+    }
+
+    const result = await Promise.all(promises);
+    const profileResult = result[0];
+    const emailResult = result[1] ?? { error: false };
+
+    if (profileResult.error) {
+      toast.error(profileResult.error.message || "Failed to update profile");
       return;
     }
 
-    toast.success("Profile updated");
+    if (emailResult.error) {
+      toast.error(emailResult.error.message || "Failed to change email");
+      return;
+    }
+
+    if (values.email !== user.email) {
+      toast.success("Verify your new email address to complete the change.");
+    } else {
+      toast.success("Profile updated successfully");
+    }
+
     onSaved();
   };
 
@@ -75,15 +110,29 @@ const ProfileSettingsTab = ({ user, onSaved }: ProfileSettingsTabProps) => {
                 )}
               />
 
-              <Field className="gap-2">
-                <FieldLabel htmlFor="settings-email">Email</FieldLabel>
-                <FieldContent className="gap-2">
-                  <Input id="settings-email" value={user.email} disabled />
-                </FieldContent>
-              </Field>
+              <Controller
+                name="email"
+                control={form.control}
+                render={({ field, fieldState }) => (
+                  <Field data-invalid={fieldState.invalid} className="gap-2">
+                    <FieldLabel htmlFor="settings-email">Email</FieldLabel>
+                    <FieldContent className="gap-2">
+                      <Input
+                        {...field}
+                        id="settings-email"
+                        type="email"
+                        placeholder="Enter your email"
+                        aria-invalid={fieldState.invalid}
+                        disabled={form.formState.isSubmitting}
+                      />
+                      {fieldState.invalid ? <FieldError errors={[fieldState.error]} /> : null}
+                    </FieldContent>
+                  </Field>
+                )}
+              />
             </FieldGroup>
 
-            <Button type="submit" disabled={form.formState.isSubmitting}>
+            <Button type="submit" disabled={form.formState.isSubmitting} className="w-full">
               {form.formState.isSubmitting && <Spinner />} Save profile
             </Button>
           </form>

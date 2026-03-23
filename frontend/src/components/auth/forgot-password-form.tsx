@@ -69,7 +69,7 @@ const ForgotPasswordForm = () => {
         </Field>
       </FieldGroup>
 
-      <Button type="submit" disabled={isSubmitting} className="w-full cursor-pointer">
+      <Button type="submit" disabled={isSubmitting} className="w-full">
         {isSubmitting && <Spinner />} Send reset link
       </Button>
     </form>

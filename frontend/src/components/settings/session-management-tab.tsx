@@ -84,6 +84,7 @@ const SessionManagementTab = ({ currentSessionToken }: SessionManagementTabProps
               <BetterAuthButton
                 variant="destructive"
                 size="sm"
+                className="w-40 justify-center"
                 action={async () => {
                   const result = await authClient.revokeOtherSessions();
 
@@ -156,6 +157,7 @@ const SessionCard = ({ session, isCurrentSession = false, onRevoked }: SessionCa
             <BetterAuthButton
               variant="destructive"
               size="sm"
+              className="w-24 justify-center"
               action={async () => {
                 const result = await authClient.revokeSession({ token: session.token });
 

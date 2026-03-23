@@ -124,7 +124,7 @@ const LoginForm = ({ onEmailNotVerified }: LoginFormProps) => {
       <Button
         type="submit"
         disabled={isSubmitting}
-        className="w-full cursor-pointer"
+        className="w-full"
       >
         {isSubmitting && <Spinner />} Log in
       </Button>

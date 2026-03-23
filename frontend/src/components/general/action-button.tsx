@@ -19,14 +19,17 @@ import { Spinner } from "../ui/spinner"
 export function ActionButton({
   action,
   requireAreYouSure = false,
-  areYouSureDescription = "This action cannot be undone.",
+  areYouSureTitle = "Are you absolutely sure?",
+  areYouSureDescription = "This action is permanent and cannot be undone.",
   ...props
 }: ComponentProps<typeof Button> & {
   action: () => Promise<{ error: boolean; message?: string }>
   requireAreYouSure?: boolean
+  areYouSureTitle?: ReactNode
   areYouSureDescription?: ReactNode
 }) {
   const [isLoading, startTransition] = useTransition()
+  const { className, ...buttonProps } = props
 
   function performAction() {
     startTransition(async () => {
@@ -43,19 +46,22 @@ export function ActionButton({
     return (
       <AlertDialog open={isLoading ? true : undefined}>
         <AlertDialogTrigger asChild>
-          <Button {...props} className="cursor-pointer" />
+          <Button
+            {...buttonProps}
+            className={className && className}
+          />
         </AlertDialogTrigger>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+            <AlertDialogTitle>{areYouSureTitle}</AlertDialogTitle>
             <AlertDialogDescription>
               {areYouSureDescription}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction disabled={isLoading} onClick={performAction}>
-              {isLoading ? <Spinner /> : <p>Yes</p>}
+            <AlertDialogAction variant="destructive" disabled={isLoading} onClick={performAction}>
+              {isLoading ? <Spinner /> : "Continue"}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -65,8 +71,9 @@ export function ActionButton({
 
   return (
     <Button
-      {...props}
-      disabled={props.disabled ?? isLoading}
+      {...buttonProps}
+      className={className}
+      disabled={buttonProps.disabled ?? isLoading}
       onClick={e => {
         performAction()
         props.onClick?.(e)
