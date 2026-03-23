@@ -27,7 +27,11 @@ const loginFormSchema = z.object({
 
 type ValidationSchemaType = z.infer<typeof loginFormSchema>
 
-const LoginForm = () => {
+interface LoginFormProps {
+  onEmailNotVerified: (email: string) => void
+}
+
+const LoginForm = ({ onEmailNotVerified }: LoginFormProps) => {
   const form = useForm<ValidationSchemaType>({
     resolver: zodResolver(loginFormSchema),
     defaultValues: {
@@ -43,6 +47,9 @@ const LoginForm = () => {
       { ...data, callbackURL: toFrontendUrl("/") },
       {
         onError: (error) => {
+          if (error.error.code === "EMAIL_NOT_VERIFIED") {
+            onEmailNotVerified(data.email)
+          }
           toast.error(error.error.message || "Failed to login")
         },
       }

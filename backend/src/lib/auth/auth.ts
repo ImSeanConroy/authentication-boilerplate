@@ -16,6 +16,15 @@ export const auth = betterAuth({
   trustedOrigins: config.TRUSTED_ORIGINS,
   emailAndPassword: {
     enabled: true,
+    requireEmailVerification: true,
+  },
+  emailVerification: {
+    autoSignInAfterVerification: true,
+    sendOnSignUp: true,
+    sendVerificationEmail: async ({ user, url }) => {
+      // Development-friendly default sender; wire an email service for production.
+      console.log(`Verify email for ${user.email}: ${url}`);
+    },
   },
   socialProviders: {
     ...(hasGoogleOAuth

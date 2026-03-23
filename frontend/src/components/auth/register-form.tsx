@@ -33,7 +33,11 @@ const registerFormSchema = z.object({
 });
 type ValidationSchemaType = z.infer<typeof registerFormSchema>;
 
-const RegisterForm = () => {
+interface RegisterFormProps {
+  onNeedsEmailVerification: (email: string) => void;
+}
+
+const RegisterForm = ({ onNeedsEmailVerification }: RegisterFormProps) => {
   const form = useForm<ValidationSchemaType>({
     resolver: zodResolver(registerFormSchema),
     defaultValues: {
@@ -44,7 +48,7 @@ const RegisterForm = () => {
   });
 
   async function handleRegister(data: ValidationSchemaType) {
-    await authClient.signUp.email(
+    const res = await authClient.signUp.email(
       { ...data, callbackURL: toFrontendUrl("/") },
       {
         onError: (error) => {
@@ -52,6 +56,10 @@ const RegisterForm = () => {
         },
       },
     );
+
+    if (res.error == null && !res.data.user.emailVerified) {
+      onNeedsEmailVerification(data.email);
+    }
   }
 
   return (

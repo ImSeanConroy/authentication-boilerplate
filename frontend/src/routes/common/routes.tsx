@@ -1,5 +1,6 @@
 import LoginPage from "@/pages/login-page";
 import RegisterPage from "@/pages/register-page";
+import EmailVerificationPage from "@/pages/email-verification-page";
 import HomePage from "@/pages/home-page";
 import SettingsPage from "../../pages/settings-page";
 
@@ -8,6 +9,7 @@ import { AUTH_ROUTES, PROTECTED_ROUTES } from "./route-paths";
 export const authenticationRoutePaths = [
   { path: AUTH_ROUTES.LOGIN, element: <LoginPage /> },
   { path: AUTH_ROUTES.REGISTER, element: <RegisterPage /> },
+  { path: AUTH_ROUTES.REQUEST_EMAIL, element: <EmailVerificationPage /> },
 ];
 
 export const protectedRoutePaths = [

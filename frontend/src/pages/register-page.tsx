@@ -2,10 +2,13 @@
 
 import RegisterForm from "../components/auth/register-form";
 import SocialAuthButtons from "../components/auth/social-auth-buttons";
+import { useNavigate } from "react-router-dom";
 import CardWrapper from "@/components/auth/card-wrapper";
 import { AUTH_ROUTES } from "@/routes/common/route-paths";
 
 const RegisterPage = () => {
+  const navigate = useNavigate();
+
   return (
     <div className="flex min-h-svh w-full items-center justify-center bg-accent p-3 sm:p-4 md:p-6">
       <CardWrapper
@@ -28,7 +31,11 @@ const RegisterPage = () => {
             </div>
           </div>
         </div>
-        <RegisterForm />
+        <RegisterForm
+          onNeedsEmailVerification={(email) => {
+            navigate(`${AUTH_ROUTES.REQUEST_EMAIL}?email=${encodeURIComponent(email)}`);
+          }}
+        />
       </CardWrapper>
     </div>
   );

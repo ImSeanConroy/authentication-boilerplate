@@ -6,6 +6,7 @@ import { Spinner } from "@/components/ui/spinner"
 const ProtectedRoute = () => {
   const { data: session, isPending: isLoading } = authClient.useSession()
   const isAuthenticated = session != null
+  const user = session?.user
 
   if (isLoading) {
     return <Spinner />
@@ -13,6 +14,10 @@ const ProtectedRoute = () => {
 
   if (!isAuthenticated) {
     return <Navigate to={AUTH_ROUTES.LOGIN} replace />
+  }
+
+  if (!user?.emailVerified) {
+    return <Navigate to={AUTH_ROUTES.REQUEST_EMAIL} replace />
   }
 
   return <Outlet />
