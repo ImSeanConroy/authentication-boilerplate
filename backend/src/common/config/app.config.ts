@@ -12,6 +12,10 @@ interface AppConfig {
   BETTER_AUTH_SECRET: string;
   DATABASE_URL: string;
   TRUSTED_ORIGINS: string[];
+  GOOGLE_CLIENT_ID?: string;
+  GOOGLE_CLIENT_SECRET?: string;
+  GITHUB_CLIENT_ID?: string;
+  GITHUB_CLIENT_SECRET?: string;
 }
 
 /**
@@ -29,6 +33,10 @@ const appConfig = (): AppConfig => ({
     .split(",")
     .map((origin) => origin.trim())
     .filter(Boolean),
+  GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID,
+  GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET,
+  GITHUB_CLIENT_ID: process.env.GITHUB_CLIENT_ID,
+  GITHUB_CLIENT_SECRET: process.env.GITHUB_CLIENT_SECRET,
 });
 
 export const config = appConfig();

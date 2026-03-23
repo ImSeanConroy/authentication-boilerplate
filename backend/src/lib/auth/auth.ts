@@ -5,12 +5,35 @@ import { passkey } from "@better-auth/passkey";
 import { db } from "../../db/db.js";
 import { config } from "../../common/config/app.config.js";
 
+const hasGoogleOAuth =
+  !!config.GOOGLE_CLIENT_ID && !!config.GOOGLE_CLIENT_SECRET;
+const hasGithubOAuth =
+  !!config.GITHUB_CLIENT_ID && !!config.GITHUB_CLIENT_SECRET;
+
 export const auth = betterAuth({
   baseURL: config.BETTER_AUTH_URL,
   secret: config.BETTER_AUTH_SECRET,
   trustedOrigins: config.TRUSTED_ORIGINS,
   emailAndPassword: {
     enabled: true,
+  },
+  socialProviders: {
+    ...(hasGoogleOAuth
+      ? {
+          google: {
+            clientId: config.GOOGLE_CLIENT_ID!,
+            clientSecret: config.GOOGLE_CLIENT_SECRET!,
+          },
+        }
+      : {}),
+    ...(hasGithubOAuth
+      ? {
+          github: {
+            clientId: config.GITHUB_CLIENT_ID!,
+            clientSecret: config.GITHUB_CLIENT_SECRET!,
+          },
+        }
+      : {}),
   },
   plugins: [twoFactor(), passkey()],
   database: drizzleAdapter(db, {

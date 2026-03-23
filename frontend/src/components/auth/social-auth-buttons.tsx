@@ -1,32 +1,43 @@
 "use client"
 
-import BetterAuthButton from "@/components/general/better-auth-button";
+import { ActionButton } from "@/components/general/action-button";
 import { authClient } from "@/lib/auth/auth-client";
 import { toFrontendUrl } from "@/lib/auth/auth-urls";
 import {
+  ENABLED_OAUTH_PROVIDERS,
   SUPPORTED_OAUTH_PROVIDER_DETAILS,
-  SUPPORTED_OAUTH_PROVIDERS,
 } from "@/lib/auth/o-auth-providers"
 
 const SocialAuthButtons = () => {
-  return SUPPORTED_OAUTH_PROVIDERS.map(provider => {
+  return ENABLED_OAUTH_PROVIDERS.map(provider => {
     const Icon = SUPPORTED_OAUTH_PROVIDER_DETAILS[provider].Icon
 
     return (
-      <BetterAuthButton
+      <ActionButton
         variant="outline"
+        className="w-full"
         key={provider}
-        successMessage={`sucessfully logged in with ${SUPPORTED_OAUTH_PROVIDER_DETAILS[provider].name}`}
-        action={() => {
-          return authClient.signIn.social({
+        action={async () => {
+          const result = await authClient.signIn.social({
             provider,
             callbackURL: toFrontendUrl("/"),
           })
+
+          if (result?.error) {
+            return {
+              error: true,
+              message: result.error.message || `Failed to sign in with ${provider}`,
+            }
+          }
+
+          return {
+            error: false,
+          }
         }}
       >
         <Icon />
         {SUPPORTED_OAUTH_PROVIDER_DETAILS[provider].name}
-      </BetterAuthButton>
+      </ActionButton>
     )
   })
 }

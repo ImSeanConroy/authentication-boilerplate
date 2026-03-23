@@ -2,7 +2,10 @@
 
 import BetterAuthButton from "@/components/general/better-auth-button"
 import { authClient } from "@/lib/auth/auth-client"
+import { Link } from "react-router-dom"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Button } from "@/components/ui/button"
+import { PROTECTED_ROUTES } from "@/routes/common/route-paths"
 
 export default function Home() {
   const { data: session, isPending: loading } = authClient.useSession()
@@ -29,6 +32,10 @@ export default function Home() {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
+          <Button asChild className="w-full" variant="outline" size="lg">
+            <Link to={PROTECTED_ROUTES.SETTINGS}>Open settings</Link>
+          </Button>
+
           <BetterAuthButton
             className="w-full"
             size="lg"
