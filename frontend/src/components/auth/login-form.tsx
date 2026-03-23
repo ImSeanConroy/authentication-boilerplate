@@ -16,6 +16,8 @@ import { Spinner } from "@/components/ui/spinner"
 import { authClient } from "@/lib/auth/auth-client"
 import { toFrontendUrl } from "@/lib/auth/auth-urls"
 import { toast } from "sonner"
+import { Link } from "react-router-dom"
+import { AUTH_ROUTES } from "@/routes/common/route-paths"
 
 const loginFormSchema = z.object({
   email: z
@@ -93,12 +95,12 @@ const LoginForm = ({ onEmailNotVerified }: LoginFormProps) => {
             <Field data-invalid={fieldState.invalid}  className="gap-2">
               <div className="flex items-center justify-between gap-2">
                 <FieldLabel htmlFor="form-login-password">Password</FieldLabel>
-                <a
-                  href="#"
+                <Link
+                  to={AUTH_ROUTES.FORGOT_PASSWORD}
                   className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
                 >
                   Forgot your password?
-                </a>
+                </Link>
               </div>
               <FieldContent className="gap-2">
                 <Input

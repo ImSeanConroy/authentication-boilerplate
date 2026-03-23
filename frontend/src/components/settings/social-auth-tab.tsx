@@ -12,6 +12,7 @@ import {
   type SupportedOAuthProvider,
 } from "@/lib/auth/o-auth-providers";
 import { PROTECTED_ROUTES } from "@/routes/common/route-paths";
+import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
@@ -23,6 +24,8 @@ const SocialAuthTab = () => {
     () => accounts.filter((account) => account.providerId !== "credential"),
     [accounts]
   );
+
+  const canRemoveAccount = accounts.length > 1;
 
   useEffect(() => {
     let mounted = true;
@@ -134,22 +137,26 @@ const SocialAuthTab = () => {
                 </div>
 
                 {linkedAccount ? (
-                  <Button
-                    type="button"
-                    size="sm"
-                    variant="destructive"
-                    onClick={async () => {
-                      const result = await unlinkSocialAccount(provider);
-                      if (result.error) {
-                        toast.error(result.message || "Failed to unlink account");
-                      } else {
-                        toast.success(result.message || "Account unlinked");
-                      }
-                    }}
-                  >
-                    <Trash2 />
-                    Unlink
-                  </Button>
+                  canRemoveAccount ? (
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="destructive"
+                      onClick={async () => {
+                        const result = await unlinkSocialAccount(provider);
+                        if (result.error) {
+                          toast.error(result.message || "Failed to unlink account");
+                        } else {
+                          toast.success(result.message || "Account unlinked");
+                        }
+                      }}
+                    >
+                      <Trash2 />
+                      Unlink
+                    </Button>
+                  ) : (
+                    <Badge variant="outline">Only sign-in method</Badge>
+                  )
                 ) : (
                   <Button
                     type="button"

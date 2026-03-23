@@ -14,9 +14,22 @@ export const auth = betterAuth({
   baseURL: config.BETTER_AUTH_URL,
   secret: config.BETTER_AUTH_SECRET,
   trustedOrigins: config.TRUSTED_ORIGINS,
+  user: {
+    deleteUser: {
+      enabled: true,
+      sendDeleteAccountVerification: async ({ user, url }) => {
+        // Development-friendly default sender; wire an email service for production.
+        console.log(`Delete account verification for ${user.email}: ${url}`);
+      },
+    },
+  },
   emailAndPassword: {
     enabled: true,
     requireEmailVerification: true,
+    sendResetPassword: async ({ user, url }) => {
+      // Development-friendly default sender; wire an email service for production.
+      console.log(`Password reset for ${user.email}: ${url}`);
+    },
   },
   emailVerification: {
     autoSignInAfterVerification: true,

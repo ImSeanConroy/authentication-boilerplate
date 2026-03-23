@@ -18,8 +18,8 @@ export const SUPPORTED_OAUTH_PROVIDER_DETAILS: Record<
   SupportedOAuthProvider,
   { name: string; Icon: ElementType<ComponentProps<"svg">> }
 > = {
-  google: { name: "Continue with Google", Icon: FcGoogle },
-  github: { name: "Continue with GitHub", Icon: FaGithub },
+  google: { name: "Google", Icon: FcGoogle },
+  github: { name: "GitHub", Icon: FaGithub },
 }
 
 export const ENABLED_OAUTH_PROVIDERS = SUPPORTED_OAUTH_PROVIDERS.filter(

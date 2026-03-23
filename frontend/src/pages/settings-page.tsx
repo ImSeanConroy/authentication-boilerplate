@@ -8,9 +8,10 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import ProfileSettingsTab from "@/components/settings/profile-settings-tab";
+import SecuritySettingsTab from "@/components/settings/security-settings-tab";
 import SocialAuthTab from "@/components/settings/social-auth-tab";
 
-type SettingsTab = "profile" | "social";
+type SettingsTab = "profile" | "security" | "social";
 
 const SettingsPage = () => {
   const navigate = useNavigate();
@@ -60,6 +61,7 @@ const SettingsPage = () => {
           >
             <TabsList>
               <TabsTrigger value="profile">Profile</TabsTrigger>
+              <TabsTrigger value="security">Security</TabsTrigger>
               <TabsTrigger value="social">Linked accounts</TabsTrigger>
             </TabsList>
 
@@ -71,6 +73,10 @@ const SettingsPage = () => {
                 }}
                 onSaved={() => navigate(0)}
               />
+            </TabsContent>
+
+            <TabsContent value="security">
+              <SecuritySettingsTab email={session.user.email} />
             </TabsContent>
 
             <TabsContent value="social">
