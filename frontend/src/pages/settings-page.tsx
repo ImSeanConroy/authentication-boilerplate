@@ -10,8 +10,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import ProfileSettingsTab from "@/components/settings/profile-settings-tab";
 import SecuritySettingsTab from "@/components/settings/security-settings-tab";
 import SocialAuthTab from "@/components/settings/social-auth-tab";
+import SessionManagementTab from "@/components/settings/session-management-tab";
 
-type SettingsTab = "profile" | "security" | "social";
+type SettingsTab = "profile" | "security" | "sessions" | "social";
 
 const SettingsPage = () => {
   const navigate = useNavigate();
@@ -50,7 +51,7 @@ const SettingsPage = () => {
               Back
             </Button>
           </div>
-          <CardDescription>Manage your profile and linked accounts.</CardDescription>
+          <CardDescription>Manage your profile, security, sessions, and linked accounts.</CardDescription>
         </CardHeader>
 
         <CardContent>
@@ -62,6 +63,7 @@ const SettingsPage = () => {
             <TabsList>
               <TabsTrigger value="profile">Profile</TabsTrigger>
               <TabsTrigger value="security">Security</TabsTrigger>
+              <TabsTrigger value="sessions">Sessions</TabsTrigger>
               <TabsTrigger value="social">Linked accounts</TabsTrigger>
             </TabsList>
 
@@ -77,6 +79,10 @@ const SettingsPage = () => {
 
             <TabsContent value="security">
               <SecuritySettingsTab email={session.user.email} />
+            </TabsContent>
+
+            <TabsContent value="sessions">
+              <SessionManagementTab currentSessionToken={session.session.token} />
             </TabsContent>
 
             <TabsContent value="social">
