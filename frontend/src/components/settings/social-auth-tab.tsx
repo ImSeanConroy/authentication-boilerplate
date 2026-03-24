@@ -156,8 +156,11 @@ const SocialAuthTab = () => {
                       Unlink
                     </Button>
                   ) : (
-                    <Badge variant="outline" className="w-24 justify-center">
-                      Only sign-in method
+                    <Badge
+                      variant="secondary"
+                      className="min-w-36 justify-center whitespace-nowrap px-2 py-1 text-xs"
+                    >
+                      Can't unlink your only sign-in method
                     </Badge>
                   )
                 ) : (

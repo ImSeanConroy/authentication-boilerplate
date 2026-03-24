@@ -5,7 +5,7 @@ export function App() {
   return (
     <>
       <AppRoutes />
-      <Sonner richColors position="top-right" />
+      <Sonner position="top-right" />
     </>
   )
 }

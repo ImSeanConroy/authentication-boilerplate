@@ -22,7 +22,7 @@ const sendPasswordResetEmail = ({ user, url }: SendPasswordResetEmailProps) => {
         <p>This link will expire in 24 hours.</p>
       </div>
     `,
-    text: `Hello ${user.name},\n\nYou requested to reset your password. Click this link to reset it: ${url}\n\nIf you didn't request this, please ignore this email.\n\nThis link will expire in 24 hours.`,
+    text: `Hello ${user.name},\n\nYou requested to reset your password. Click this link to reset it: ${url} \n\nIf you didn't request this, please ignore this email.\n\nThis link will expire in 24 hours.`,
   });
 };
 

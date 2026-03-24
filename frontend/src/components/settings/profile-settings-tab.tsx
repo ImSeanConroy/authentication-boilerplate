@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import z from "zod";
@@ -29,7 +30,7 @@ interface ProfileSettingsTabProps {
     name: string;
     email: string;
   };
-  onSaved: () => void;
+  onSaved: () => Promise<void> | void;
 }
 
 const ProfileSettingsTab = ({ user, onSaved }: ProfileSettingsTabProps) => {
@@ -40,6 +41,13 @@ const ProfileSettingsTab = ({ user, onSaved }: ProfileSettingsTabProps) => {
       email: user.email,
     },
   });
+
+  useEffect(() => {
+    form.reset({
+      name: user.name,
+      email: user.email,
+    });
+  }, [user.name, user.email, form]);
 
   const saveProfile = async (values: ProfileSchema) => {
     const promises = [
@@ -77,7 +85,7 @@ const ProfileSettingsTab = ({ user, onSaved }: ProfileSettingsTabProps) => {
       toast.success("Profile updated successfully");
     }
 
-    onSaved();
+    void onSaved();
   };
 
   return (

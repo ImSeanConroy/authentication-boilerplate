@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { authClient } from "@/lib/auth/auth-client";
 import { PROTECTED_ROUTES } from "@/routes/common/route-paths";
@@ -16,8 +16,16 @@ type SettingsTab = "profile" | "security" | "sessions" | "social";
 
 const SettingsPage = () => {
   const navigate = useNavigate();
-  const { data: session, isPending: loadingSession } = authClient.useSession();
+  const {
+    data: session,
+    isPending: loadingSession,
+    refetch: refetchSession,
+  } = authClient.useSession();
   const [activeTab, setActiveTab] = useState<SettingsTab>("profile");
+
+  useEffect(() => {
+    void refetchSession();
+  }, [refetchSession]);
 
   if (loadingSession) {
     return (
@@ -73,7 +81,9 @@ const SettingsPage = () => {
                   name: session.user.name,
                   email: session.user.email,
                 }}
-                onSaved={() => navigate(0)}
+                onSaved={async () => {
+                  await refetchSession();
+                }}
               />
             </TabsContent>
 

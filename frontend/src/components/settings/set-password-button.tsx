@@ -3,6 +3,7 @@
 import { ActionButton } from "@/components/general/action-button";
 import { authClient } from "@/lib/auth/auth-client";
 import { toFrontendUrl } from "@/lib/auth/auth-urls";
+import { AUTH_ROUTES } from "@/routes/common/route-paths";
 
 const SetPasswordButton = ({ email }: { email: string }) => {
   return (
@@ -12,7 +13,7 @@ const SetPasswordButton = ({ email }: { email: string }) => {
       action={async () => {
         const result = await authClient.requestPasswordReset({
           email,
-          redirectTo: toFrontendUrl("/auth/reset-password"),
+          redirectTo: toFrontendUrl(AUTH_ROUTES.SET_PASSWORD),
         });
 
         if (result.error) {

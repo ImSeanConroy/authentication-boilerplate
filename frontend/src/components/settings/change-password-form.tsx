@@ -9,12 +9,14 @@ import { Field, FieldContent, FieldError, FieldGroup, FieldLabel } from "@/compo
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
+import { Checkbox } from "../ui/checkbox";
 
 const changePasswordSchema = z.object({
   currentPassword: z.string().min(1, { message: "Current password is required" }),
   newPassword: z
     .string()
     .min(8, { message: "New password must be at least 8 characters long" }),
+  revokeOtherSessions: z.boolean(),
 });
 
 type ChangePasswordSchema = z.infer<typeof changePasswordSchema>;
@@ -25,6 +27,7 @@ const ChangePasswordForm = () => {
     defaultValues: {
       currentPassword: "",
       newPassword: "",
+      revokeOtherSessions: true,
     },
   });
 
@@ -35,7 +38,7 @@ const ChangePasswordForm = () => {
       {
         currentPassword: data.currentPassword,
         newPassword: data.newPassword,
-        revokeOtherSessions: true,
+        revokeOtherSessions: data.revokeOtherSessions,
       },
       {
         onError: (error) => {
@@ -87,6 +90,19 @@ const ChangePasswordForm = () => {
             )}
           </FieldContent>
         </Field>
+
+        <Field data-invalid={Boolean(form.formState.errors.revokeOtherSessions)} className="flex flex-row gap-3 items-center">
+          <FieldContent className="gap-2">
+            <Checkbox
+              id="revoke-sessions"
+              disabled={isSubmitting}
+              aria-invalid={Boolean(form.formState.errors.revokeOtherSessions)}
+              {...form.register("revokeOtherSessions")}
+            />
+          </FieldContent>
+          <FieldLabel htmlFor="revoke-sessions">Log out other sessions</FieldLabel>
+        </Field>
+
       </FieldGroup>
 
       <Button type="submit" disabled={isSubmitting} className="w-full">

@@ -1,12 +1,13 @@
 import { betterAuth } from "better-auth";
 import { twoFactor } from "better-auth/plugins";
 import { drizzleAdapter } from "@better-auth/drizzle-adapter";
-import { passkey } from "@better-auth/passkey";
 import { db } from "../../db/db.js";
 import { config } from "../../common/config/app.config.js";
 import sendPasswordResetEmail from "../email/password-reset-email.js";
 import sendEmailVerificationEmail from "../email/email-verification-email.js";
 import sendDeleteAccountVerificationEmail from "../email/delete-account-email.js";
+import sendChangeEmailConfirmationEmail from "../email/change-email-confirmation-email.js";
+import sendSetPasswordEmail from "../email/set-password-email.js";
 
 const hasGoogleOAuth =
   !!config.GOOGLE_CLIENT_ID && !!config.GOOGLE_CLIENT_SECRET;
@@ -21,8 +22,9 @@ export const auth = betterAuth({
     changeEmail: {
       enabled: true,
       sendChangeEmailConfirmation: async ({ user, url, newEmail }) => {
-        await sendEmailVerificationEmail({
-          user: { ...user, email: newEmail },
+        await sendChangeEmailConfirmationEmail({
+          user,
+          newEmail,
           url,
         });
       },
@@ -41,7 +43,11 @@ export const auth = betterAuth({
     enabled: true,
     requireEmailVerification: true,
     sendResetPassword: async ({ user, url }) => {
-      await sendPasswordResetEmail({ user, url });
+      if (url.includes("set-password")) {
+        await sendSetPasswordEmail({ user, url });
+      } else {
+        await sendPasswordResetEmail({ user, url });
+      }
     },
   },
   emailVerification: {
@@ -69,7 +75,7 @@ export const auth = betterAuth({
         }
       : {}),
   },
-  plugins: [twoFactor(), passkey()],
+  plugins: [twoFactor()],
   database: drizzleAdapter(db, {
     provider: "pg",
   }),

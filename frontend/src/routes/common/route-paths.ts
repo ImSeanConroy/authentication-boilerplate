@@ -4,6 +4,7 @@ export const AUTH_ROUTES = {
   TWO_FACTOR: "/auth/2fa",
   FORGOT_PASSWORD: "/auth/forgot-password",
   RESET_PASSWORD: "/auth/reset-password",
+  SET_PASSWORD: "/auth/set-password",
   REQUEST_EMAIL: "/auth/email-verification",
 } as const;
 

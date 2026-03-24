@@ -22,7 +22,7 @@ const sendEmailVerificationEmail = ({ user, url }: SendEmailVerificationEmailPro
         <p>This link will expire in 24 hours.</p>
       </div>
     `,
-    text: `Hello ${user.name},\n\nPlease verify your email address by clicking this link: ${url}\n\nIf you didn't create an account, please ignore this email.\n\nThis link will expire in 24 hours.`,
+    text: `Hello ${user.name},\n\nPlease verify your email address by clicking this link: ${url} \n\nIf you didn't create an account, please ignore this email.\n\nThis link will expire in 24 hours.`,
   });
 };
 

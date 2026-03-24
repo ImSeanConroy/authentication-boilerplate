@@ -25,7 +25,7 @@ const sendDeleteAccountVerificationEmail = ({
         <p>This link will expire in 24 hours.</p>
       </div>
     `,
-    text: `Hello ${user.name},\n\nPlease confirm account deletion by clicking this link: ${url}\n\nIf this wasn't you, ignore this email.\n\nThis link will expire in 24 hours.`,
+    text: `Hello ${user.name},\n\nPlease confirm account deletion by clicking this link: ${url} \n\nIf this wasn't you, ignore this email.\n\nThis link will expire in 24 hours.`,
   });
 };
 

@@ -28,7 +28,7 @@ const CardWrapper = ({
 }: CardWrapperProps) => {
   return (
     <Card className="w-full max-w-sm">
-      <CardHeader className="space-y-1 pb-1">
+      <CardHeader className="pb-1">
         <CardTitle className="text-lg">{headerTitle}</CardTitle>
         <CardDescription>{headerLabel}</CardDescription>
       </CardHeader>
