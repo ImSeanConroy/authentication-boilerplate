@@ -12,10 +12,12 @@ interface AppConfig {
   BETTER_AUTH_SECRET: string;
   DATABASE_URL: string;
   TRUSTED_ORIGINS: string[];
-  GOOGLE_CLIENT_ID?: string;
-  GOOGLE_CLIENT_SECRET?: string;
-  GITHUB_CLIENT_ID?: string;
-  GITHUB_CLIENT_SECRET?: string;
+  GOOGLE_CLIENT_ID: string;
+  GOOGLE_CLIENT_SECRET: string;
+  GITHUB_CLIENT_ID: string;
+  GITHUB_CLIENT_SECRET: string;
+  RESEND_API_KEY: string;
+  RESEND_FROM_EMAIL: string;
 }
 
 /**
@@ -33,10 +35,12 @@ const appConfig = (): AppConfig => ({
     .split(",")
     .map((origin) => origin.trim())
     .filter(Boolean),
-  GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID,
-  GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET,
-  GITHUB_CLIENT_ID: process.env.GITHUB_CLIENT_ID,
-  GITHUB_CLIENT_SECRET: process.env.GITHUB_CLIENT_SECRET,
+  GOOGLE_CLIENT_ID: getEnv("GOOGLE_CLIENT_ID"),
+  GOOGLE_CLIENT_SECRET: getEnv("GOOGLE_CLIENT_SECRET"),
+  GITHUB_CLIENT_ID: getEnv("GITHUB_CLIENT_ID"),
+  GITHUB_CLIENT_SECRET: getEnv("GITHUB_CLIENT_SECRET"),
+  RESEND_API_KEY: getEnv("RESEND_API_KEY"),
+  RESEND_FROM_EMAIL: getEnv("RESEND_FROM_EMAIL", "Your App <onboarding@resend.dev>"),
 });
 
 export const config = appConfig();
