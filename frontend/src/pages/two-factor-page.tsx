@@ -28,10 +28,11 @@ const TwoFactorPage = () => {
   }
 
   return (
-    <div className="mx-auto my-6 w-full max-w-md px-4">
+    <div className="flex min-h-svh w-full items-center justify-center bg-accent p-3 sm:p-4 md:p-6">
       <CardWrapper
         headerTitle="Two-factor authentication"
         headerLabel="Enter your authenticator code or a backup code to continue"
+        // imgUrl="/example.png"
       >
         <Tabs defaultValue="totp">
           <TabsList className="mb-6 grid w-full grid-cols-2">

@@ -16,6 +16,7 @@ interface CardWrapperProps {
   backButtonLabel?: string
   backButtonHref?: string
   backButtonLinkLabel?: string
+  imgUrl?: string
 }
 
 const CardWrapper = ({
@@ -25,16 +26,22 @@ const CardWrapper = ({
   backButtonLabel,
   backButtonHref,
   backButtonLinkLabel,
+  imgUrl,
 }: CardWrapperProps) => {
   return (
     <Card className="w-full max-w-sm">
       <CardHeader className="pb-1">
+        {imgUrl && (
+          <div className="relative mb-1 overflow-hidden rounded-lg">
+            <img src="/example.png" className="w-full" />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-5 bg-gradient-to-b from-transparent to-white" />
+          </div>
+        )}
+
         <CardTitle className="text-lg">{headerTitle}</CardTitle>
         <CardDescription>{headerLabel}</CardDescription>
       </CardHeader>
-      <CardContent className="space-y-3">
-        {children}
-      </CardContent>
+      <CardContent className="space-y-3">{children}</CardContent>
 
       {backButtonLabel && backButtonHref && backButtonLinkLabel && (
         <CardFooter className="justify-center pt-0">

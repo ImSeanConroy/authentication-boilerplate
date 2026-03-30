@@ -19,6 +19,7 @@ const EmailVerificationPage = () => {
         <CardWrapper
           headerTitle="Email required"
           headerLabel="Please login or register first to verify your email."
+          // imgUrl="/example.png"
         >
           <Button className="w-full" asChild>
             <Link to={AUTH_ROUTES.LOGIN}>Go to login</Link>

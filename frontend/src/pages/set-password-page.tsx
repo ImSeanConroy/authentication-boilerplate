@@ -75,6 +75,7 @@ const SetPasswordPage = () => {
         <CardWrapper
           headerTitle="Invalid set password link"
           headerLabel="This set password link is invalid or has expired."
+          // imgUrl="/example.png"
         >
           <Button className="w-full" asChild>
             <Link to={AUTH_ROUTES.LOGIN}>Back to login</Link>

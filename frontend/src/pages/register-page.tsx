@@ -17,6 +17,7 @@ const RegisterPage = () => {
         backButtonLabel="Already have an account?"
         backButtonLinkLabel="Log in"
         backButtonHref={AUTH_ROUTES.LOGIN}
+        // imgUrl="/example.png"
       >
         <div className="flex flex-col gap-3">
           <SocialAuthButtons />

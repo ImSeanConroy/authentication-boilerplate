@@ -68,6 +68,7 @@ const ResetPasswordPage = () => {
         <CardWrapper
           headerTitle="Invalid reset link"
           headerLabel="This password reset link is invalid or has expired."
+          // imgUrl="/example.png"
         >
           <Button className="w-full" asChild>
             <Link to={AUTH_ROUTES.LOGIN}>Back to login</Link>

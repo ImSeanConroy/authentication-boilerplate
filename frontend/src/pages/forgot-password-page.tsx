@@ -13,6 +13,7 @@ const ForgotPasswordPage = () => {
         backButtonLabel="Remembered your password?"
         backButtonLinkLabel="Back to login"
         backButtonHref={AUTH_ROUTES.LOGIN}
+        // imgUrl="/example.png"
       >
         <ForgotPasswordForm />
       </CardWrapper>
