@@ -11,10 +11,17 @@ import { auth } from "./lib/auth/auth.js";
 import { asyncHandler } from "./middleware/async-handler.middleware.js";
 import { errorHandler } from "./middleware/error-handler.middleware.js";
 import protectedRoutes from "./routes/protected.route.js";
+import { logger } from "./common/config/logger.config.js";
 
 const app = express();
 const BASE_PATH = config.BASE_PATH;
 const trustedOrigins = config.TRUSTED_ORIGINS;
+
+logger.info("Starting application", {
+  context: "Application",
+  environment: config.NODE_ENV,
+  port: config.PORT,
+});
 
 // ---------------------------
 // Middleware
@@ -32,7 +39,6 @@ app.all(`${BASE_PATH}/auth/*splat`, toNodeHandler(auth));
 // Parse JSON and URL-encoded bodies for all other routes
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-
 
 // ---------------------------
 // Routes
@@ -57,6 +63,10 @@ app.use(errorHandler);
 // Server startup
 // ---------------------------
 
-app.listen(config.PORT, () => {
-  console.log(`Server listening on port ${config.PORT} in ${config.NODE_ENV} environment`);
+app.listen(config.PORT, async () => {
+  logger.info("Server listening", {
+    context: "Application",
+    environment: config.NODE_ENV,
+    port: config.PORT,
+  });
 });

@@ -1,6 +1,11 @@
 import { Resend } from "resend";
 import { config } from "../../common/config/app.config.js";
 
+import { AppError } from "../../utils/app-error.js";
+
+import { ErrorCodeEnum } from "../../common/enums/error-code.enum.js";
+import { HTTPSTATUS } from "../../common/config/http.config.js";
+
 interface SendEmailProps {
   to: string;
   subject: string;
@@ -12,7 +17,6 @@ const resend = new Resend(config.RESEND_API_KEY);
 
 const sendEmail = async ({ to, subject, html, text }: SendEmailProps) => {
   const from = config.RESEND_FROM_EMAIL;
-  // console.log("[email]", { from, to, subject, html, text });
   try {
     const response = await resend.emails.send({
       from,
@@ -23,8 +27,11 @@ const sendEmail = async ({ to, subject, html, text }: SendEmailProps) => {
     });
     return response;
   } catch (error) {
-    console.error("[email error]", error);
-    throw error;
+    throw new AppError(
+      "Failed to send email.",
+      HTTPSTATUS.INTERNAL_SERVER_ERROR,
+      ErrorCodeEnum.EMAIL_SEND_FAILED,
+    );
   }
 };
 

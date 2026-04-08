@@ -8,7 +8,6 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 import { authClient } from "@/lib/auth/auth-client"
 import { useEffect, useState } from "react"
 import { type Subscription } from "@better-auth/stripe"
@@ -134,12 +133,36 @@ export default function SubscriptionsTab() {
     }
   }
 
+  async function handleRestoreSubscription(): Promise<{
+    error: { message?: string } | null
+  }> {
+    if (!session?.user.id || !activeSubscription?.stripeSubscriptionId) {
+      return { error: { message: "No subscription to restore" } }
+    }
+    setLoading(true)
+    const res = await authClient.subscription.restore({
+      subscriptionId: activeSubscription.stripeSubscriptionId,
+    })
+    setLoading(false)
+    if (res.error) {
+      toast.error(res.error.message || "Failed to restart subscription")
+      return { error: res.error }
+    } else {
+      toast.success("Subscription restart initiated")
+      // Refresh subscriptions
+      const result = await authClient.subscription.list({
+        query: { referenceId: session.user.id },
+      })
+      setSubscriptions(result.data || [])
+      return { error: null }
+    }
+  }
+
   // Example plan features, replace with real features if available
   const PLAN_FEATURES = [
     { key: "projects", label: "Projects" },
     { key: "users", label: "Users" },
     { key: "storage", label: "Storage" },
-    { key: "support", label: "Support" },
   ]
 
   return (
@@ -163,9 +186,9 @@ export default function SubscriptionsTab() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
+          <div className="flex items-center justify-between gap-3 rounded-md border p-3">
             <div className="flex flex-col gap-1">
-              <span className="text-base font-medium capitalize">
+              <span className="text-md font-medium capitalize">
                 {activeSubscription?.plan
                   ? `${activeSubscription.plan} Plan`
                   : "No Plan"}
@@ -192,47 +215,16 @@ export default function SubscriptionsTab() {
                   </>
                 )}
               </span>
-              {activeSubscription?.cancelAt && (
-                <Badge variant="destructive" className="mt-2 px-2 py-1 text-xs">
-                  Your subscription will end at the end of this period.
-                </Badge>
-              )}
             </div>
             <div className="mt-2 flex gap-2 md:mt-0">
               <BetterAuthButton
-                variant="outline"
+                variant="default"
                 action={handleBillingPortal}
                 disabled={loading}
                 successMessage="Opening billing portal."
               >
                 Manage Billing
               </BetterAuthButton>
-              {activeSubscription &&
-                activePlan &&
-                (activeSubscription.cancelAt ||
-                activeSubscription.cancelAtPeriodEnd ? (
-                  <BetterAuthButton
-                    variant="default"
-                    action={() =>
-                      handleSubscriptionChange(activeSubscription.plan)
-                    }
-                    successMessage="Subscription restart initiated"
-                    disabled={loading}
-                  >
-                    Restart Subscription
-                  </BetterAuthButton>
-                ) : (
-                  <BetterAuthButton
-                    variant="destructive"
-                    action={() =>
-                      handleCancelSubscription(activeSubscription.plan)
-                    }
-                    successMessage="Subscription cancellation initiated"
-                    disabled={!!activeSubscription.cancelAt || loading}
-                  >
-                    Cancel Subscription
-                  </BetterAuthButton>
-                ))}
             </div>
           </div>
         </CardContent>
@@ -262,7 +254,7 @@ export default function SubscriptionsTab() {
               return (
                 <Card
                   key={plan.name}
-                  className={`relative rounded-md border-none ${isCurrent ? "ring-2 ring-primary" : ""}`}
+                  className={`relative rounded-md border-none`}
                   size="sm"
                 >
                   <CardHeader>
@@ -289,23 +281,55 @@ export default function SubscriptionsTab() {
                     <ul className="mb-4 space-y-1 text-sm text-muted-foreground">
                       {PLAN_FEATURES.map((feature) => (
                         <li key={feature.key}>
-                          <span className="font-medium text-foreground">
+                          <span className="text-xs text-muted-foreground">
                             {feature.label}:
                           </span>{" "}
                           {feature.key in plan.limits
-                            ? plan.limits[feature.key as keyof typeof plan.limits]
+                            ? plan.limits[
+                                feature.key as keyof typeof plan.limits
+                              ]
                             : "-"}
                         </li>
                       ))}
                     </ul>
                     {isCurrent ? (
-                      <Button disabled variant="outline" className="w-full">
-                        Current Plan
-                      </Button>
+                      <>
+                        {activeSubscription &&
+                          activePlan &&
+                          (activeSubscription.cancelAt ||
+                          activeSubscription.cancelAtPeriodEnd ? (
+                            <BetterAuthButton
+                              variant="default"
+                              className="w-full"
+                              action={handleRestoreSubscription}
+                              successMessage="Subscription restart initiated"
+                              disabled={loading}
+                            >
+                              Restart Subscription
+                            </BetterAuthButton>
+                          ) : (
+                            <BetterAuthButton
+                              variant="destructive"
+                              className="w-full"
+                              action={() =>
+                                handleCancelSubscription(
+                                  activeSubscription.plan
+                                )
+                              }
+                              successMessage="Subscription cancellation initiated"
+                              disabled={
+                                !!activeSubscription.cancelAt || loading
+                              }
+                            >
+                              Cancel Subscription
+                            </BetterAuthButton>
+                          ))}
+                      </>
                     ) : (
                       <BetterAuthButton
                         action={() => handleSubscriptionChange(plan.name)}
                         className="w-full"
+                        variant="default"
                         successMessage={
                           activeSubscription == null
                             ? "Subscription started."

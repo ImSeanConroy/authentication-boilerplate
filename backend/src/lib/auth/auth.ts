@@ -11,6 +11,7 @@ import sendEmailVerificationEmail from "../email/email-verification-email.js";
 import sendDeleteAccountVerificationEmail from "../email/delete-account-email.js";
 import sendChangeEmailConfirmationEmail from "../email/change-email-confirmation-email.js";
 import sendSetPasswordEmail from "../email/set-password-email.js";
+import { logger } from "../../common/config/logger.config.js";
 
 const hasGoogleOAuth =
   !!config.GOOGLE_CLIENT_ID && !!config.GOOGLE_CLIENT_SECRET;
@@ -36,20 +37,15 @@ export const auth = betterAuth({
     changeEmail: {
       enabled: true,
       sendChangeEmailConfirmation: async ({ user, url, newEmail }) => {
-        await sendChangeEmailConfirmationEmail({
-          user,
-          newEmail,
-          url,
-        });
+        logger.info(`Change email requested for user ${user.email} to ${newEmail}`);
+        await sendChangeEmailConfirmationEmail({ user, newEmail, url });
       },
     },
     deleteUser: {
       enabled: true,
       sendDeleteAccountVerification: async ({ user, url }) => {
-        await sendDeleteAccountVerificationEmail({
-          user,
-          url,
-        });
+        logger.info(`Delete account requested for user ${user.email}`);
+        await sendDeleteAccountVerificationEmail({ user, url });
       },
     },
   },
@@ -58,8 +54,10 @@ export const auth = betterAuth({
     requireEmailVerification: true,
     sendResetPassword: async ({ user, url }) => {
       if (url.includes("set-password")) {
+        logger.info(`Set password requested for user ${user.email}`);
         await sendSetPasswordEmail({ user, url });
       } else {
+        logger.info(`Password reset requested for user ${user.email}`);
         await sendPasswordResetEmail({ user, url });
       }
     },
@@ -68,6 +66,7 @@ export const auth = betterAuth({
     autoSignInAfterVerification: true,
     sendOnSignUp: true,
     sendVerificationEmail: async ({ user, url }) => {
+      logger.info(`Sign up verification email sent to ${user.email}`);
       await sendEmailVerificationEmail({ user, url });
     },
   },
@@ -112,4 +111,18 @@ export const auth = betterAuth({
   database: drizzleAdapter(db, {
     provider: "pg",
   }),
+  logger: {
+    disabled: false,
+    disableColors: false,
+    level: config.LOG_LEVEL,
+    log: (level, message, ...args) => {
+      logger.log({
+        level,
+        message,
+        metadata: args,
+        timestamp: new Date().toISOString(),
+        service: "better-auth",
+      });
+    },
+  },
 });
