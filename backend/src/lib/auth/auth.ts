@@ -25,9 +25,15 @@ const hasStripe =
   !!config.STRIPE_BASIC_PRICE_ID &&
   !!config.STRIPE_PRO_PRICE_ID;
 
-const stripeClient = new Stripe(stripeSecretKey!, {
-  apiVersion: "2026-02-25.clover",
-});
+const stripeClient = hasStripe
+  ? new Stripe(stripeSecretKey, { apiVersion: "2026-02-25.clover" })
+  : null;
+
+if (hasStripe) {
+  logger.info("Stripe plugin enabled", { context: "Auth" });
+} else {
+  logger.warn("Stripe plugin disabled — missing environment variables", { context: "Auth" });
+}
 
 export const auth = betterAuth({
   baseURL: config.BETTER_AUTH_URL,
@@ -90,7 +96,7 @@ export const auth = betterAuth({
   },
   plugins: [
     twoFactor(),
-    ...(hasStripe
+    ...(hasStripe && stripeClient
       ? [
           stripe({
             stripeClient,

@@ -2,13 +2,15 @@ export const STRIPE_PLANS = [
   {
     name: "basic",
     limits: {
-      projects: 10,
+      projects: 5,
+      storage: 10,
     },
   },
   {
     name: "pro",
     limits: {
-      projects: 50,
+      projects: 20,
+      storage: 50,
     },
   },
 ] as const

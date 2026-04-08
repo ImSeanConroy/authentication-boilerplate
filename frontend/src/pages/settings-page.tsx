@@ -13,6 +13,13 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import {
+  CreditCard,
+  Link,
+  Monitor,
+  Shield,
+  User,
+} from "lucide-react"
 import ProfileSettingsTab from "@/components/settings/profile-settings-tab"
 import SecuritySettingsTab from "@/components/settings/security-settings-tab"
 import SocialAuthTab from "@/components/settings/social-auth-tab"
@@ -27,6 +34,14 @@ const isSettingsTab = (value: string | null): value is SettingsTab =>
   value === "sessions" ||
   value === "social" ||
   value === "billing"
+
+const SETTINGS_TABS: { value: SettingsTab; label: string; icon: React.ElementType }[] = [
+  { value: "profile", label: "Profile", icon: User },
+  { value: "security", label: "Security", icon: Shield },
+  { value: "sessions", label: "Sessions", icon: Monitor },
+  { value: "social", label: "Linked", icon: Link },
+  { value: "billing", label: "Billing", icon: CreditCard },
+]
 
 const SettingsPage = () => {
   const navigate = useNavigate()
@@ -98,12 +113,13 @@ const SettingsPage = () => {
             }}
             className="space-y-4"
           >
-            <TabsList>
-              <TabsTrigger value="profile">Profile</TabsTrigger>
-              <TabsTrigger value="security">Security</TabsTrigger>
-              <TabsTrigger value="sessions">Sessions</TabsTrigger>
-              <TabsTrigger value="social">Linked accounts</TabsTrigger>
-              <TabsTrigger value="billing">Billing</TabsTrigger>
+            <TabsList className="w-full">
+              {SETTINGS_TABS.map(({ value, label, icon: Icon }) => (
+                <TabsTrigger key={value} value={value} className="gap-1.5">
+                  <Icon className="hidden size-3.5 sm:block" />
+                  <span>{label}</span>
+                </TabsTrigger>
+              ))}
             </TabsList>
 
             <TabsContent value="profile" className="min-h-80 md:min-h-96">
