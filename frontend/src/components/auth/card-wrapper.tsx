@@ -33,8 +33,8 @@ const CardWrapper = ({
       <CardHeader className="pb-1">
         {imgUrl && (
           <div className="relative mb-1 overflow-hidden rounded-lg">
-            <img src="/example.png" className="w-full" />
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-5 bg-gradient-to-b from-transparent to-white" />
+            <img src="/example.png" alt="" className="w-full" />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-5 bg-linear-to-b from-transparent to-white" />
           </div>
         )}
 

@@ -1,9 +1,9 @@
 "use client";
 
-import { ActionButton } from "@/components/general/action-button";
+import { AUTH_ROUTES } from "@/routes/common/route-paths";
 import { authClient } from "@/lib/auth/auth-client";
 import { toFrontendUrl } from "@/lib/auth/auth-urls";
-import { AUTH_ROUTES } from "@/routes/common/route-paths";
+import { ActionButton } from "@/components/general/action-button";
 
 const SetPasswordButton = ({ email }: { email: string }) => {
   return (

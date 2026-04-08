@@ -7,7 +7,6 @@ const ProtectedRoute = () => {
   const { data: session, isPending: isLoading } = authClient.useSession()
   const isAuthenticated = session != null
   const user = session?.user
-
   if (isLoading) {
     return <Spinner />
   }

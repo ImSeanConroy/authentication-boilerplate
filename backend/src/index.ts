@@ -2,8 +2,8 @@ import dotenv from "dotenv";
 dotenv.config();
 
 import express, { NextFunction, Request, Response } from "express";
-import cors from "cors";
 import { toNodeHandler } from "better-auth/node";
+import cors from "cors";
 
 import { config } from "./common/config/app.config.js";
 import { HTTPSTATUS } from "./common/config/http.config.js";
@@ -20,10 +20,6 @@ const trustedOrigins = config.TRUSTED_ORIGINS;
 // Middleware
 // ---------------------------
 
-// Parse JSON and URL-encoded bodies
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
-
 app.use(
   cors({
     origin: trustedOrigins,
@@ -31,12 +27,17 @@ app.use(
   }),
 );
 
+app.all(`${BASE_PATH}/auth/*splat`, toNodeHandler(auth));
+
+// Parse JSON and URL-encoded bodies for all other routes
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+
 // ---------------------------
 // Routes
 // ---------------------------
 
-const authHandler = toNodeHandler(auth);
-app.use(`${BASE_PATH}/auth`, authHandler);
 app.use(`${BASE_PATH}/protected`, protectedRoutes);
 
 // Health check endpoint

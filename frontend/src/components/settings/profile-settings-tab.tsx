@@ -1,19 +1,32 @@
-"use client";
+"use client"
 
-import { useEffect } from "react";
-import { Controller, useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import z from "zod";
-import { toast } from "sonner";
-import { authClient } from "@/lib/auth/auth-client";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Field, FieldContent, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
-import { Spinner } from "@/components/ui/spinner";
-import AccountDeletion from "@/components/settings/account-deletion";
-import { toFrontendUrl } from "@/lib/auth/auth-urls";
-import { PROTECTED_ROUTES } from "@/routes/common/route-paths";
+import z from "zod"
+import { useEffect } from "react"
+import { Controller, useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { toast } from "sonner"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import {
+  Field,
+  FieldContent,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/ui/field"
+import { Spinner } from "@/components/ui/spinner"
+
+import { PROTECTED_ROUTES } from "@/routes/common/route-paths"
+import { authClient } from "@/lib/auth/auth-client"
+import { toFrontendUrl } from "@/lib/auth/auth-urls"
+import AccountDeletion from "@/components/settings/account-deletion"
 
 const profileSchema = z.object({
   name: z.string().min(2, { message: "Please enter your name" }),
@@ -21,16 +34,16 @@ const profileSchema = z.object({
     .string()
     .min(8, { message: "Please enter your email" })
     .email({ message: "Please enter a valid email address" }),
-});
+})
 
-type ProfileSchema = z.infer<typeof profileSchema>;
+type ProfileSchema = z.infer<typeof profileSchema>
 
 interface ProfileSettingsTabProps {
   user: {
-    name: string;
-    email: string;
-  };
-  onSaved: () => Promise<void> | void;
+    name: string
+    email: string
+  }
+  onSaved: () => Promise<void> | void
 }
 
 const ProfileSettingsTab = ({ user, onSaved }: ProfileSettingsTabProps) => {
@@ -40,21 +53,21 @@ const ProfileSettingsTab = ({ user, onSaved }: ProfileSettingsTabProps) => {
       name: user.name,
       email: user.email,
     },
-  });
+  })
 
   useEffect(() => {
     form.reset({
       name: user.name,
       email: user.email,
-    });
-  }, [user.name, user.email, form]);
+    })
+  }, [user.name, user.email, form])
 
   const saveProfile = async (values: ProfileSchema) => {
     const promises = [
       authClient.updateUser({
         name: values.name,
       }),
-    ];
+    ]
 
     if (values.email !== user.email) {
       promises.push(
@@ -62,31 +75,31 @@ const ProfileSettingsTab = ({ user, onSaved }: ProfileSettingsTabProps) => {
           newEmail: values.email,
           callbackURL: toFrontendUrl(PROTECTED_ROUTES.SETTINGS),
         })
-      );
+      )
     }
 
-    const result = await Promise.all(promises);
-    const profileResult = result[0];
-    const emailResult = result[1] ?? { error: false };
+    const result = await Promise.all(promises)
+    const profileResult = result[0]
+    const emailResult = result[1] ?? { error: false }
 
     if (profileResult.error) {
-      toast.error(profileResult.error.message || "Failed to update profile");
-      return;
+      toast.error(profileResult.error.message || "Failed to update profile")
+      return
     }
 
     if (emailResult.error) {
-      toast.error(emailResult.error.message || "Failed to change email");
-      return;
+      toast.error(emailResult.error.message || "Failed to change email")
+      return
     }
 
     if (values.email !== user.email) {
-      toast.success("Verify your new email address to complete the change.");
+      toast.success("Verify your new email address to complete the change.")
     } else {
-      toast.success("Profile updated successfully");
+      toast.success("Profile updated successfully")
     }
 
-    void onSaved();
-  };
+    void onSaved()
+  }
 
   return (
     <div className="space-y-4">
@@ -102,7 +115,7 @@ const ProfileSettingsTab = ({ user, onSaved }: ProfileSettingsTabProps) => {
                 name="name"
                 control={form.control}
                 render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid} className="gap-2">
+                  <Field data-invalid={fieldState.invalid} className="gap-2">
                     <FieldLabel htmlFor="settings-name">Name</FieldLabel>
                     <FieldContent className="gap-2">
                       <Input
@@ -112,7 +125,9 @@ const ProfileSettingsTab = ({ user, onSaved }: ProfileSettingsTabProps) => {
                         aria-invalid={fieldState.invalid}
                         disabled={form.formState.isSubmitting}
                       />
-                      {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+                      {fieldState.invalid && (
+                        <FieldError errors={[fieldState.error]} />
+                      )}
                     </FieldContent>
                   </Field>
                 )}
@@ -133,14 +148,20 @@ const ProfileSettingsTab = ({ user, onSaved }: ProfileSettingsTabProps) => {
                         aria-invalid={fieldState.invalid}
                         disabled={form.formState.isSubmitting}
                       />
-                      {fieldState.invalid ? <FieldError errors={[fieldState.error]} /> : null}
+                      {fieldState.invalid ? (
+                        <FieldError errors={[fieldState.error]} />
+                      ) : null}
                     </FieldContent>
                   </Field>
                 )}
               />
             </FieldGroup>
 
-            <Button type="submit" disabled={form.formState.isSubmitting} className="w-full">
+            <Button
+              type="submit"
+              disabled={form.formState.isSubmitting}
+              className="w-full"
+            >
               {form.formState.isSubmitting && <Spinner />} Save profile
             </Button>
           </form>
@@ -149,7 +170,9 @@ const ProfileSettingsTab = ({ user, onSaved }: ProfileSettingsTabProps) => {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base text-destructive">Delete account</CardTitle>
+          <CardTitle className="text-base text-destructive">
+            Delete account
+          </CardTitle>
           <CardDescription>
             Permanently delete your account and all associated data.
           </CardDescription>
@@ -159,7 +182,7 @@ const ProfileSettingsTab = ({ user, onSaved }: ProfileSettingsTabProps) => {
         </CardContent>
       </Card>
     </div>
-  );
-};
+  )
+}
 
-export default ProfileSettingsTab;
+export default ProfileSettingsTab

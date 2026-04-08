@@ -1,31 +1,49 @@
-"use client";
+"use client"
 
-import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { authClient } from "@/lib/auth/auth-client";
-import { PROTECTED_ROUTES } from "@/routes/common/route-paths";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import ProfileSettingsTab from "@/components/settings/profile-settings-tab";
-import SecuritySettingsTab from "@/components/settings/security-settings-tab";
-import SocialAuthTab from "@/components/settings/social-auth-tab";
-import SessionManagementTab from "@/components/settings/session-management-tab";
+import { useEffect, useState } from "react"
+import { useNavigate, useSearchParams } from "react-router-dom"
+import { authClient } from "@/lib/auth/auth-client"
+import { PROTECTED_ROUTES } from "@/routes/common/route-paths"
+import { Button } from "@/components/ui/button"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import ProfileSettingsTab from "@/components/settings/profile-settings-tab"
+import SecuritySettingsTab from "@/components/settings/security-settings-tab"
+import SocialAuthTab from "@/components/settings/social-auth-tab"
+import SessionManagementTab from "@/components/settings/session-management-tab"
+import SubscriptionSettingsTab from "@/components/settings/subscription-settings-tab"
 
-type SettingsTab = "profile" | "security" | "sessions" | "social";
+type SettingsTab = "profile" | "security" | "sessions" | "social" | "billing"
+
+const isSettingsTab = (value: string | null): value is SettingsTab =>
+  value === "profile" ||
+  value === "security" ||
+  value === "sessions" ||
+  value === "social" ||
+  value === "billing"
 
 const SettingsPage = () => {
-  const navigate = useNavigate();
+  const navigate = useNavigate()
+  const [searchParams, setSearchParams] = useSearchParams()
   const {
     data: session,
     isPending: loadingSession,
     refetch: refetchSession,
-  } = authClient.useSession();
-  const [activeTab, setActiveTab] = useState<SettingsTab>("profile");
+  } = authClient.useSession()
+  const requestedTab = searchParams.get("tab")
+  const [activeTab, setActiveTab] = useState<SettingsTab>(
+    isSettingsTab(requestedTab) ? requestedTab : "profile"
+  )
 
   useEffect(() => {
-    void refetchSession();
-  }, [refetchSession]);
+    void refetchSession()
+  }, [refetchSession])
 
   if (loadingSession) {
     return (
@@ -36,12 +54,12 @@ const SettingsPage = () => {
           </CardContent>
         </Card>
       </div>
-    );
+    )
   }
 
   if (!session?.user) {
-    navigate(PROTECTED_ROUTES.DASHBOARD);
-    return null;
+    navigate(PROTECTED_ROUTES.DASHBOARD)
+    return null
   }
 
   return (
@@ -59,13 +77,25 @@ const SettingsPage = () => {
               Back
             </Button>
           </div>
-          <CardDescription>Manage your profile, security, sessions, and linked accounts.</CardDescription>
+          <CardDescription>
+            Manage your profile, security, sessions, and linked accounts.
+          </CardDescription>
         </CardHeader>
 
         <CardContent>
           <Tabs
             value={activeTab}
-            onValueChange={(value) => setActiveTab(value as SettingsTab)}
+            onValueChange={(value) => {
+              const nextTab = isSettingsTab(value) ? value : "profile"
+              setActiveTab(nextTab)
+              const nextParams = new URLSearchParams(searchParams)
+              if (nextTab === "profile") {
+                nextParams.delete("tab")
+              } else {
+                nextParams.set("tab", nextTab)
+              }
+              setSearchParams(nextParams, { replace: true })
+            }}
             className="space-y-4"
           >
             <TabsList>
@@ -73,6 +103,7 @@ const SettingsPage = () => {
               <TabsTrigger value="security">Security</TabsTrigger>
               <TabsTrigger value="sessions">Sessions</TabsTrigger>
               <TabsTrigger value="social">Linked accounts</TabsTrigger>
+              <TabsTrigger value="billing">Billing</TabsTrigger>
             </TabsList>
 
             <TabsContent value="profile" className="min-h-80 md:min-h-96">
@@ -82,7 +113,7 @@ const SettingsPage = () => {
                   email: session.user.email,
                 }}
                 onSaved={async () => {
-                  await refetchSession();
+                  await refetchSession()
                 }}
               />
             </TabsContent>
@@ -91,24 +122,31 @@ const SettingsPage = () => {
               <SecuritySettingsTab
                 email={session.user.email}
                 isTwoFactorEnabled={Boolean(
-                  (session.user as { twoFactorEnabled?: boolean }).twoFactorEnabled
+                  (session.user as { twoFactorEnabled?: boolean })
+                    .twoFactorEnabled
                 )}
                 onStatusChanged={() => navigate(0)}
               />
             </TabsContent>
 
             <TabsContent value="sessions" className="min-h-80 md:min-h-96">
-              <SessionManagementTab currentSessionToken={session.session.token} />
+              <SessionManagementTab
+                currentSessionToken={session.session.token}
+              />
             </TabsContent>
 
             <TabsContent value="social" className="min-h-80 md:min-h-96">
               <SocialAuthTab />
             </TabsContent>
+
+            <TabsContent value="billing" className="min-h-80 md:min-h-96">
+              <SubscriptionSettingsTab />
+            </TabsContent>
           </Tabs>
         </CardContent>
       </Card>
     </div>
-  );
-};
+  )
+}
 
-export default SettingsPage;
+export default SettingsPage
