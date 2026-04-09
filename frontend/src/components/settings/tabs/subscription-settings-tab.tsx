@@ -4,7 +4,9 @@ import { authClient } from "@/lib/auth/auth-client"
 import { useCallback, useEffect, useState } from "react"
 import { type Subscription } from "@better-auth/stripe"
 import { toast } from "sonner"
-import { STRIPE_PLANS } from "@/lib/auth/stripe"
+import { CreditCard, Sparkles } from "lucide-react"
+import { Badge } from "@/components/ui/badge"
+import { STRIPE_PLANS, PLAN_TO_PRICE } from "@/lib/auth/stripe"
 import CurrentPlanCard from "../current-plan-card"
 import AvailablePlansCard from "../available-plans-card"
 import LoadingSettings from "../loading-settings"
@@ -139,8 +141,13 @@ export default function SubscriptionsTab() {
   }
 
     if (initialLoading) {
-      return <LoadingSettings message="Loading acount information" />
+      return <LoadingSettings message="Loading subscription information" />
     }
+
+  const currencyFormatter = new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+  })
 
   return (
     <>
@@ -150,6 +157,7 @@ export default function SubscriptionsTab() {
         </div>
       )}
 
+      {/* Plan summary card */}
       <SettingsHeader
         title="Current plan"
         description={
@@ -158,6 +166,29 @@ export default function SubscriptionsTab() {
             : "You don't have an active subscription."
         }
       />
+      <div className="flex items-center gap-4 rounded-lg border p-4">
+        <div className="flex size-10 border items-center justify-center rounded-md bg-primary/10 text-primary">
+          {hasActivePlan ? <Sparkles className="size-5" /> : <CreditCard className="size-5" />}
+        </div>
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center gap-2">
+            <p className="text-sm font-medium capitalize">
+              {hasActivePlan && activeSubscription ? `${activeSubscription.plan} Plan` : "Free Plan"}
+            </p>
+            {activeSubscription && (
+              <Badge variant={activeSubscription.status === "active" ? "secondary" : "outline"} className="text-[10px]">
+                {activeSubscription.status === "active" ? "Active" : activeSubscription.status}
+              </Badge>
+            )}
+          </div>
+          <p className="text-xs text-muted-foreground">
+            {hasActivePlan && activeSubscription
+              ? `${currencyFormatter.format(PLAN_TO_PRICE[activeSubscription.plan])}/month`
+              : "No active subscription"}
+          </p>
+        </div>
+      </div>
+
       <div className="space-y-2">
         <DropdownWrapper
           title="Manage your current subscription."

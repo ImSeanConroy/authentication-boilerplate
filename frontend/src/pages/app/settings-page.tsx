@@ -14,26 +14,32 @@ import {
 import { Skeleton } from "@/components/ui/skeleton"
 import { cn } from "@/lib/utils"
 import {
+  Bell,
   CreditCard,
   Link,
   Monitor,
+  Palette,
   Shield,
   User,
 } from "lucide-react"
 import ProfileSettingsTab from "@/components/settings/tabs/profile-settings-tab"
 import SecuritySettingsTab from "@/components/settings/tabs/security-settings-tab"
-import SocialAuthTab from "@/components/settings/tabs/social-auth-tab"
 import SessionManagementTab from "@/components/settings/tabs/session-management-tab"
 import SubscriptionSettingsTab from "@/components/settings/tabs/subscription-settings-tab"
+import SocialAuthTab from "@/components/settings/tabs/social-auth-tab"
+import AppearanceSettingsTab from "@/components/settings/tabs/appearance-settings-tab"
+import NotificationSettingsTab from "@/components/settings/tabs/notification-settings-tab"
 
-type SettingsTab = "profile" | "security" | "sessions" | "social" | "billing"
+type SettingsTab = "profile" | "security" | "social" | "sessions" | "billing" | "appearance" | "notifications"
 
 const isSettingsTab = (value: string | null): value is SettingsTab =>
   value === "profile" ||
   value === "security" ||
-  value === "sessions" ||
   value === "social" ||
-  value === "billing"
+  value === "sessions" ||
+  value === "billing" ||
+  value === "appearance" ||
+  value === "notifications"
 
 const SETTINGS_TABS: {
   value: SettingsTab
@@ -54,22 +60,34 @@ const SETTINGS_TABS: {
     icon: Shield,
   },
   {
-    value: "sessions",
-    label: "Sessions",
-    description: "View and manage your active sessions across devices.",
-    icon: Monitor,
-  },
-  {
     value: "social",
     label: "Linked Accounts",
     description: "Manage your linked social accounts for faster sign-in.",
     icon: Link,
   },
   {
+    value: "sessions",
+    label: "Sessions",
+    description: "View and manage your active sessions across devices.",
+    icon: Monitor,
+  },
+  {
     value: "billing",
     label: "Billing",
     description: "View your current plan and manage your subscription.",
     icon: CreditCard,
+  },
+  {
+    value: "appearance",
+    label: "Appearance",
+    description: "Customize the look and feel of the application.",
+    icon: Palette,
+  },
+  {
+    value: "notifications",
+    label: "Notifications",
+    description: "Choose which emails and alerts you receive.",
+    icon: Bell,
   },
 ]
 
@@ -182,13 +200,15 @@ const SettingsPage = () => {
                     onStatusChanged={() => navigate(0)}
                   />
                 )}
+                {activeTab === "social" && <SocialAuthTab />}
                 {activeTab === "sessions" && (
                   <SessionManagementTab
                     currentSessionToken={session.session.token}
                   />
                 )}
-                {activeTab === "social" && <SocialAuthTab />}
                 {activeTab === "billing" && <SubscriptionSettingsTab />}
+                {activeTab === "appearance" && <AppearanceSettingsTab />}
+                {activeTab === "notifications" && <NotificationSettingsTab />}
               </>
             ) : null}
           </div>

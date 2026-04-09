@@ -67,8 +67,8 @@ const NavUser = () => {
               size="lg"
               className="text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
             >
-              <Avatar className="h-8 w-8 rounded-lg">
-                <AvatarFallback className="rounded-lg bg-sidebar-accent">
+              <Avatar className="h-8 w-8">
+                <AvatarFallback>
                   {initials}
                 </AvatarFallback>
               </Avatar>

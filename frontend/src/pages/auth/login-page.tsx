@@ -10,7 +10,7 @@ const LoginPage = () => {
   const navigate = useNavigate()
 
   return (
-    <div className="flex min-h-svh w-full items-center justify-center bg-accent p-3 sm:p-4 md:p-6">
+    <div className="flex min-h-svh w-full items-center justify-center bg-primary/5 p-3 sm:p-4 md:p-6">
       <CardWrapper
         headerTitle="Welcome back"
         headerLabel="Sign in with your email and password to continue."

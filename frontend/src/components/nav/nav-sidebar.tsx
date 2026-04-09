@@ -11,6 +11,7 @@ import {
 } from "lucide-react"
 import NavMain from "@/components/nav/nav-main"
 import NavSecondary from "@/components/nav/nav-secondary"
+import NavUsage from "@/components/nav/nav-usage"
 import NavUser from "@/components/nav/nav-user"
 import {
   Sidebar,
@@ -21,7 +22,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
-import { AUTH_ROUTES, PROTECTED_ROUTES } from "@/routes/common/route-paths"
+import { PROTECTED_ROUTES } from "@/routes/common/route-paths"
 
 const navMain = [
   {
@@ -33,8 +34,8 @@ const navMain = [
 ]
 
 const navSecondary = [
-  { title: "Support", url: AUTH_ROUTES.NOT_IMPLEMENTED, icon: LifeBuoy },
-  { title: "Feedback", url: AUTH_ROUTES.NOT_IMPLEMENTED, icon: Send },
+  { title: "Support", url: PROTECTED_ROUTES.NOT_IMPLEMENTED, icon: LifeBuoy },
+  { title: "Feedback", url: PROTECTED_ROUTES.NOT_IMPLEMENTED, icon: Send },
 ]
 
 const NavSidebar = ({ ...props }: React.ComponentProps<typeof Sidebar>) => {
@@ -62,6 +63,7 @@ const NavSidebar = ({ ...props }: React.ComponentProps<typeof Sidebar>) => {
         <NavMain items={navMain} />
         <div className="my-auto" />
         <NavSecondary items={navSecondary} />
+        <NavUsage />
       </SidebarContent>
 
       <SidebarFooter>

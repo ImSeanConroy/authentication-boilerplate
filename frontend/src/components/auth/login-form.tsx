@@ -17,7 +17,7 @@ import { authClient } from "@/lib/auth/auth-client"
 import { toFrontendUrl } from "@/lib/auth/auth-urls"
 import { toast } from "sonner"
 import { Link } from "react-router-dom"
-import { AUTH_ROUTES } from "@/routes/common/route-paths"
+import { AUTH_ROUTES, PROTECTED_ROUTES } from "@/routes/common/route-paths"
 
 const loginFormSchema = z.object({
   email: z
@@ -46,7 +46,7 @@ const LoginForm = ({ onEmailNotVerified }: LoginFormProps) => {
 
   async function onSubmit(data: ValidationSchemaType) {
     await authClient.signIn.email(
-      { ...data, callbackURL: toFrontendUrl("/") },
+      { ...data, callbackURL: toFrontendUrl(PROTECTED_ROUTES.DASHBOARD) },
       {
         onError: (error) => {
           if (error.error.code === "EMAIL_NOT_VERIFIED") {

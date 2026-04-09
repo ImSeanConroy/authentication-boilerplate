@@ -11,7 +11,7 @@ const AppLayout = () => {
   return (
     <TasksContext.Provider value={tasksValue}>
       <ModalProvider>
-        <SidebarProvider defaultOpen={false} className="p-2 sm:ps-0 ">
+        <SidebarProvider defaultOpen={true} className="p-2 sm:ps-0 ">
           <NavSidebar variant="inset" />
           <SidebarInset className="border rounded-xl">
             <Outlet />

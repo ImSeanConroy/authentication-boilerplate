@@ -2,7 +2,7 @@ import { createContext, useContext, useState } from "react";
 import type { ReactNode } from "react";
 import { type Task } from "@/lib/task-api"
 
-export type SettingsTab = "account" | "security" | "sessions" | "social" | "billing"
+export type SettingsTab = "account" | "security" | "social" | "sessions" | "billing" | "appearance" | "notifications"
 
 export type ModalType = "createTask" | "editTask" | "deleteTask" | "settings";
 

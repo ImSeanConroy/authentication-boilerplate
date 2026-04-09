@@ -11,11 +11,13 @@ const currencyFormatter = new Intl.NumberFormat("en-US", {
 
 const PLAN_FEATURES: Record<string, string[]> = {
   basic: [
+    `${STRIPE_PLANS[0].limits.tasks} tasks`,
     `${STRIPE_PLANS[0].limits.projects} projects`,
     `${STRIPE_PLANS[0].limits.storage} GB storage`,
     "Email support",
   ],
   pro: [
+    "Unlimited tasks",
     `${STRIPE_PLANS[1].limits.projects} projects`,
     `${STRIPE_PLANS[1].limits.storage} GB storage`,
     "Priority support",

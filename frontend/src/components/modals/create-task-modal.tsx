@@ -37,8 +37,8 @@ const createTaskSchema = z.object({
 type CreateTaskFormValues = z.infer<typeof createTaskSchema>
 
 const CreateTaskModal = () => {
-  const { isOpen, onClose, type } = useModal()
-  const { fetchTasks } = useTasks()
+  const { isOpen, onClose, type, onOpen } = useModal()
+  const { fetchTasks, taskLimit, isAtLimit } = useTasks()
   const isModalOpen = isOpen && type === "createTask"
 
   const form = useForm<CreateTaskFormValues>({
@@ -50,7 +50,6 @@ const CreateTaskModal = () => {
   })
 
   const { isSubmitting } = form.formState
-
   async function onSubmit(data: CreateTaskFormValues) {
     try {
       await createTask({
@@ -78,6 +77,25 @@ const CreateTaskModal = () => {
           <DialogTitle>Create Task</DialogTitle>
           <DialogDescription>Add a new task to your list.</DialogDescription>
         </DialogHeader>
+        {isAtLimit ? (
+          <div className="rounded-md border border-destructive/30 bg-destructive/10 p-4 text-center text-sm">
+            <p className="font-medium text-destructive">Task limit reached</p>
+            <p className="mt-1 text-muted-foreground">
+              You've used all {taskLimit} tasks on your current plan. Upgrade to unlock more.
+            </p>
+            <Button
+              variant="default"
+              size="sm"
+              className="mt-3"
+              onClick={() => {
+                handleClose()
+                onOpen("settings", { settingPage: "billing" })
+              }}
+            >
+              View Plans
+            </Button>
+          </div>
+        ) : (
         <form
           id="form-create-task"
           className="space-y-5"
@@ -130,13 +148,16 @@ const CreateTaskModal = () => {
             />
           </FieldGroup>
         </form>
+        )}
         <DialogFooter>
           <Button variant="outline" onClick={handleClose} disabled={isSubmitting}>
             Cancel
           </Button>
-          <Button type="submit" form="form-create-task" disabled={isSubmitting}>
-            {isSubmitting && <Spinner />} Create Task
-          </Button>
+          {!isAtLimit && (
+            <Button type="submit" form="form-create-task" disabled={isSubmitting}>
+              {isSubmitting && <Spinner />} Create Task
+            </Button>
+          )}
         </DialogFooter>
       </DialogContent>
     </Dialog>

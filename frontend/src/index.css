@@ -7,7 +7,7 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: oklch(0.9920 0.0010 270.0000);
+  --background: oklch(1.0000 0 0);
   --foreground: oklch(0.2850 0.0110 270.0000);
   --card: oklch(0.9980 0.0006 270.0000);
   --card-foreground: oklch(0.2450 0.0100 270.0000);
@@ -21,7 +21,7 @@
   --muted-foreground: oklch(0.5200 0.0090 270.0000);
   --accent: oklch(0.9440 0.0130 278.0000);
   --accent-foreground: oklch(0.3050 0.0220 278.0000);
-  --destructive: oklch(0.1908 0.0020 106.5859);
+  --destructive: oklch(0.5770 0.2450 27.3300);
   --destructive-foreground: oklch(1.0000 0 0);
   --border: oklch(0.9100 0.0040 270.0000);
   --input: oklch(0.9400 0.0030 270.0000);
@@ -91,7 +91,7 @@
   --sidebar-primary: oklch(0.6550 0.0780 278.0000);
   --sidebar-primary-foreground: oklch(0.9881 0 0);
   --sidebar-accent: oklch(0.2450 0.0090 272.0000);
-  --sidebar-accent-foreground: oklch(0.2450 0.0090 272.0000);
+  --sidebar-accent-foreground: oklch(0.9300 0.0060 270.0000);
   --sidebar-border: oklch(0.2850 0.0090 272.0000);
   --sidebar-ring: oklch(0.7000 0.0820 278.0000);
   --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';

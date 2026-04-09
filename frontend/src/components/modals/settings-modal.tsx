@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 import { useEffect, useState, type CSSProperties } from "react"
 import { authClient } from "@/lib/auth/auth-client"
 
@@ -22,10 +22,12 @@ import {
 } from "@/components/ui/sidebar"
 import { Skeleton } from "@/components/ui/skeleton"
 import {
+  Bell,
   CreditCard,
   FileText,
-  Link,
+  Link as LinkIcon,
   Monitor,
+  Palette,
   Search,
   Shield,
   ShieldCheck,
@@ -33,10 +35,13 @@ import {
 } from "lucide-react"
 import ProfileSettingsTab from "@/components/settings/tabs/profile-settings-tab"
 import SecuritySettingsTab from "@/components/settings/tabs/security-settings-tab"
-import SocialAuthTab from "@/components/settings/tabs/social-auth-tab"
 import SessionManagementTab from "@/components/settings/tabs/session-management-tab"
 import SubscriptionSettingsTab from "@/components/settings/tabs/subscription-settings-tab"
+import SocialAuthTab from "@/components/settings/tabs/social-auth-tab"
+import AppearanceSettingsTab from "@/components/settings/tabs/appearance-settings-tab"
+import NotificationSettingsTab from "@/components/settings/tabs/notification-settings-tab"
 import { useModal, type SettingsTab } from "@/context/modal-context"
+import { PROTECTED_ROUTES } from "@/routes/common/route-paths"
 
 const SETTINGS_TABS: {
   value: SettingsTab
@@ -57,16 +62,16 @@ const SETTINGS_TABS: {
     icon: Shield,
   },
   {
+    value: "social",
+    label: "Linked Accounts",
+    description: "Manage your linked social accounts for faster sign-in.",
+    icon: LinkIcon,
+  },
+  {
     value: "sessions",
     label: "Sessions",
     description: "View and manage your active sessions across devices.",
     icon: Monitor,
-  },
-  {
-    value: "social",
-    label: "Linked Accounts",
-    description: "Manage your linked social accounts for faster sign-in.",
-    icon: Link,
   },
   {
     value: "billing",
@@ -74,11 +79,23 @@ const SETTINGS_TABS: {
     description: "View your current plan and manage your subscription.",
     icon: CreditCard,
   },
+  {
+    value: "appearance",
+    label: "Appearance",
+    description: "Customize the look and feel of the application.",
+    icon: Palette,
+  },
+  {
+    value: "notifications",
+    label: "Notifications",
+    description: "Choose which emails and alerts you receive.",
+    icon: Bell,
+  },
 ]
 
 const SECONDARY_ITEMS = [
-  { key: "privacy", label: "Privacy Policy", icon: ShieldCheck },
-  { key: "terms", label: "Terms of Service", icon: FileText },
+  { key: "privacy", label: "Privacy Policy", icon: ShieldCheck, link: PROTECTED_ROUTES.NOT_IMPLEMENTED },
+  { key: "terms", label: "Terms of Service", icon: FileText, link: PROTECTED_ROUTES.NOT_IMPLEMENTED },
 ]
 
 const SettingsModal = () => {
@@ -172,13 +189,13 @@ const SettingsModal = () => {
               <SidebarGroup className="mt-auto">
                 <SidebarGroupContent>
                   <SidebarMenu>
-                    {SECONDARY_ITEMS.map(({ key, label, icon: Icon }) => (
+                    {SECONDARY_ITEMS.map(({ key, label, icon: Icon, link }) => (
                       <SidebarMenuItem key={key}>
-                        <SidebarMenuButton asChild size="sm">
-                          <button className="flex w-full cursor-pointer items-center gap-2 text-left">
+                        <SidebarMenuButton asChild size="sm" onClick={onClose}>
+                          <Link to={link} className="flex w-full cursor-pointer items-center gap-2 text-left">
                             <Icon className="size-4" />
                             <span>{label}</span>
-                          </button>
+                          </Link>
                         </SidebarMenuButton>
                       </SidebarMenuItem>
                     ))}
@@ -223,14 +240,22 @@ const SettingsModal = () => {
                       onStatusChanged={() => navigate(0)}
                     />
                   )}
+                  {resolvedActiveMenu === "social" && (
+                    <SocialAuthTab />
+                  )}
                   {resolvedActiveMenu === "sessions" && (
                     <SessionManagementTab
                       currentSessionToken={session.session.token}
                     />
                   )}
-                  {resolvedActiveMenu === "social" && <SocialAuthTab />}
                   {resolvedActiveMenu === "billing" && (
                     <SubscriptionSettingsTab />
+                  )}
+                  {resolvedActiveMenu === "appearance" && (
+                    <AppearanceSettingsTab />
+                  )}
+                  {resolvedActiveMenu === "notifications" && (
+                    <NotificationSettingsTab />
                   )}
                 </>
               ) : null}

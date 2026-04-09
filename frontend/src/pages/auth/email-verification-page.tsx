@@ -15,7 +15,7 @@ const EmailVerificationPage = () => {
 
   if (email.length === 0) {
     return (
-      <div className="flex min-h-svh w-full items-center justify-center bg-accent p-3 sm:p-4 md:p-6">
+      <div className="flex min-h-svh w-full items-center justify-center bg-primary/5 p-3 sm:p-4 md:p-6">
         <CardWrapper
           headerTitle="Email required"
           headerLabel="Please login or register first to verify your email."

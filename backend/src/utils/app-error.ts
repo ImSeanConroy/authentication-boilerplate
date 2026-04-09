@@ -89,3 +89,15 @@ export class UnauthorizedException extends AppError {
     super(message, HTTPSTATUS.UNAUTHORIZED, errorCode);
   }
 }
+
+/**
+ * Represents a 403 Forbidden Error.
+ */
+export class ForbiddenException extends AppError {
+  constructor(
+    message = "Forbidden",
+    errorCode?: ErrorCodeEnumType
+  ) {
+    super(message, HTTPSTATUS.FORBIDDEN, errorCode);
+  }
+}

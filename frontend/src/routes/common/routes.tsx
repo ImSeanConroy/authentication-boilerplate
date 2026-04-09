@@ -19,10 +19,10 @@ export const authenticationRoutePaths = [
   { path: AUTH_ROUTES.RESET_PASSWORD, element: <ResetPasswordPage /> },
   { path: AUTH_ROUTES.SET_PASSWORD, element: <SetPasswordPage /> },
   { path: AUTH_ROUTES.REQUEST_EMAIL, element: <EmailVerificationPage /> },
-  { path: AUTH_ROUTES.NOT_IMPLEMENTED, element: <NotImplemented /> },
 ];
 
 export const protectedRoutePaths = [
   { path: PROTECTED_ROUTES.DASHBOARD, element: <HomePage /> },
   { path: PROTECTED_ROUTES.TASKS, element: <TasksPage /> },
+  { path: PROTECTED_ROUTES.NOT_IMPLEMENTED, element: <NotImplemented /> },
 ];

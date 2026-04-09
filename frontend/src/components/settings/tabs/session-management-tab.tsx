@@ -65,22 +65,45 @@ const SessionManagementTab = ({
 
   return (
     <>
-      <div className="space-y-2">
-        {sessions.length === 0 ? (
-          <div className="rounded-md border border-dashed p-6 text-center text-sm text-muted-foreground">
-            No active sessions found.
-          </div>
-        ) : (
-          sessions.map((session) => (
-            <SessionCard
-              key={session.id}
-              session={session}
-              onRevoked={refreshSessions}
-              isCurrentSession={session == currentSession}
-            />
-          ))
-        )}
-      </div>
+      {sessions.length === 0 ? (
+        <div className="rounded-md border border-dashed p-6 text-center text-sm text-muted-foreground">
+          No active sessions found.
+        </div>
+      ) : (
+        <>
+          {currentSession && (
+            <>
+              <SettingsHeader
+                title="Current session"
+                description="The device you're using right now."
+              />
+              <SessionCard
+                session={currentSession}
+                onRevoked={refreshSessions}
+                isCurrentSession
+              />
+            </>
+          )}
+
+          {otherSessions.length > 0 && (
+            <>
+              <SettingsHeader
+                title={`Other sessions (${otherSessions.length})`}
+                description="Devices where your account is also signed in."
+              />
+              <div className="space-y-2">
+                {otherSessions.map((session) => (
+                  <SessionCard
+                    key={session.id}
+                    session={session}
+                    onRevoked={refreshSessions}
+                  />
+                ))}
+              </div>
+            </>
+          )}
+        </>
+      )}
 
       {otherSessions.length > 0 && (
         <>

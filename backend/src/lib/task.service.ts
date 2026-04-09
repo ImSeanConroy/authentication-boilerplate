@@ -1,15 +1,55 @@
-import { and, eq } from "drizzle-orm";
+import { and, eq, count } from "drizzle-orm";
 import { db } from "../db/db.js";
-import { task } from "../db/schema.js";
+import { task, subscription } from "../db/schema.js";
 import crypto from "node:crypto";
-import { NotFoundException } from "../utils/app-error.js";
+import { NotFoundException, ForbiddenException } from "../utils/app-error.js";
 import { logger } from "../common/config/logger.config.js";
+import { STRIPE_PLANS, FREE_PLAN_TASK_LIMIT } from "./auth/stripe.js";
+
+const getTaskLimit = async (userId: string): Promise<number> => {
+  const [activeSub] = await db
+    .select({ plan: subscription.plan })
+    .from(subscription)
+    .where(
+      and(
+        eq(subscription.referenceId, userId),
+        eq(subscription.status, "active"),
+      ),
+    )
+    .limit(1);
+
+  if (!activeSub) {
+    return FREE_PLAN_TASK_LIMIT;
+  }
+
+  const plan = STRIPE_PLANS.find((p) => p.name === activeSub.plan);
+  if (!plan) {
+    return FREE_PLAN_TASK_LIMIT;
+  }
+
+  return plan.limits.tasks;
+};
 
 export const createTask = async (data: {
   userId: string;
   title: string;
   description?: string;
 }) => {
+  const taskLimit = await getTaskLimit(data.userId);
+
+  if (taskLimit !== -1) {
+    const [{ taskCount }] = await db
+      .select({ taskCount: count() })
+      .from(task)
+      .where(eq(task.userId, data.userId));
+
+    if (taskCount >= taskLimit) {
+      throw new ForbiddenException(
+        `Task limit reached. Your plan allows ${taskLimit} tasks. Upgrade your plan to create more.`
+      );
+    }
+  }
+
   const [created] = await db
     .insert(task)
     .values({
