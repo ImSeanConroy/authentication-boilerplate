@@ -3,6 +3,7 @@
 import BetterAuthButton from "@/components/general/better-auth-button";
 import { authClient } from "@/lib/auth/auth-client";
 import { toFrontendUrl } from "@/lib/auth/auth-urls";
+import { PROTECTED_ROUTES } from "@/routes/common/route-paths";
 
 const AccountDeletion = () => {
   return (
@@ -18,7 +19,7 @@ const AccountDeletion = () => {
         variant="destructive"
         className="w-full"
         successMessage="Account deletion initiated. Please check your email to confirm."
-        action={() => authClient.deleteUser({ callbackURL: toFrontendUrl("/") })}
+        action={() => authClient.deleteUser({ callbackURL: toFrontendUrl(PROTECTED_ROUTES.DASHBOARD) })}
       >
         Delete account permanently
       </BetterAuthButton>

@@ -5,9 +5,11 @@ import { useCallback, useEffect, useState } from "react"
 import { type Subscription } from "@better-auth/stripe"
 import { toast } from "sonner"
 import { STRIPE_PLANS } from "@/lib/auth/stripe"
-import CurrentPlanCard from "./current-plan-card"
-import AvailablePlansCard from "./available-plans-card"
-import LoadingSettings from "./loading-settings"
+import CurrentPlanCard from "../current-plan-card"
+import AvailablePlansCard from "../available-plans-card"
+import LoadingSettings from "../loading-settings"
+import SettingsHeader from "@/components/settings/settings-header"
+import DropdownWrapper from "@/components/settings/dropdown-wrapper"
 
 export default function SubscriptionsTab() {
   const { data: session } = authClient.useSession()
@@ -141,24 +143,54 @@ export default function SubscriptionsTab() {
     }
 
   return (
-    <div className="space-y-4">
+    <>
       {error && (
-        <div className="py-4 text-center text-destructive">{error}</div>
+        <div className="rounded-md border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
+          {error}
+        </div>
       )}
 
-      <CurrentPlanCard
-        activeSubscription={activeSubscription}
-        hasActivePlan={hasActivePlan}
-        onBillingPortal={handleBillingPortal}
+      <SettingsHeader
+        title="Current plan"
+        description={
+          activeSubscription && hasActivePlan
+            ? `You are on the ${activeSubscription.plan} plan.`
+            : "You don't have an active subscription."
+        }
       />
+      <div className="space-y-2">
+        <DropdownWrapper
+          title="Manage your current subscription."
+          description="View plan details, usage, and access the billing portal."
+          toggleButtonText={{ open: "Hide", closed: "Manage Plan" }}
+        >
+          <CurrentPlanCard
+            activeSubscription={activeSubscription}
+            hasActivePlan={hasActivePlan}
+            onBillingPortal={handleBillingPortal}
+          />
+        </DropdownWrapper>
+      </div>
 
-      <AvailablePlansCard
-        activeSubscription={activeSubscription}
-        hasActivePlan={hasActivePlan}
-        onSubscriptionChange={handleSubscriptionChange}
-        onCancelSubscription={handleCancelSubscription}
-        onRestoreSubscription={handleRestoreSubscription}
+      <SettingsHeader
+        title="Available plans"
+        description="Select the plan that best fits your needs."
       />
-    </div>
+      <div className="space-y-2">
+        <DropdownWrapper
+          title="Compare and change your plan."
+          description="Upgrade, downgrade, or cancel your subscription at any time."
+          toggleButtonText={{ open: "Hide", closed: "Change Plan" }}
+        >
+          <AvailablePlansCard
+            activeSubscription={activeSubscription}
+            hasActivePlan={hasActivePlan}
+            onSubscriptionChange={handleSubscriptionChange}
+            onCancelSubscription={handleCancelSubscription}
+            onRestoreSubscription={handleRestoreSubscription}
+          />
+        </DropdownWrapper>
+      </div>
+    </>
   )
 }

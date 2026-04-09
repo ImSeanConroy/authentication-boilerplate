@@ -2,20 +2,13 @@
 
 import { useEffect, useState } from "react"
 import type { Account } from "better-auth"
-import { Badge } from "@/components/ui/badge"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
-
 import { authClient } from "@/lib/auth/auth-client"
-import ChangePasswordForm from "@/components/settings/change-password-form"
+import ChangePasswordForm from "@/components/settings/forms/change-password-form"
 import SetPasswordButton from "@/components/settings/set-password-button"
 import TwoFactorAuthentication from "@/components/settings/two-factor-authentication"
 import LoadingSettings from "@/components/settings/loading-settings"
+import SettingsHeader from "@/components/settings/settings-header"
+import DropdownWrapper from "@/components/settings/dropdown-wrapper"
 
 interface SecuritySettingsTabProps {
   email: string
@@ -62,48 +55,45 @@ const SecuritySettingsTab = ({
   }
 
   return (
-    <div className="space-y-4">
-      {hasPasswordAccount ? (
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-base">Change password</CardTitle>
-            <CardDescription>
-              Update your password for improved account security.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
+    <>
+      <SettingsHeader
+        title={hasPasswordAccount ? "Change password" : "Set password"}
+        description={
+          hasPasswordAccount
+            ? "Update your password for improved account security."
+            : "We will send a password setup email to your inbox."
+        }
+      />
+      <div className="space-y-2">
+        <DropdownWrapper
+          title={hasPasswordAccount ? "Update your account password." : "Add password sign-in to your account."}
+          description={hasPasswordAccount ? "Choose a strong password you don't use elsewhere." : "A setup email will be sent to your inbox."}
+          toggleButtonText={{
+            open: "Hide",
+            closed: hasPasswordAccount ? "Change Password" : "Set Password",
+          }}
+        >
+          {hasPasswordAccount ? (
             <ChangePasswordForm />
-          </CardContent>
-        </Card>
-      ) : (
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-base">Set password</CardTitle>
-            <CardDescription>
-              We will send a password setup email to your inbox.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
+          ) : (
             <SetPasswordButton email={email} />
-          </CardContent>
-        </Card>
-      )}
+          )}
+        </DropdownWrapper>
+      </div>
 
-      <Card>
-        <CardHeader>
-          <div className="flex items-center justify-between gap-3">
-            <CardTitle className="text-base">
-              Two-factor authentication
-            </CardTitle>
-            <Badge variant={isTwoFactorEnabled ? "default" : "secondary"}>
-              {isTwoFactorEnabled ? "Enabled" : "Disabled"}
-            </Badge>
-          </div>
-          <CardDescription>
-            Add an extra verification step to protect your account.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
+      <SettingsHeader
+        title="Two-factor authentication"
+        description="Add an extra verification step to protect your account."
+      />
+      <div className="space-y-2">
+        <DropdownWrapper
+          title={isTwoFactorEnabled ? "Two-factor authentication is enabled." : "Two-factor authentication is disabled."}
+          description="Require a verification code in addition to your password."
+          toggleButtonText={{
+            open: "Hide",
+            closed: isTwoFactorEnabled ? "Manage 2FA" : "Enable 2FA",
+          }}
+        >
           {hasPasswordAccount ? (
             <TwoFactorAuthentication
               isEnabled={isTwoFactorEnabled}
@@ -115,9 +105,9 @@ const SecuritySettingsTab = ({
               authentication.
             </div>
           )}
-        </CardContent>
-      </Card>
-    </div>
+        </DropdownWrapper>
+      </div>
+    </>
   )
 }
 

@@ -1,5 +1,6 @@
 import { Monitor, Smartphone, Trash2 } from "lucide-react"
 import type { Session } from "better-auth"
+import { Badge } from "@/components/ui/badge"
 
 import { authClient } from "@/lib/auth/auth-client"
 import BetterAuthButton from "@/components/general/better-auth-button"
@@ -65,15 +66,22 @@ const SessionCard = ({
   const isMobile = /iphone|ipad|android|mobile/i.test(session.userAgent ?? "")
 
   return (
-    <div className="flex items-center justify-between gap-3 rounded-md border p-3">
+    <div className="flex items-center justify-between gap-3 rounded-md border p-4">
       <div className="flex items-center gap-3">
-        {isMobile ? (
-          <Smartphone className="size-5" />
-        ) : (
-          <Monitor className="size-5" />
-        )}
+        <div className="rounded-md bg-muted p-2">
+          {isMobile ? (
+            <Smartphone className="size-4" />
+          ) : (
+            <Monitor className="size-4" />
+          )}
+        </div>
         <div>
-          <p className="text-sm font-medium">{userAgentLabel}</p>
+          <div className="flex items-center gap-2">
+            <p className="text-sm font-medium">{userAgentLabel}</p>
+            {isCurrentSession && (
+              <Badge variant="secondary" className="text-xs">Current</Badge>
+            )}
+          </div>
           <p className="text-xs text-muted-foreground">
             Created {formatDate(session.createdAt)}. Expires{" "}
             {formatDate(session.expiresAt)}.

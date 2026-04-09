@@ -5,14 +5,9 @@ import { useEffect } from "react"
 import { Controller, useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { toast } from "sonner"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
+import SettingsHeader from "@/components/settings/settings-header"
+import DropdownWrapper from "@/components/settings/dropdown-wrapper"
 import { Input } from "@/components/ui/input"
 import {
   Field,
@@ -102,13 +97,17 @@ const ProfileSettingsTab = ({ user, onSaved }: ProfileSettingsTabProps) => {
   }
 
   return (
-    <div className="space-y-4">
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">Profile</CardTitle>
-          <CardDescription>Update your public account details.</CardDescription>
-        </CardHeader>
-        <CardContent>
+    <>
+      <SettingsHeader
+        title="Profile Information"
+        description="Update your account's profile information such as name and email address."
+      />
+      <div className="space-y-2">
+        <DropdownWrapper
+          title="Update your profile information."
+          description="Change your name and email address."
+          toggleButtonText={{ open: "Hide", closed: "Edit Details" }}
+        >
           <form className="space-y-5" onSubmit={form.handleSubmit(saveProfile)}>
             <FieldGroup className="gap-5">
               <Controller
@@ -157,31 +156,27 @@ const ProfileSettingsTab = ({ user, onSaved }: ProfileSettingsTabProps) => {
               />
             </FieldGroup>
 
-            <Button
-              type="submit"
-              disabled={form.formState.isSubmitting}
-              className="w-full"
-            >
+            <Button type="submit" disabled={form.formState.isSubmitting}>
               {form.formState.isSubmitting && <Spinner />} Save profile
             </Button>
           </form>
-        </CardContent>
-      </Card>
+        </DropdownWrapper>
+      </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base text-destructive">
-            Delete account
-          </CardTitle>
-          <CardDescription>
-            Permanently delete your account and all associated data.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
+      <SettingsHeader
+        title="Delete account"
+        description="All your data, personal information, and settings will be deleted."
+      />
+      <div className="space-y-2">
+        <DropdownWrapper
+          title="This action cannot be undone."
+          description="Access will be permanently removed."
+          toggleButtonText={{ open: "Hide", closed: "Delete Account" }}
+        >
           <AccountDeletion />
-        </CardContent>
-      </Card>
-    </div>
+        </DropdownWrapper>
+      </div>
+    </>
   )
 }
 

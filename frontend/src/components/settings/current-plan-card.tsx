@@ -1,10 +1,3 @@
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
 import { type Subscription } from "@better-auth/stripe"
@@ -35,86 +28,68 @@ interface CurrentPlanCardProps {
   onBillingPortal: () => Promise<{ error: { message?: string } | null }>
 }
 
-export default function CurrentPlanCard({
+const CurrentPlanCard = ({
   activeSubscription,
   hasActivePlan,
   onBillingPortal,
-}: CurrentPlanCardProps) {
+}: CurrentPlanCardProps) => {
   return (
-    <Card>
-      <CardHeader>
-        <div className="flex items-center justify-between gap-3">
-          <div className="space-y-1">
-            <CardTitle className="text-base">Current plan</CardTitle>
-            <CardDescription>
-              {activeSubscription && hasActivePlan
-                ? `You are on the ${activeSubscription.plan} plan.`
-                : "You do not have an active subscription."}
-            </CardDescription>
-          </div>
-          {activeSubscription && (
+    <>
+      {activeSubscription && hasActivePlan ? (
+        <div className="space-y-3">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <span className="text-base font-semibold capitalize">
+                {activeSubscription.plan} Plan
+              </span>
+              <span className="ml-2 text-sm text-muted-foreground">
+                {currencyFormatter.format(
+                  PLAN_TO_PRICE[activeSubscription.plan]
+                )}
+                /month
+              </span>
+            </div>
             <Badge variant={statusLabel(activeSubscription.status).variant}>
               {statusLabel(activeSubscription.status).text}
             </Badge>
-          )}
-        </div>
-      </CardHeader>
-      <CardContent>
-        {activeSubscription && hasActivePlan ? (
-          <div className="space-y-3">
-            <div className="flex items-baseline justify-between">
-              <div>
-                <span className="text-lg font-semibold capitalize">
-                  {activeSubscription.plan} Plan
-                </span>
-                <span className="ml-2 text-sm text-muted-foreground">
-                  {currencyFormatter.format(
-                    PLAN_TO_PRICE[activeSubscription.plan]
-                  )}
-                  /month
-                </span>
-              </div>
-            </div>
+          </div>
 
-            <Separator />
+          <Separator />
 
-            <div className="flex flex-col gap-1 text-xs text-muted-foreground sm:flex-row sm:gap-4">
+          <div className="flex flex-col gap-1 text-xs text-muted-foreground sm:flex-row sm:gap-4">
+            <span>
+              Started{" "}
+              {activeSubscription.periodStart
+                ? new Date(activeSubscription.periodStart).toLocaleDateString()
+                : "-"}
+            </span>
+            {activeSubscription.periodEnd && (
               <span>
-                Started{" "}
-                {activeSubscription.periodStart
-                  ? new Date(
-                      activeSubscription.periodStart
-                    ).toLocaleDateString()
-                  : "-"}
+                {activeSubscription.cancelAtPeriodEnd ||
+                activeSubscription.cancelAt
+                  ? "Ends "
+                  : "Renews "}
+                {new Date(activeSubscription.periodEnd).toLocaleDateString()}
               </span>
-              {activeSubscription.periodEnd && (
-                <span>
-                  {activeSubscription.cancelAtPeriodEnd ||
-                  activeSubscription.cancelAt
-                    ? "Ends "
-                    : "Renews "}
-                  {new Date(
-                    activeSubscription.periodEnd
-                  ).toLocaleDateString()}
-                </span>
-              )}
-            </div>
+            )}
+          </div>
 
-            <BetterAuthButton
-              size="sm"
-              className="w-full"
-              action={onBillingPortal}
-              successMessage="Opening billing portal."
-            >
-              Manage Billing
-            </BetterAuthButton>
-          </div>
-        ) : (
-          <div className="rounded-md border border-dashed p-4 text-center text-sm text-muted-foreground">
-            Choose a plan below to get started.
-          </div>
-        )}
-      </CardContent>
-    </Card>
+          <BetterAuthButton
+            size="sm"
+            action={onBillingPortal}
+            successMessage="Opening billing portal."
+          >
+            Manage Billing
+          </BetterAuthButton>
+        </div>
+      ) : (
+        <div className="rounded-md border border-dashed p-6 text-center text-sm text-muted-foreground">
+          You don&apos;t have an active subscription. Choose a plan below to get
+          started.
+        </div>
+      )}
+    </>
   )
 }
+
+export default CurrentPlanCard

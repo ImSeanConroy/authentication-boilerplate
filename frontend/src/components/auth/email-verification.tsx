@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import BetterAuthButton from "@/components/general/better-auth-button";
 import { authClient } from "@/lib/auth/auth-client";
 import { toFrontendUrl } from "@/lib/auth/auth-urls";
+import { PROTECTED_ROUTES } from "@/routes/common/route-paths";
 
 const EmailVerification = ({ email }: { email: string }) => {
   const [timeToNextResend, setTimeToNextResend] = useState(30);
@@ -61,7 +62,7 @@ const EmailVerification = ({ email }: { email: string }) => {
           startResendCooldown();
           return authClient.sendVerificationEmail({
             email,
-            callbackURL: toFrontendUrl("/"),
+            callbackURL: toFrontendUrl(PROTECTED_ROUTES.DASHBOARD),
           });
         }}
       >

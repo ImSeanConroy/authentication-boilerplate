@@ -16,6 +16,7 @@ import { Spinner } from "@/components/ui/spinner"
 import { authClient } from "@/lib/auth/auth-client"
 import { toFrontendUrl } from "@/lib/auth/auth-urls"
 import { toast } from "sonner"
+import { PROTECTED_ROUTES } from "@/routes/common/route-paths"
 
 const registerFormSchema = z.object({
   name: z.string().min(3, { message: "A name is required" }),
@@ -49,7 +50,7 @@ const RegisterForm = ({ onNeedsEmailVerification }: RegisterFormProps) => {
 
   async function handleRegister(data: ValidationSchemaType) {
     const res = await authClient.signUp.email(
-      { ...data, callbackURL: toFrontendUrl("/") },
+      { ...data, callbackURL: toFrontendUrl(PROTECTED_ROUTES.DASHBOARD) },
       {
         onError: (error) => {
           toast.error(error.error.message || "Failed to sign up")

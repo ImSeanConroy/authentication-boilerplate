@@ -1,7 +1,7 @@
 "use client"
 
-import LoginForm from "../components/auth/login-form"
-import SocialAuthButtons from "../components/auth/social-auth-buttons"
+import LoginForm from "../../components/auth/login-form"
+import SocialAuthButtons from "../../components/auth/social-auth-buttons"
 import { useNavigate } from "react-router-dom"
 import CardWrapper from "@/components/auth/card-wrapper"
 import { AUTH_ROUTES } from "@/routes/common/route-paths"

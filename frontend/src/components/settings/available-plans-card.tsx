@@ -1,10 +1,3 @@
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
 import { type Subscription } from "@better-auth/stripe"
 import { STRIPE_PLANS } from "@/lib/auth/stripe"
 import PlanCard from "./plan-card"
@@ -23,37 +16,29 @@ interface AvailablePlansCardProps {
   }>
 }
 
-export default function AvailablePlansCard({
+const AvailablePlansCard = ({
   activeSubscription,
   hasActivePlan,
   onSubscriptionChange,
   onCancelSubscription,
   onRestoreSubscription,
-}: AvailablePlansCardProps) {
+}: AvailablePlansCardProps) => {
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-base">Available plans</CardTitle>
-        <CardDescription>
-          Select the plan that best fits your needs.
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <div className="grid gap-4 md:grid-cols-2">
-          {STRIPE_PLANS.map((plan, idx) => (
-            <PlanCard
-              key={plan.name}
-              plan={plan}
-              planIndex={idx}
-              activeSubscription={activeSubscription}
-              hasActivePlan={hasActivePlan}
-              onSubscriptionChange={onSubscriptionChange}
-              onCancelSubscription={onCancelSubscription}
-              onRestoreSubscription={onRestoreSubscription}
-            />
-          ))}
-        </div>
-      </CardContent>
-    </Card>
+    <div className="grid gap-4 md:grid-cols-2">
+      {STRIPE_PLANS.map((plan, idx) => (
+        <PlanCard
+          key={plan.name}
+          plan={plan}
+          planIndex={idx}
+          activeSubscription={activeSubscription}
+          hasActivePlan={hasActivePlan}
+          onSubscriptionChange={onSubscriptionChange}
+          onCancelSubscription={onCancelSubscription}
+          onRestoreSubscription={onRestoreSubscription}
+        />
+      ))}
+    </div>
   )
 }
+
+export default AvailablePlansCard;

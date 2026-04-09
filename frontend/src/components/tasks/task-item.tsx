@@ -1,18 +1,8 @@
 "use client"
 
-import { useState } from "react"
-import { toast } from "sonner"
-import { updateTask, deleteTask, type Task } from "@/lib/task-api"
-import { Button } from "@/components/ui/button"
+import { type Task } from "@/lib/task-api"
 import { Badge } from "@/components/ui/badge"
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog"
+import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -20,161 +10,105 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { Spinner } from "@/components/ui/spinner"
 import {
   Calendar,
-  CircleCheck,
-  CircleDashed,
+  CheckCircle2,
+  Circle,
   Ellipsis,
   Pencil,
   Trash2,
 } from "lucide-react"
-import EditTaskDialog from "./edit-task-dialog"
+import { useModal } from "@/context/modal-context"
 
 interface TaskItemProps {
   task: Task
-  onTaskUpdated: () => Promise<void>
+  variant?: "grid" | "list"
 }
 
-export default function TaskItem({ task, onTaskUpdated }: TaskItemProps) {
-  const [editOpen, setEditOpen] = useState(false)
-  const [deleteOpen, setDeleteOpen] = useState(false)
-  const [deleting, setDeleting] = useState(false)
+const TaskItem = ({ task, variant = "grid" }: TaskItemProps) => {
+  const { onOpen } = useModal()
 
-  const handleToggleComplete = async () => {
-    try {
-      await updateTask(task.id, { completed: !task.completed })
-      await onTaskUpdated()
-    } catch {
-      toast.error("Failed to update task")
-    }
-  }
+  const ActionsMenu = (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button
+          variant="ghost"
+          size="icon"
+          className="size-7 shrink-0 opacity-0 transition-opacity group-hover:opacity-100 data-[state=open]:opacity-100"
+        >
+          <Ellipsis className="size-4" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuItem
+          onClick={() => onOpen("editTask", { taskId: task.id })}
+        >
+          <Pencil className="size-4" />
+          Edit
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem
+          className="text-destructive focus:text-destructive"
+          onClick={() => onOpen("deleteTask", { taskId: task.id })}
+        >
+          <Trash2 className="size-4" />
+          Delete
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
 
-  const handleDelete = async () => {
-    setDeleting(true)
-    try {
-      await deleteTask(task.id)
-      toast.success("Task deleted")
-      setDeleteOpen(false)
-      await onTaskUpdated()
-    } catch {
-      toast.error("Failed to delete task")
-    } finally {
-      setDeleting(false)
-    }
+  if (variant === "list") {
+    return (
+      <div className="group flex items-center justify-between gap-3 rounded-lg border bg-accent/30 px-4 py-3 shadow-xs transition-colors hover:bg-accent/40">
+        <div className="flex items-center gap-3">
+          {task.completed ? (
+            <CheckCircle2 className="size-4 shrink-0 text-primary" />
+          ) : (
+            <Circle className="size-4 shrink-0 text-muted-foreground" />
+          )}
+          <span className={task.completed ? "text-sm line-through text-muted-foreground" : "text-sm font-medium"}>
+            {task.title}
+          </span>
+          {task.description && (
+            <span className="hidden text-sm text-muted-foreground sm:inline">
+              — {task.description}
+            </span>
+          )}
+        </div>
+        {ActionsMenu}
+      </div>
+    )
   }
 
   return (
-    <>
-      <div
-        className={`flex items-center justify-between gap-3 rounded-md border p-3${
-          task.completed ? " opacity-60" : ""
-        }`}
-      >
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2 flex-wrap">
-            <span
-              className={`text-sm font-medium ${
-                task.completed
-                  ? "line-through text-muted-foreground"
-                  : ""
-              }`}
-            >
-              {task.title}
-            </span>
-            <Badge
-              variant={task.completed ? "secondary" : "outline"}
-              className="gap-1"
-            >
-              {task.completed ? (
-                <CircleCheck className="size-3" />
-              ) : (
-                <CircleDashed className="size-3" />
-              )}
+    <div className="group rounded-lg border bg-primary/5 p-4 shadow-xs">
+      <div className="flex items-start justify-between gap-2">
+        <div className="space-y-2">
+          <div className="flex items-center gap-2">
+            <p className="font-medium">{task.title}</p>
+            <Badge variant={task.completed ? "default" : "secondary"}>
               {task.completed ? "Done" : "Pending"}
             </Badge>
           </div>
           {task.description && (
-            <p className="text-sm text-muted-foreground mt-1 line-clamp-2">
-              {task.description}
-            </p>
+            <p className="text-sm text-muted-foreground">{task.description}</p>
           )}
-          <div className="flex items-center gap-1 mt-1.5 text-xs text-muted-foreground/60">
+          <div className="flex items-center gap-1 text-[11px] text-muted-foreground/60">
             <Calendar className="size-3" />
-            {new Date(task.createdAt).toLocaleDateString(undefined, {
-              month: "short",
-              day: "numeric",
-              year: "numeric",
-            })}
+            <span>
+              {new Date(task.createdAt).toLocaleDateString(undefined, {
+                month: "short",
+                day: "numeric",
+                year: "numeric",
+              })}
+            </span>
           </div>
         </div>
-
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="icon" className="size-8 shrink-0">
-              <Ellipsis className="size-4" />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuItem onClick={() => setEditOpen(true)}>
-              <Pencil className="size-4" />
-              Edit
-            </DropdownMenuItem>
-            <DropdownMenuItem onClick={handleToggleComplete}>
-              {task.completed ? (
-                <CircleDashed className="size-4" />
-              ) : (
-                <CircleCheck className="size-4" />
-              )}
-              {task.completed ? "Mark pending" : "Mark done"}
-            </DropdownMenuItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem
-              className="text-destructive focus:text-destructive"
-              onClick={() => setDeleteOpen(true)}
-            >
-              <Trash2 className="size-4" />
-              Delete
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+        {ActionsMenu}
       </div>
-
-      <EditTaskDialog
-        task={task}
-        open={editOpen}
-        onOpenChange={setEditOpen}
-        onTaskUpdated={onTaskUpdated}
-      />
-
-      <Dialog open={deleteOpen} onOpenChange={setDeleteOpen}>
-        <DialogContent className="sm:max-w-md">
-          <DialogHeader>
-            <DialogTitle>Delete task</DialogTitle>
-            <DialogDescription>
-              Are you sure you want to delete "{task.title}"? This action
-              cannot be undone.
-            </DialogDescription>
-          </DialogHeader>
-          <DialogFooter>
-            <Button
-              variant="outline"
-              onClick={() => setDeleteOpen(false)}
-              disabled={deleting}
-            >
-              Cancel
-            </Button>
-            <Button
-              variant="destructive"
-              onClick={handleDelete}
-              disabled={deleting}
-            >
-              {deleting && <Spinner />}
-              Delete
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-    </>
+    </div>
   )
 }
+
+export default TaskItem

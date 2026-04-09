@@ -1,15 +1,15 @@
-import LoginPage from "../../pages/login-page";
-import RegisterPage from "../../pages/register-page";
-import TwoFactorPage from "../../pages/two-factor-page";
-import ForgotPasswordPage from "../../pages/forgot-password-page";
-import ResetPasswordPage from "../../pages/reset-password-page";
-import SetPasswordPage from "../../pages/set-password-page";
-import EmailVerificationPage from "../../pages/email-verification-page";
-import HomePage from "../../pages/home-page";
-import SettingsPage from "../../pages/settings-page";
-import TasksPage from "../../pages/tasks-page";
+import LoginPage from "../../pages/auth/login-page";
+import RegisterPage from "../../pages/auth/register-page";
+import TwoFactorPage from "../../pages/auth/two-factor-page";
+import ForgotPasswordPage from "../../pages/auth/forgot-password-page";
+import ResetPasswordPage from "../../pages/auth/reset-password-page";
+import SetPasswordPage from "../../pages/auth/set-password-page";
+import EmailVerificationPage from "../../pages/auth/email-verification-page";
+import HomePage from "../../pages/app/home-page";
+import TasksPage from "../../pages/app/tasks-page";
 
 import { AUTH_ROUTES, PROTECTED_ROUTES } from "./route-paths";
+import NotImplemented from "@/pages/app/not-implemented";
 
 export const authenticationRoutePaths = [
   { path: AUTH_ROUTES.LOGIN, element: <LoginPage /> },
@@ -19,10 +19,10 @@ export const authenticationRoutePaths = [
   { path: AUTH_ROUTES.RESET_PASSWORD, element: <ResetPasswordPage /> },
   { path: AUTH_ROUTES.SET_PASSWORD, element: <SetPasswordPage /> },
   { path: AUTH_ROUTES.REQUEST_EMAIL, element: <EmailVerificationPage /> },
+  { path: AUTH_ROUTES.NOT_IMPLEMENTED, element: <NotImplemented /> },
 ];
 
 export const protectedRoutePaths = [
   { path: PROTECTED_ROUTES.DASHBOARD, element: <HomePage /> },
-  { path: PROTECTED_ROUTES.SETTINGS, element: <SettingsPage /> },
   { path: PROTECTED_ROUTES.TASKS, element: <TasksPage /> },
 ];

@@ -7,7 +7,7 @@ import ProtectedRoute from "@/routes/protected-route";
 import AuthRoute from "@/routes/auth-route";
 import BaseLayout from "@/layout/base-layout";
 import AppLayout from "@/layout/app-layout";
-// import NotFoundPage from "@/pages/not-found-page";
+import NotFoundPage from "@/pages/app/not-found-page";
 
 const AppRoutes = () => {
   return (
@@ -28,9 +28,9 @@ const AppRoutes = () => {
         </Route>
       </Route>
 
-      {/* <Route element={<BaseLayout />}>
+      <Route element={<BaseLayout />}>
         <Route path="*" element={<NotFoundPage />} />
-      </Route> */}
+      </Route>
     </Routes>
   );
 };

@@ -6,6 +6,7 @@ export const AUTH_ROUTES = {
   RESET_PASSWORD: "/auth/reset-password",
   SET_PASSWORD: "/auth/set-password",
   REQUEST_EMAIL: "/auth/email-verification",
+  NOT_IMPLEMENTED: "/not-implemented",
 } as const;
 
 export const PROTECTED_ROUTES = {

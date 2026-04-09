@@ -7,6 +7,7 @@ import {
   ENABLED_OAUTH_PROVIDERS,
   SUPPORTED_OAUTH_PROVIDER_DETAILS,
 } from "@/lib/auth/o-auth-providers"
+import { PROTECTED_ROUTES } from "@/routes/common/route-paths"
 
 const SocialAuthButtons = () => {
   return (
@@ -22,7 +23,7 @@ const SocialAuthButtons = () => {
             action={async () => {
               const result = await authClient.signIn.social({
                 provider,
-                callbackURL: toFrontendUrl("/"),
+                callbackURL: toFrontendUrl(PROTECTED_ROUTES.DASHBOARD),
               })
 
               if (result?.error) {

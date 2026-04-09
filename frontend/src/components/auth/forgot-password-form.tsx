@@ -10,6 +10,7 @@ import { Field, FieldContent, FieldError, FieldGroup, FieldLabel } from "@/compo
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
+import { AUTH_ROUTES } from "@/routes/common/route-paths";
 
 const forgotPasswordSchema = z.object({
   email: z
@@ -34,7 +35,7 @@ const ForgotPasswordForm = () => {
     await authClient.requestPasswordReset(
       {
         email: data.email,
-        redirectTo: toFrontendUrl("/auth/reset-password"),
+        redirectTo: toFrontendUrl(AUTH_ROUTES.RESET_PASSWORD),
       },
       {
         onError: (error) => {

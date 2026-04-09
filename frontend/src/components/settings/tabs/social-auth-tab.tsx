@@ -4,15 +4,9 @@ import { useEffect, useMemo, useState } from "react"
 import type { Account } from "better-auth"
 import { Plus, Trash2 } from "lucide-react"
 import { toast } from "sonner"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
+import SettingsHeader from "@/components/settings/settings-header"
 
 import {
   ENABLED_OAUTH_PROVIDERS,
@@ -22,7 +16,7 @@ import {
 import { PROTECTED_ROUTES } from "@/routes/common/route-paths"
 import { authClient } from "@/lib/auth/auth-client"
 import { toFrontendUrl } from "@/lib/auth/auth-urls"
-import LoadingSettings from "./loading-settings"
+import LoadingSettings from "../loading-settings"
 
 const SocialAuthTab = () => {
   const [accounts, setAccounts] = useState<Account[]>([])
@@ -112,20 +106,18 @@ const SocialAuthTab = () => {
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-base">Linked accounts</CardTitle>
-        <CardDescription>
-          View and manage your linked social accounts for faster sign-in.
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-3">
-        {ENABLED_OAUTH_PROVIDERS.length === 0 ? (
-          <div className="rounded-md border p-4 text-sm text-muted-foreground">
-            No social providers are enabled for this environment.
-          </div>
-        ) : (
-          ENABLED_OAUTH_PROVIDERS.map((provider) => {
+    <>
+      <SettingsHeader
+        title="Linked accounts"
+        description="Control how you access your account. You must have at least one login method linked."
+      />
+      {ENABLED_OAUTH_PROVIDERS.length === 0 ? (
+        <div className="rounded-md border border-dashed p-6 text-center text-sm text-muted-foreground">
+          No social providers are enabled for this environment.
+        </div>
+      ) : (
+        <div className="space-y-2">
+          {ENABLED_OAUTH_PROVIDERS.map((provider) => {
             const details = SUPPORTED_OAUTH_PROVIDER_DETAILS[provider]
             const linkedAccount = linkedSocialAccounts.find(
               (account) => account.providerId === provider
@@ -198,10 +190,10 @@ const SocialAuthTab = () => {
                 )}
               </div>
             )
-          })
-        )}
-      </CardContent>
-    </Card>
+          })}
+        </div>
+      )}
+    </>
   )
 }
 
