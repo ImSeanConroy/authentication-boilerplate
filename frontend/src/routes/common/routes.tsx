@@ -7,6 +7,7 @@ import SetPasswordPage from "../../pages/set-password-page";
 import EmailVerificationPage from "../../pages/email-verification-page";
 import HomePage from "../../pages/home-page";
 import SettingsPage from "../../pages/settings-page";
+import TasksPage from "../../pages/tasks-page";
 
 import { AUTH_ROUTES, PROTECTED_ROUTES } from "./route-paths";
 
@@ -23,4 +24,5 @@ export const authenticationRoutePaths = [
 export const protectedRoutePaths = [
   { path: PROTECTED_ROUTES.DASHBOARD, element: <HomePage /> },
   { path: PROTECTED_ROUTES.SETTINGS, element: <SettingsPage /> },
+  { path: PROTECTED_ROUTES.TASKS, element: <TasksPage /> },
 ];

@@ -35,7 +35,9 @@ export default function Home() {
           <Button asChild className="w-full" variant="outline" size="lg">
             <Link to={PROTECTED_ROUTES.SETTINGS}>Settings</Link>
           </Button>
-
+          <Button asChild className="w-full" variant="outline" size="lg">
+            <Link to={PROTECTED_ROUTES.TASKS}>Tasks</Link>
+          </Button>
           <BetterAuthButton
             className="w-full"
             size="lg"

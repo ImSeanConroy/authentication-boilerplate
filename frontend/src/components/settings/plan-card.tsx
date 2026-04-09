@@ -126,7 +126,7 @@ export default function PlanCard({
           action={() => onSubscriptionChange(plan.name)}
           className="w-full"
           size="sm"
-          variant={activeSubscription == null ? "default" : "outline"}
+            variant="default"
           successMessage={
             activeSubscription == null
               ? "Subscription started."

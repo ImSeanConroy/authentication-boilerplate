@@ -11,4 +11,5 @@ export const AUTH_ROUTES = {
 export const PROTECTED_ROUTES = {
   DASHBOARD: "/",
   SETTINGS: "/settings",
+  TASKS: "/tasks",
 } as const;

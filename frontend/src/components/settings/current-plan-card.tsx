@@ -101,7 +101,6 @@ export default function CurrentPlanCard({
             </div>
 
             <BetterAuthButton
-              variant="outline"
               size="sm"
               className="w-full"
               action={onBillingPortal}
