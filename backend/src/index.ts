@@ -11,6 +11,7 @@ import { auth } from "./lib/auth/auth.js";
 import { asyncHandler } from "./middleware/async-handler.middleware.js";
 import { errorHandler } from "./middleware/error-handler.middleware.js";
 import protectedRoutes from "./routes/protected.route.js";
+import { taskRoutes } from "./routes/index.js";
 import { logger } from "./common/config/logger.config.js";
 
 const app = express();
@@ -30,6 +31,7 @@ logger.info("Starting application", {
 app.use(
   cors({
     origin: trustedOrigins,
+    methods: ["GET", "POST", "PUT", "DELETE"],
     credentials: true,
   }),
 );
@@ -44,6 +46,8 @@ app.use(express.urlencoded({ extended: true }));
 // Routes
 // ---------------------------
 
+
+app.use(`${BASE_PATH}/tasks`, taskRoutes);
 app.use(`${BASE_PATH}/protected`, protectedRoutes);
 
 // Health check endpoint
