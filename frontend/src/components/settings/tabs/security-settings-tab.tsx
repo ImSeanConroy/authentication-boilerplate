@@ -2,8 +2,7 @@
 
 import { useEffect, useState } from "react"
 import type { Account } from "better-auth"
-import { CheckCircle2, KeyRound, Shield, XCircle } from "lucide-react"
-import { Badge } from "@/components/ui/badge"
+import { KeyRound, Shield } from "lucide-react"
 import { authClient } from "@/lib/auth/auth-client"
 import ChangePasswordForm from "@/components/settings/forms/change-password-form"
 import SetPasswordButton from "@/components/settings/set-password-button"
@@ -65,8 +64,8 @@ const SecuritySettingsTab = ({
         description="A summary of your account security settings."
       />
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="flex items-center gap-3 rounded-lg border p-3">
-          <div className="rounded-md border bg-muted p-2">
+        <div className="flex items-center gap-3 rounded-lg border p-3 border-primary/20 bg-primary/5">
+          <div className="rounded-md bg-primary/10 text-primary p-2">
             <KeyRound className="size-4" />
           </div>
           <div className="min-w-0 flex-1">
@@ -75,31 +74,17 @@ const SecuritySettingsTab = ({
               {hasPasswordAccount ? "Password enabled" : "No password set"}
             </p>
           </div>
-          <Badge variant={hasPasswordAccount ? "secondary" : "outline"} className="gap-1">
-            {hasPasswordAccount ? (
-              <><CheckCircle2 className="size-3 text-green-500" /> Set</>
-            ) : (
-              <><XCircle className="size-3 text-muted-foreground" /> Not set</>
-            )}
-          </Badge>
         </div>
-        <div className="flex items-center gap-3 rounded-lg border p-3">
-          <div className="rounded-md border bg-muted p-2">
+        <div className="flex items-center gap-3 rounded-lg border p-3 border-primary/20 bg-primary/5">
+          <div className="rounded-md bg-primary/10 text-primary p-2">
             <Shield className="size-4" />
           </div>
           <div className="min-w-0 flex-1">
             <p className="text-sm font-medium">Two-factor</p>
             <p className="text-xs text-muted-foreground">
-              {isTwoFactorEnabled ? "Security enabled" : "Security disabled"}
+              {isTwoFactorEnabled ? "Extra security enabled" : "Extra security disabled"}
             </p>
           </div>
-          <Badge variant={isTwoFactorEnabled ? "secondary" : "outline"} className="gap-1">
-            {isTwoFactorEnabled ? (
-              <><CheckCircle2 className="size-3 text-green-500" /> On</>
-            ) : (
-              <><XCircle className="size-3 text-muted-foreground" /> Off</>
-            )}
-          </Badge>
         </div>
       </div>
 

@@ -64,7 +64,7 @@ const ResetPasswordPage = () => {
 
   if (token == null || error != null) {
     return (
-      <div className="flex min-h-svh w-full items-center justify-center bg-primary/5 p-3 sm:p-4 md:p-6">
+      <div className="flex min-h-svh w-full items-center justify-center p-3 sm:p-4 md:p-6">
         <CardWrapper
           headerTitle="Invalid reset link"
           headerLabel="This password reset link is invalid or has expired."
@@ -79,7 +79,7 @@ const ResetPasswordPage = () => {
   }
 
   return (
-    <div className="flex min-h-svh w-full items-center justify-center bg-accent p-3 sm:p-4 md:p-6">
+    <div className="flex min-h-svh w-full items-center justify-center p-3 sm:p-4 md:p-6">
       <CardWrapper
         headerTitle="Reset your password"
         headerLabel="Choose a new password to continue."

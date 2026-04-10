@@ -6,7 +6,6 @@ import { CheckCircle2, Plus, Trash2 } from "lucide-react"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { cn } from "@/lib/utils"
 import SettingsHeader from "@/components/settings/settings-header"
 
 import {
@@ -115,7 +114,7 @@ const SocialAuthTab = () => {
 
       {/* Summary */}
       <div className="flex items-center gap-2 rounded-lg border p-3">
-        <CheckCircle2 className="size-4 text-green-500" />
+        <CheckCircle2 className="size-4 text-muted-foreground" />
         <p className="text-sm">
           <span className="font-medium">{linkedSocialAccounts.length}</span>{" "}
           <span className="text-muted-foreground">
@@ -144,12 +143,12 @@ const SocialAuthTab = () => {
             return (
               <div
                 key={provider}
-                className={cn(
-                  "flex items-center justify-between gap-3 rounded-lg border p-3 transition-colors"
-                )}
+                className={`flex items-center justify-between gap-3 rounded-lg border p-3 transition-colors ${
+                  linkedAccount && "border-primary/20 bg-primary/5"
+                }`}
               >
                 <div className="flex items-center gap-3">
-                  <div className="relative border rounded-md bg-muted p-2">
+                  <div className={`rounded-md p-2 ${linkedAccount ? "bg-primary/10" : "border bg-muted/10 text-muted-foreground"}`}>
                     <details.Icon className="size-5" />
                   </div>
                   <div>
@@ -175,7 +174,7 @@ const SocialAuthTab = () => {
                     <Button
                       type="button"
                       size="sm"
-                      variant="destructive"
+                      variant="outline"
                       className="w-24 justify-center"
                       disabled={!canRemoveAccount}
                       onClick={async () => {

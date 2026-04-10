@@ -68,7 +68,7 @@ const TasksPage = () => {
           <SidebarTrigger className="-ml-1" />
           <Separator
             orientation="vertical"
-            className="mr-2 data-[orientation=vertical]:h-4"
+            className="mr-2 mt-2 data-[orientation=vertical]:h-4 bg-muted-foreground/50"
           />
           <Breadcrumb>
             <BreadcrumbList>
@@ -94,13 +94,20 @@ const TasksPage = () => {
 
             <div className="grid gap-5 lg:grid-cols-3">
               <Card className="col-span-2 gap-4">
-                <CardHeader className="pb-2">
+                <CardHeader>
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <span className="inline-flex size-7 items-center justify-center rounded-md bg-primary/10 text-primary">
-                        <ClipboardList className="size-4" />
+                    <div className="flex items-center gap-3">
+                      <span className="inline-flex size-10 items-center justify-center rounded-lg bg-accent text-primary">
+                        <ClipboardList className="size-6" />
                       </span>
-                      <CardTitle>All Tasks</CardTitle>
+                      <div>
+                        <CardTitle>All Tasks</CardTitle>
+                        <CardDescription>
+                          {tasks.length
+                            ? `${pendingCount} pending · ${completedCount} completed`
+                            : "No tasks yet — create one to get started."}
+                        </CardDescription>
+                      </div>
                     </div>
                     <div className="flex items-center gap-2">
                       <Button
@@ -121,11 +128,7 @@ const TasksPage = () => {
                       </Button>
                     </div>
                   </div>
-                  <CardDescription>
-                    {tasks.length
-                      ? `${pendingCount} pending · ${completedCount} completed`
-                      : "No tasks yet — create one to get started."}
-                  </CardDescription>
+                  <CardDescription></CardDescription>
                 </CardHeader>
                 <CardContent>
                   {tasks.length ? (
@@ -143,11 +146,14 @@ const TasksPage = () => {
                       </div>
                     )
                   ) : (
-                    <div className="rounded-lg border">
+                    <div className="rounded-lg border h-100 flex items-center justify-center">
                       <Empty>
                         <EmptyHeader>
-                          <EmptyMedia variant="icon">
-                            <ClipboardCheck />
+                          <EmptyMedia
+                            variant="icon"
+                            className="bg-accent text-primary"
+                          >
+                            <ClipboardCheck className="text-primary" />
                           </EmptyMedia>
                           <EmptyTitle>No tasks yet</EmptyTitle>
                           <EmptyDescription>
@@ -155,7 +161,10 @@ const TasksPage = () => {
                           </EmptyDescription>
                         </EmptyHeader>
                         <EmptyContent>
-                          <Button onClick={() => onOpen("createTask")}>
+                          <Button
+                            variant="outline"
+                            onClick={() => onOpen("createTask")}
+                          >
                             <Plus className="size-4" />
                             Create Task
                           </Button>
@@ -167,14 +176,18 @@ const TasksPage = () => {
               </Card>
 
               <Card className="gap-4">
-                <CardHeader className="pb-2">
-                  <div className="flex items-center gap-2">
-                    <span className="inline-flex size-7 items-center justify-center rounded-md bg-accent text-accent-foreground">
-                      <CheckCircle2 className="size-4" />
+                <CardHeader>
+                  <div className="flex items-center gap-3">
+                    <span className="inline-flex size-10 items-center justify-center rounded-lg bg-accent text-accent-foreground">
+                      <CheckCircle2 className="size-6 text-primary" />
                     </span>
-                    <CardTitle>Quick Actions</CardTitle>
+                    <div>
+                      <CardTitle>Pending Tasks</CardTitle>
+                      <CardDescription>
+                        What needs your attention?
+                      </CardDescription>
+                    </div>
                   </div>
-                  <CardDescription>Manage your task list</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-3">
                   <Button
@@ -184,17 +197,17 @@ const TasksPage = () => {
                     <Plus className="size-4" />
                     Create New Task
                   </Button>
-                  <div className="rounded-lg border bg-accent/30 px-4 py-3 shadow-xs">
+                  <div className="rounded-md border bg-accent/30 px-3 py-2 shadow-xs">
                     <div className="flex items-center gap-2">
-                      <Circle className="size-3.5 text-muted-foreground" />
+                      <Circle className="size-4 text-muted-foreground" />
                       <p className="text-sm font-medium">
                         {pendingCount} Pending
                       </p>
                     </div>
                   </div>
-                  <div className="rounded-lg border bg-accent/30 px-4 py-3 shadow-xs">
+                  <div className="rounded-md border bg-accent/30 px-3 py-2 shadow-xs">
                     <div className="flex items-center gap-2">
-                      <CheckCircle2 className="size-3.5 text-primary" />
+                      <CheckCircle2 className="size-4 text-primary" />
                       <p className="text-sm font-medium">
                         {completedCount} Completed
                       </p>

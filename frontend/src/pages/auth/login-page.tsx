@@ -10,7 +10,7 @@ const LoginPage = () => {
   const navigate = useNavigate()
 
   return (
-    <div className="flex min-h-svh w-full items-center justify-center bg-primary/5 p-3 sm:p-4 md:p-6">
+    <div className="flex min-h-svh w-full items-center justify-center p-3 sm:p-4 md:p-6">
       <CardWrapper
         headerTitle="Welcome back"
         headerLabel="Sign in with your email and password to continue."
@@ -18,7 +18,7 @@ const LoginPage = () => {
         backButtonLinkLabel="Sign up"
         backButtonHref={AUTH_ROUTES.REGISTER}
         // imgUrl="/example.png"
-      >
+        >
         <div className="flex flex-col gap-3">
           <SocialAuthButtons />
           <div className="relative py-0.5">
@@ -38,7 +38,7 @@ const LoginPage = () => {
               `${AUTH_ROUTES.REQUEST_EMAIL}?email=${encodeURIComponent(email)}`
             )
           }}
-        />
+          />
       </CardWrapper>
     </div>
   )

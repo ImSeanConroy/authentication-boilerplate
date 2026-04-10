@@ -101,7 +101,7 @@ const NotificationSettingsTab = () => {
               )}
             >
               <div className="flex items-center gap-3">
-                <div className="rounded-md bg-muted p-2">
+                <div className="rounded-md bg-primary/10 text-primary p-2">
                   <option.icon className="size-4" />
                 </div>
                 <div className="space-y-0.5">

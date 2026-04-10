@@ -66,7 +66,7 @@ export default function PlanCard({
   return (
     <div
       className={`relative flex flex-col rounded-lg border p-4 ${
-        isCurrent ? "border-primary/50 bg-primary/5" : "border-border"
+        isCurrent && "border-primary/20 bg-primary/5"
       }`}
     >
       <div className="mb-3 flex items-center justify-between">

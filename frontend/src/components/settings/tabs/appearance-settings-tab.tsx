@@ -97,18 +97,12 @@ const AppearanceSettingsTab = () => {
               className={cn(
                 "group relative flex flex-col gap-2.5 rounded-lg border p-2.5 text-left transition-all",
                 isActive
-                  ? "border-primary ring-1 ring-primary/20"
+                  ? "border-primary/20 ring-primary/20 bg-primary/5"
                   : "border-border hover:border-primary/40"
               )}
             >
               <ThemePreview mode={option.preview} />
               <div className="flex items-center gap-2 px-0.5">
-                {/* <option.icon
-                  className={cn(
-                    "size-4 shrink-0",
-                    isActive ? "text-primary" : "text-muted-foreground"
-                  )}
-                /> */}
                 <div className="min-w-0">
                   <span className="text-xs font-medium">{option.label}</span> -{" "}
                   <span className="text-xs text-muted-foreground">

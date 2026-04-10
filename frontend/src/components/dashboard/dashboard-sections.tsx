@@ -19,14 +19,18 @@ import TaskItem from "@/components/tasks/task-item"
 const PendingTasks = ({ tasks }: { tasks: Task[] }) => {
   return (
     <Card className="col-span-2 gap-4">
-      <CardHeader className="pb-2">
-        <div className="flex items-center gap-2">
-          <span className="inline-flex size-7 items-center justify-center rounded-md bg-primary/10 text-primary">
-            <ClipboardList className="size-4" />
+      <CardHeader>
+        <div className="flex items-center gap-3">
+          <span className="inline-flex size-10 items-center justify-center rounded-lg bg-accent text-primary">
+            <ClipboardList className="size-6" />
           </span>
-          <CardTitle>Pending Tasks</CardTitle>
+          <div>
+            <CardTitle>Pending Tasks</CardTitle>
+            <CardDescription>
+              What needs your attention right now?
+            </CardDescription>
+          </div>
         </div>
-        <CardDescription>What needs your attention right now?</CardDescription>
       </CardHeader>
       <CardContent className="grid gap-3">
         {tasks.length ? (
@@ -34,11 +38,14 @@ const PendingTasks = ({ tasks }: { tasks: Task[] }) => {
             <TaskItem key={task.id} task={task} variant="list" />
           ))
         ) : (
-          <div className="rounded-lg border">
+          <div className="rounded-lg border h-100 flex items-center justify-center">
             <Empty>
               <EmptyHeader>
-                <EmptyMedia variant="icon">
-                  <Sparkles />
+                <EmptyMedia
+                  variant="icon"
+                  className="bg-accent"
+                >
+                  <Sparkles className="text-primary" />
                 </EmptyMedia>
                 <EmptyTitle>All caught up!</EmptyTitle>
                 <EmptyDescription>

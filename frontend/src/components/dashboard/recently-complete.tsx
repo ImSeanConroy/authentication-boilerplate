@@ -19,14 +19,16 @@ import TaskItem from "@/components/tasks/task-item"
 const RecentlyCompleted = ({ tasks }: { tasks: Task[] }) => {
   return (
     <Card className="gap-4">
-      <CardHeader className="pb-2">
-        <div className="flex items-center gap-2">
-          <span className="inline-flex size-7 items-center justify-center rounded-md bg-accent text-accent-foreground">
-            <CalendarClock className="size-4" />
+      <CardHeader>
+        <div className="flex items-center gap-3">
+          <span className="inline-flex size-10 items-center justify-center rounded-lg bg-accent text-accent-foreground">
+            <CalendarClock className="size-6 text-primary" />
           </span>
-          <CardTitle>Recently Completed</CardTitle>
+          <div>
+            <CardTitle>Recently Completed</CardTitle>
+            <CardDescription>Nice work!</CardDescription>
+          </div>
         </div>
-        <CardDescription>Nice work!</CardDescription>
       </CardHeader>
       <CardContent className="space-y-3">
         {tasks.length ? (
@@ -34,11 +36,11 @@ const RecentlyCompleted = ({ tasks }: { tasks: Task[] }) => {
             <TaskItem key={task.id} task={task} variant="list" />
           ))
         ) : (
-          <div className="rounded-lg border">
+          <div className="rounded-lg border h-100 flex items-center justify-center">
             <Empty>
               <EmptyHeader>
-                <EmptyMedia variant="icon">
-                  <PartyPopper />
+                <EmptyMedia variant="icon" className="bg-accent">
+                  <PartyPopper className="text-primary" />
                 </EmptyMedia>
                 <EmptyTitle>Nothing yet</EmptyTitle>
                 <EmptyDescription>

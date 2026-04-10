@@ -1,6 +1,5 @@
-import { Globe, Monitor, Smartphone, Tablet, Trash2 } from "lucide-react"
+import { Monitor, Smartphone, Tablet, Trash2 } from "lucide-react"
 import type { Session } from "better-auth"
-import { Badge } from "@/components/ui/badge"
 import { cn } from "@/lib/utils"
 
 import { authClient } from "@/lib/auth/auth-client"
@@ -19,20 +18,20 @@ const formatDate = (value: Date | string) => {
   }).format(new Date(value))
 }
 
-const formatRelativeTime = (value: Date | string) => {
-  const now = Date.now()
-  const date = new Date(value).getTime()
-  const diffMs = now - date
-  const diffMin = Math.floor(diffMs / 60_000)
+// const formatRelativeTime = (value: Date | string) => {
+//   const now = Date.now()
+//   const date = new Date(value).getTime()
+//   const diffMs = now - date
+//   const diffMin = Math.floor(diffMs / 60_000)
 
-  if (diffMin < 1) return "Just now"
-  if (diffMin < 60) return `${diffMin}m ago`
-  const diffHr = Math.floor(diffMin / 60)
-  if (diffHr < 24) return `${diffHr}h ago`
-  const diffDay = Math.floor(diffHr / 24)
-  if (diffDay < 30) return `${diffDay}d ago`
-  return formatDate(value)
-}
+//   if (diffMin < 1) return "Just now"
+//   if (diffMin < 60) return `${diffMin}m ago`
+//   const diffHr = Math.floor(diffMin / 60)
+//   if (diffHr < 24) return `${diffHr}h ago`
+//   const diffDay = Math.floor(diffHr / 24)
+//   if (diffDay < 30) return `${diffDay}d ago`
+//   return formatDate(value)
+// }
 
 const parseUserAgent = (userAgent?: string | null) => {
   if (!userAgent) return { browser: null, os: null, device: "desktop" as const }
@@ -88,27 +87,24 @@ const SessionCard = ({
 }: SessionCardProps) => {
   const { browser, os, device } = parseUserAgent(session.userAgent)
   const deviceLabel = browser && os ? `${browser} on ${os}` : browser || os || "Unknown device"
-  const ipAddress = (session as Session & { ipAddress?: string }).ipAddress
+  // const ipAddress = (session as Session & { ipAddress?: string }).ipAddress
 
   return (
     <div
       className={cn(
-        "flex items-center justify-between gap-3 rounded-lg border p-4 py-3 transition-colors",
+        "flex items-center justify-between gap-3 rounded-lg border p-3",
         isCurrentSession && "border-primary/30 bg-primary/5"
       )}
     >
       <div className="flex items-center gap-3">
-        <div className="relative rounded-md bg-muted p-2.5 border">
+        <div className="relative rounded-md bg-primary/10 text-primary p-2">
           <DeviceIcon device={device} />
-          {isCurrentSession && (
-            <span className="absolute -top-0.5 -right-0.5 size-2.5 rounded-full bg-green-500 ring-2 ring-background" />
-          )}
         </div>
         <div className="space-y-0.5">
           <div className="flex items-center gap-2">
             <p className="text-sm font-medium">{deviceLabel}</p>
           </div>
-          <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+          {/* <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
             {ipAddress && (
               <>
                 <Globe className="size-3" />
@@ -117,7 +113,7 @@ const SessionCard = ({
               </>
             )}
             <span>Active {formatRelativeTime(session.updatedAt)}</span>
-          </div>
+          </div> */}
           <p className="text-[11px] text-muted-foreground/60">
             Created {formatDate(session.createdAt)} · Expires {formatDate(session.expiresAt)}
           </p>

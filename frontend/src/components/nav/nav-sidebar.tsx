@@ -4,10 +4,10 @@ import * as React from "react"
 import { Link } from "react-router-dom"
 import {
   CheckSquare,
+  Command,
   LayoutDashboard,
   LifeBuoy,
   Send,
-  ShieldCheck,
 } from "lucide-react"
 import NavMain from "@/components/nav/nav-main"
 import NavSecondary from "@/components/nav/nav-secondary"
@@ -47,11 +47,11 @@ const NavSidebar = ({ ...props }: React.ComponentProps<typeof Sidebar>) => {
             <SidebarMenuButton size="lg" asChild>
               <Link to={PROTECTED_ROUTES.DASHBOARD}>
                 <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
-                  <ShieldCheck className="size-4" />
+                  <Command className="size-4" />
                 </div>
                 <div className="grid flex-1 text-left text-sm leading-tight">
                   <span className="truncate font-semibold">Authentication</span>
-                  <span className="truncate text-xs">Workspace</span>
+                  <span className="truncate text-xs">Proof of Concept</span>
                 </div>
               </Link>
             </SidebarMenuButton>

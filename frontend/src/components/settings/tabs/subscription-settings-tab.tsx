@@ -166,8 +166,8 @@ export default function SubscriptionsTab() {
             : "You don't have an active subscription."
         }
       />
-      <div className="flex items-center gap-4 rounded-lg border p-4">
-        <div className="flex size-10 border items-center justify-center rounded-md bg-primary/10 text-primary">
+      <div className="flex items-center gap-4 rounded-lg border p-3 border-primary/20 bg-primary/5">
+        <div className="rounded-md bg-primary/10 text-primary p-2">
           {hasActivePlan ? <Sparkles className="size-5" /> : <CreditCard className="size-5" />}
         </div>
         <div className="min-w-0 flex-1">
