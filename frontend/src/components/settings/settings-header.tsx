@@ -9,7 +9,7 @@ interface SettingsHeaderProps {
 const SettingsHeader = ({ title, description }: SettingsHeaderProps) => {
   return (
     <>
-      <Separator />
+      <Separator className="bg-muted-foreground/40" />
       <div className="flex items-center justify-between">
         <div className="space-y-2">
           <Label>{title}</Label>

@@ -48,54 +48,101 @@ const SETTINGS_TABS: {
   label: string
   description: string
   icon: React.ElementType
+  keywords: string[]
 }[] = [
   {
     value: "account",
     label: "Profile",
     description: "Manage your personal information and account details.",
     icon: User,
+    keywords: ["name", "email", "avatar", "username", "account", "personal"],
   },
   {
     value: "security",
     label: "Security",
-    description: "Update your password and configure two-factor authentication.",
+    description:
+      "Update your password and configure two-factor authentication.",
     icon: Shield,
+    keywords: [
+      "password",
+      "reset",
+      "2fa",
+      "two-factor",
+      "authenticator",
+      "otp",
+      "login",
+    ],
   },
   {
     value: "social",
     label: "Connected Accounts",
     description: "Connect or remove third-party login providers.",
     icon: LinkIcon,
+    keywords: [
+      "google",
+      "github",
+      "facebook",
+      "twitter",
+      "oauth",
+      "sso",
+      "social",
+      "provider",
+      "link",
+    ],
   },
   {
     value: "sessions",
     label: "Active Sessions",
     description: "Review and manage devices with account access.",
     icon: Monitor,
+    keywords: ["device", "logout", "revoke", "browser", "token", "active"],
   },
   {
     value: "billing",
     label: "Subscription & Billing",
     description: "View your plan, payment methods, and invoices.",
     icon: CreditCard,
+    keywords: [
+      "plan",
+      "payment",
+      "invoice",
+      "upgrade",
+      "downgrade",
+      "card",
+      "stripe",
+      "pro",
+      "trial",
+    ],
   },
   {
     value: "appearance",
     label: "Appearance",
     description: "Personalize your theme and interface preferences.",
     icon: Palette,
+    keywords: ["theme", "dark", "light", "color", "font", "display", "ui"],
   },
   {
     value: "notifications",
     label: "Notifications",
     description: "Control which notifications and emails you receive.",
     icon: Bell,
+    keywords: ["email", "alert", "push", "digest", "unsubscribe", "remind"],
   },
 ]
 
 const SECONDARY_ITEMS = [
-  { key: "privacy", label: "Privacy Policy", icon: ShieldCheck, link: PROTECTED_ROUTES.NOT_IMPLEMENTED },
-  { key: "terms", label: "Terms of Service", icon: FileText, link: PROTECTED_ROUTES.NOT_IMPLEMENTED },
+  {
+    key: "privacy",
+    label: "Privacy Policy",
+    icon: ShieldCheck,
+    link: PROTECTED_ROUTES.NOT_IMPLEMENTED,
+  },
+  {
+    key: "terms",
+    label: "Terms of Service",
+    icon: FileText,
+    link: PROTECTED_ROUTES.NOT_IMPLEMENTED,
+  },
 ]
 
 const SettingsModal = () => {
@@ -119,9 +166,14 @@ const SettingsModal = () => {
 
   const activeItem = SETTINGS_TABS.find((t) => t.value === resolvedActiveMenu)
 
-  const filteredTabs = SETTINGS_TABS.filter((tab) =>
-    tab.label.toLowerCase().includes(search.toLowerCase())
-  )
+  const filteredTabs = SETTINGS_TABS.filter((tab) => {
+    const q = search.toLowerCase()
+    return (
+      tab.label.toLowerCase().includes(q) ||
+      tab.description.toLowerCase().includes(q) ||
+      tab.keywords.some((k) => k.includes(q))
+    )
+  })
 
   useEffect(() => {
     if (isModalOpen) {
@@ -138,7 +190,7 @@ const SettingsModal = () => {
 
   return (
     <Dialog open={isModalOpen} onOpenChange={handleOpenChange}>
-      <DialogContent className="h-[90vh] overflow-hidden p-0 md:max-w-212.5">
+      <DialogContent className="h-[90vh] overflow-hidden p-0 md:max-w-212.5 dark">
         <SidebarProvider
           className="flex w-full"
           style={{ "--sidebar-width": "18rem" } as CSSProperties}
@@ -192,7 +244,10 @@ const SettingsModal = () => {
                     {SECONDARY_ITEMS.map(({ key, label, icon: Icon, link }) => (
                       <SidebarMenuItem key={key}>
                         <SidebarMenuButton asChild size="sm" onClick={onClose}>
-                          <Link to={link} className="flex w-full cursor-pointer items-center gap-2 text-left">
+                          <Link
+                            to={link}
+                            className="flex w-full cursor-pointer items-center gap-2 text-left"
+                          >
                             <Icon className="size-4" />
                             <span>{label}</span>
                           </Link>
@@ -240,9 +295,7 @@ const SettingsModal = () => {
                       onStatusChanged={() => navigate(0)}
                     />
                   )}
-                  {resolvedActiveMenu === "social" && (
-                    <SocialAuthTab />
-                  )}
+                  {resolvedActiveMenu === "social" && <SocialAuthTab />}
                   {resolvedActiveMenu === "sessions" && (
                     <SessionManagementTab
                       currentSessionToken={session.session.token}

@@ -72,16 +72,16 @@ const CreateTaskModal = () => {
 
   return (
     <Dialog open={isModalOpen} onOpenChange={handleClose}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="sm:max-w-md dark">
         <DialogHeader>
           <DialogTitle>Create Task</DialogTitle>
           <DialogDescription>Add a new task to your list.</DialogDescription>
         </DialogHeader>
         {isAtLimit ? (
-          <div className="rounded-md border border-destructive/30 bg-destructive/10 p-4 text-center text-sm">
-            <p className="font-medium text-destructive">Task limit reached</p>
+          <div className="rounded-md border border-destructive/30 bg-destructive/10 p-4 text-sm">
+            <p className="font-medium text-destructive">You have reached your Task limit</p>
             <p className="mt-1 text-muted-foreground">
-              You've used all {taskLimit} tasks on your current plan. Upgrade to unlock more.
+              You've hit the {taskLimit}-task limit on your current plan. Upgrade to keep creating without interruptions.
             </p>
             <Button
               variant="default"

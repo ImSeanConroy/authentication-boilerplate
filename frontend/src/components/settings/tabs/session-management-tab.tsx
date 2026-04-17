@@ -119,6 +119,7 @@ const SessionManagementTab = ({
             >
               <BetterAuthButton
                 variant="destructive"
+                className="w-full"
                 size="sm"
                 action={async () => {
                   const result = await authClient.revokeOtherSessions()

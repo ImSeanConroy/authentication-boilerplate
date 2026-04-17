@@ -33,7 +33,7 @@ const RecentlyCompleted = ({ tasks }: { tasks: Task[] }) => {
       <CardContent className="space-y-3">
         {tasks.length ? (
           tasks.map((task) => (
-            <TaskItem key={task.id} task={task} variant="list" />
+            <TaskItem key={task.id} task={task} />
           ))
         ) : (
           <div className="rounded-lg border h-100 flex items-center justify-center">

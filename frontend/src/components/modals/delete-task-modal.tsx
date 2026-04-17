@@ -39,7 +39,7 @@ const DeleteTaskModal = () => {
 
   return (
     <Dialog open={isModalOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="sm:max-w-md dark">
         <DialogHeader>
           <DialogTitle>Delete Task</DialogTitle>
           <DialogDescription>

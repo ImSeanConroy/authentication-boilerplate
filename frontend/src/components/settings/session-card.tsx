@@ -93,7 +93,7 @@ const SessionCard = ({
     <div
       className={cn(
         "flex items-center justify-between gap-3 rounded-lg border p-3",
-        isCurrentSession && "border-primary/30 bg-primary/5"
+        isCurrentSession ? "border-primary/30 bg-primary/5" : "border-muted-foreground/40"
       )}
     >
       <div className="flex items-center gap-3">

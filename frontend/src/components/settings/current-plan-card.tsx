@@ -83,7 +83,7 @@ const CurrentPlanCard = ({
           </BetterAuthButton>
         </div>
       ) : (
-        <div className="rounded-md border border-dashed p-6 text-center text-sm text-muted-foreground">
+        <div className="rounded-md border border-accent-foreground/40 p-6 text-center text-sm text-muted-foreground">
           You don&apos;t have an active subscription. Choose a plan below to get
           started.
         </div>

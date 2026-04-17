@@ -8,22 +8,22 @@ import { cn } from "@/lib/utils"
 const ThemePreview = ({ mode }: { mode: "light" | "dark" | "split" }) => {
   const light = {
     bg: "bg-white",
-    sidebar: "bg-gray-100",
+    sidebar: "bg-gray-100 border-gray-200",
     text: "bg-gray-300",
     accent: "bg-gray-200",
     bar: "bg-gray-400",
   }
   const dark = {
     bg: "bg-zinc-900",
-    sidebar: "bg-zinc-800",
+    sidebar: "bg-zinc-900 border-zinc-800",
     text: "bg-zinc-600",
     accent: "bg-zinc-700",
     bar: "bg-zinc-500",
   }
 
   const renderHalf = (s: typeof light, style?: React.CSSProperties) => (
-    <div className="absolute inset-0 flex" style={style}>
-      <div className={cn("w-1/3 space-y-1.5 p-1.5", s.sidebar)}>
+    <div className="absolute inset-0 flex " style={style}>
+      <div className={cn("w-1/3 space-y-1.5 p-1.5 border-r-2", s.sidebar)}>
         <div className={cn("h-1 w-3/4 rounded-full", s.bar)} />
         <div className={cn("h-1 w-full rounded-full", s.text)} />
         <div className={cn("h-1 w-full rounded-full", s.text)} />
@@ -119,9 +119,9 @@ const AppearanceSettingsTab = () => {
         title="Keyboard shortcut"
         description="You can quickly toggle the theme using a keyboard shortcut."
       />
-      <div className="rounded-md border p-3 text-sm text-muted-foreground">
+      <div className="rounded-md border border-muted-foreground/40 p-3 text-sm text-muted-foreground">
         Press{" "}
-        <kbd className="rounded border bg-muted px-1.5 py-0.5 font-mono text-xs">
+        <kbd className="rounded border border-muted-foreground/40 bg-muted px-1.5 py-0.5 font-mono text-xs">
           D
         </kbd>{" "}
         to toggle between light and dark mode.

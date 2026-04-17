@@ -113,7 +113,7 @@ const SocialAuthTab = () => {
       />
 
       {/* Summary */}
-      <div className="flex items-center gap-2 rounded-lg border p-3">
+      <div className="flex items-center gap-2 rounded-lg border border-muted-foreground/40 p-3">
         <CheckCircle2 className="size-4 text-muted-foreground" />
         <p className="text-sm">
           <span className="font-medium">{linkedSocialAccounts.length}</span>{" "}
@@ -122,8 +122,8 @@ const SocialAuthTab = () => {
           </span>
         </p>
         {!canRemoveAccount && (
-          <Badge variant="outline" className="ml-auto text-[10px]">
-            Minimum 1 required
+          <Badge variant="outline" className="ml-auto text-[10px] bg-accent-foreground/10">
+            Minimum 1 authentication method required
           </Badge>
         )}
       </div>
@@ -144,11 +144,11 @@ const SocialAuthTab = () => {
               <div
                 key={provider}
                 className={`flex items-center justify-between gap-3 rounded-lg border p-3 transition-colors ${
-                  linkedAccount && "border-primary/20 bg-primary/5"
+                  linkedAccount ? "border-primary/20 bg-primary/5" : "border border-muted-foreground/40"
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <div className={`rounded-md p-2 ${linkedAccount ? "bg-primary/10" : "border bg-muted/10 text-muted-foreground"}`}>
+                  <div className={`rounded-md p-2 ${linkedAccount ? "bg-primary/10 " : "border border border-muted-foreground/40"}`}>
                     <details.Icon className="size-5" />
                   </div>
                   <div>
@@ -197,7 +197,7 @@ const SocialAuthTab = () => {
                     type="button"
                     size="sm"
                     variant="outline"
-                    className="w-24 justify-center"
+                    className="w-24 justify-center "
                     onClick={async () => {
                       const result = await linkSocialAccount(provider)
                       if (result.error) {

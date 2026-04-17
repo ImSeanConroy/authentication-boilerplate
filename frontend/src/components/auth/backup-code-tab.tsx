@@ -55,12 +55,12 @@ const BackupCodeTab = () => {
                   disabled={form.formState.isSubmitting}
                 >
                   <InputOTPGroup className="w-full justify-center">
-                    <InputOTPSlot index={0} />
-                    <InputOTPSlot index={1} />
-                    <InputOTPSlot index={2} />
-                    <InputOTPSlot index={3} />
-                    <InputOTPSlot index={4} />
-                    <InputOTPSlot index={5} />
+                    <InputOTPSlot index={0} className="flex-1" />
+                    <InputOTPSlot index={1} className="flex-1" />
+                    <InputOTPSlot index={2} className="flex-1" />
+                    <InputOTPSlot index={3} className="flex-1" />
+                    <InputOTPSlot index={4} className="flex-1" />
+                    <InputOTPSlot index={5} className="flex-1" />
                   </InputOTPGroup>
                 </InputOTP>
                 {fieldState.invalid ? <FieldError errors={[fieldState.error]} /> : null}

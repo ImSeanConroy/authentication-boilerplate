@@ -65,11 +65,11 @@ export default function PlanCard({
 
   return (
     <div
-      className={`relative flex flex-col rounded-lg border p-4 ${
+      className={`relative flex flex-col rounded-lg border border-muted-foreground/40 p-4 ${
         isCurrent && "border-primary/20 bg-primary/5"
       }`}
     >
-      <div className="mb-3 flex items-center justify-between">
+      <div className="mb-1 flex items-center justify-between">
         <span className="text-sm font-medium capitalize">{plan.name}</span>
         {isCurrent && (
           <Badge variant="default" className="text-xs">

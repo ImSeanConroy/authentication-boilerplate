@@ -8,7 +8,7 @@ import { authClient } from "@/lib/auth/auth-client";
 import { PROTECTED_ROUTES } from "@/routes/common/route-paths";
 import { useNavigate } from "react-router-dom";
 import { Field, FieldContent, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
-import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
+import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@/components/ui/input-otp";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 
@@ -57,12 +57,12 @@ const TotpForm = () => {
                   disabled={form.formState.isSubmitting}
                 >
                   <InputOTPGroup className="w-full justify-center">
-                    <InputOTPSlot index={0} />
-                    <InputOTPSlot index={1} />
-                    <InputOTPSlot index={2} />
-                    <InputOTPSlot index={3} />
-                    <InputOTPSlot index={4} />
-                    <InputOTPSlot index={5} />
+                    <InputOTPSlot index={0} className="flex-1" />
+                    <InputOTPSlot index={1} className="flex-1" />
+                    <InputOTPSlot index={2} className="flex-1" />
+                    <InputOTPSlot index={3} className="flex-1" />
+                    <InputOTPSlot index={4} className="flex-1" />
+                    <InputOTPSlot index={5} className="flex-1" />
                   </InputOTPGroup>
                 </InputOTP>
                 {fieldState.invalid ? <FieldError errors={[fieldState.error]} /> : null}

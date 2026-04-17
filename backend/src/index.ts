@@ -46,7 +46,6 @@ app.use(express.urlencoded({ extended: true }));
 // Routes
 // ---------------------------
 
-
 app.use(`${BASE_PATH}/tasks`, taskRoutes);
 app.use(`${BASE_PATH}/protected`, protectedRoutes);
 

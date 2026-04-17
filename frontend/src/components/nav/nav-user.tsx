@@ -9,7 +9,6 @@ import {
   Lock,
   LogOut,
   Palette,
-  Settings,
   Sparkles,
   User,
 } from "lucide-react"
@@ -32,7 +31,6 @@ import {
 import { authClient } from "@/lib/auth/auth-client"
 import { AUTH_ROUTES } from "@/routes/common/route-paths"
 import { useModal } from "@/context/modal-context"
-import { Badge } from "../ui/badge"
 
 const NavUser = () => {
   const { isMobile } = useSidebar()
@@ -110,7 +108,7 @@ const NavUser = () => {
               </SidebarMenuButton>
             </DropdownMenuTrigger>
             <DropdownMenuContent
-              className="w-(--radix-dropdown-menu-trigger-width) min-w-64 rounded-lg"
+              className="w-(--radix-dropdown-menu-trigger-width) min-w-64 rounded-lg dark"
               side={isMobile ? "bottom" : "right"}
               align="end"
               sideOffset={4}
@@ -131,7 +129,7 @@ const NavUser = () => {
                 </div>
               </DropdownMenuLabel>
 
-              <DropdownMenuSeparator />
+              <DropdownMenuSeparator className="bg-muted-foreground/40" />
 
               <DropdownMenuGroup>
                 <DropdownMenuItem
@@ -164,7 +162,7 @@ const NavUser = () => {
                 </DropdownMenuItem>
               </DropdownMenuGroup>
 
-              <DropdownMenuSeparator />
+              <DropdownMenuSeparator className="bg-muted-foreground/40" />
 
               {!isProPlan && (
                 <>
@@ -179,7 +177,7 @@ const NavUser = () => {
                     </DropdownMenuItem>
                   </DropdownMenuGroup>
 
-                  <DropdownMenuSeparator />
+              <DropdownMenuSeparator className="bg-muted-foreground/40" />
                 </>
               )}
 

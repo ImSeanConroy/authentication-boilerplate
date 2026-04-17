@@ -11,9 +11,11 @@ import {
 import { useTasks } from "@/lib/use-tasks"
 import RecentlyCompleted from "@/components/dashboard/recently-complete"
 import PendingTasks from "@/components/dashboard/dashboard-sections"
+import { authClient } from "@/lib/auth/auth-client"
 
 const HomePage = () => {
   const { tasks, loading } = useTasks()
+  const { data: session } = authClient.useSession()
 
   const pendingTasks = tasks.filter((t) => !t.completed)
   const completedTasks = tasks
@@ -27,7 +29,7 @@ const HomePage = () => {
   return (
     <>
       <header className="flex h-12 shrink-0 items-center gap-2 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12">
-        <div className="flex items-center gap-2 px-4">
+        <div className="flex items-center gap-2 px-4 mt-1">
           <SidebarTrigger className="-ml-1" />
           <Separator
             orientation="vertical"
@@ -43,12 +45,12 @@ const HomePage = () => {
         </div>
       </header>
 
-      <div className="flex flex-1 flex-col gap-4 p-4 pt-0">
-        <div className="h-full flex-1 px-0 py-2 md:px-8">
-          <div className="mx-auto flex w-full max-w-6xl flex-col gap-5">
+      <div className="flex flex-1 flex-col gap-4 p-7 pt-1">
+        <div className="h-full flex-1 px-0 py-2">
+          <div className="flex w-full flex-col gap-6">
             <div className="space-y-1">
               <h2 className="text-2xl font-semibold tracking-tight">
-                Your Dashboard
+                Welcome back, {session?.user?.name?.split(" ")[0] || "there"}!
               </h2>
               <p className="text-sm text-muted-foreground">
                 A quick overview of what needs your attention.
@@ -60,7 +62,7 @@ const HomePage = () => {
                 Loading...
               </p>
             ) : (
-              <div className="grid gap-5 lg:grid-cols-3">
+              <div className="grid gap-5 grid-cols-1 lg:grid-cols-3">
                 <PendingTasks tasks={pendingTasks} />
                 <RecentlyCompleted tasks={completedTasks} />
               </div>

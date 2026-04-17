@@ -79,7 +79,7 @@ const NotificationSettingsTab = () => {
         description="Choose which emails you'd like to receive."
       />
 
-      <div className="flex items-center gap-2 rounded-lg border p-3">
+      <div className="flex items-center gap-2 rounded-lg border border-muted-foreground/40 p-3">
         <Mail className="size-4 text-muted-foreground" />
         <p className="text-sm">
           <span className="font-medium">{enabledCount}</span>{" "}
@@ -96,7 +96,7 @@ const NotificationSettingsTab = () => {
             <div
               key={option.key}
               className={cn(
-                "flex items-center justify-between gap-4 rounded-lg border p-3 transition-colors",
+                "flex items-center justify-between gap-4 rounded-lg border border-muted-foreground/40 p-3 transition-colors",
                 isEnabled && "border-primary/20 bg-primary/5"
               )}
             >

@@ -1,4 +1,4 @@
-import { and, eq, count } from "drizzle-orm";
+import { and, eq, count, asc } from "drizzle-orm";
 import { db } from "../db/db.js";
 import { task, subscription } from "../db/schema.js";
 import crypto from "node:crypto";
@@ -45,7 +45,7 @@ export const createTask = async (data: {
 
     if (taskCount >= taskLimit) {
       throw new ForbiddenException(
-        `Task limit reached. Your plan allows ${taskLimit} tasks. Upgrade your plan to create more.`
+        `Task limit reached. Your plan allows ${taskLimit} tasks. Upgrade your plan to create more.`,
       );
     }
   }
@@ -58,13 +58,25 @@ export const createTask = async (data: {
     })
     .returning();
 
-  logger.info("Task created", { context: "TaskService", taskId: created.id, userId: data.userId });
+  logger.info("Task created", {
+    context: "TaskService",
+    taskId: created.id,
+    userId: data.userId,
+  });
   return created;
 };
 
 export const getAllTasks = async (userId: string) => {
-  const tasks = await db.select().from(task).where(eq(task.userId, userId));
-  logger.debug("Tasks fetched", { context: "TaskService", userId, count: tasks.length });
+  const tasks = await db
+    .select()
+    .from(task)
+    .where(eq(task.userId, userId))
+    .orderBy(asc(task.completed), asc(task.title));
+  logger.debug("Tasks fetched", {
+    context: "TaskService",
+    userId,
+    count: tasks.length,
+  });
   return tasks;
 };
 
