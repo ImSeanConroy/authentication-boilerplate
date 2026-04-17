@@ -7,8 +7,8 @@ import { toast } from "sonner";
 import { authClient } from "@/lib/auth/auth-client";
 import { PROTECTED_ROUTES } from "@/routes/common/route-paths";
 import { useNavigate } from "react-router-dom";
-import { Field, FieldContent, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
-import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@/components/ui/input-otp";
+import { Field, FieldContent, FieldError, FieldGroup } from "@/components/ui/field";
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 
@@ -47,7 +47,6 @@ const TotpForm = () => {
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid} className="gap-2">
-              <FieldLabel htmlFor="totp-code">Code</FieldLabel>
               <FieldContent className="gap-2">
                 <InputOTP
                   id="totp-code"

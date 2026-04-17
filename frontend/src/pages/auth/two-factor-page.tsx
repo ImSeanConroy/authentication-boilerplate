@@ -1,8 +1,7 @@
 "use client"
 
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import CardWrapper from "@/components/auth/card-wrapper"
 import TotpForm from "@/components/auth/totp-form"
 import BackupCodeTab from "@/components/auth/backup-code-tab"
@@ -12,6 +11,7 @@ import { PROTECTED_ROUTES } from "@/routes/common/route-paths"
 const TwoFactorPage = () => {
   const navigate = useNavigate()
   const { data: session, isPending: loading } = authClient.useSession()
+  const [usingBackupCode, setUsingBackupCode] = useState(false)
 
   useEffect(() => {
     if (!loading && session != null) {
@@ -30,23 +30,27 @@ const TwoFactorPage = () => {
   return (
     <CardWrapper
       headerTitle="Two-factor authentication"
-      headerLabel="Enter your authenticator code or a backup code to continue"
-      // imgUrl="/example.png"
+      headerLabel={
+        usingBackupCode
+          ? "Enter a backup code to continue"
+          : "Enter your authenticator code to continue"
+      }
     >
-      <Tabs defaultValue="totp">
-        <TabsList className="mb-3 grid w-full grid-cols-2">
-          <TabsTrigger value="totp">Authenticator</TabsTrigger>
-          <TabsTrigger value="backup">Backup code</TabsTrigger>
-        </TabsList>
+      <div className="space-y-4">
+        {usingBackupCode ? <BackupCodeTab /> : <TotpForm />}
 
-        <TabsContent value="totp">
-          <TotpForm />
-        </TabsContent>
-
-        <TabsContent value="backup">
-          <BackupCodeTab />
-        </TabsContent>
-      </Tabs>
+        <div className="text-center">
+          <button
+            type="button"
+            className="text-sm text-muted-foreground underline-offset-4 hover:underline"
+            onClick={() => setUsingBackupCode((prev) => !prev)}
+          >
+            {usingBackupCode
+              ? "Use authenticator app instead"
+              : "Use a backup code instead"}
+          </button>
+        </div>
+      </div>
     </CardWrapper>
   )
 }

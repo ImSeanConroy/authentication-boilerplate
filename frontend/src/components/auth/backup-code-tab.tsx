@@ -7,7 +7,7 @@ import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
 import { authClient } from "@/lib/auth/auth-client";
 import { PROTECTED_ROUTES } from "@/routes/common/route-paths";
-import { Field, FieldContent, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { Field, FieldContent, FieldError, FieldGroup } from "@/components/ui/field";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
@@ -45,11 +45,10 @@ const BackupCodeTab = () => {
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid} className="gap-2">
-              <FieldLabel htmlFor="backup-code">Backup code</FieldLabel>
               <FieldContent className="gap-2">
                 <InputOTP
                   id="backup-code"
-                  maxLength={6}
+                  maxLength={11}
                   value={field.value}
                   onChange={field.onChange}
                   disabled={form.formState.isSubmitting}
@@ -61,6 +60,11 @@ const BackupCodeTab = () => {
                     <InputOTPSlot index={3} className="flex-1" />
                     <InputOTPSlot index={4} className="flex-1" />
                     <InputOTPSlot index={5} className="flex-1" />
+                    <InputOTPSlot index={6} className="flex-1" />
+                    <InputOTPSlot index={7} className="flex-1" />
+                    <InputOTPSlot index={8} className="flex-1" />
+                    <InputOTPSlot index={9} className="flex-1" />
+                    <InputOTPSlot index={10} className="flex-1" />
                   </InputOTPGroup>
                 </InputOTP>
                 {fieldState.invalid ? <FieldError errors={[fieldState.error]} /> : null}
@@ -72,7 +76,7 @@ const BackupCodeTab = () => {
 
       <Button type="submit" className="w-full" disabled={form.formState.isSubmitting}>
         {form.formState.isSubmitting ? <Spinner /> : null}
-        Verify backup code
+        Verify
       </Button>
     </form>
   );

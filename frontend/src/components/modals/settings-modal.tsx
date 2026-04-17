@@ -39,7 +39,7 @@ import SessionManagementTab from "@/components/settings/tabs/session-management-
 import SubscriptionSettingsTab from "@/components/settings/tabs/subscription-settings-tab"
 import SocialAuthTab from "@/components/settings/tabs/social-auth-tab"
 import AppearanceSettingsTab from "@/components/settings/tabs/appearance-settings-tab"
-import NotificationSettingsTab from "@/components/settings/tabs/notification-settings-tab"
+// import NotificationSettingsTab from "@/components/settings/tabs/notification-settings-tab"
 import { useModal, type SettingsTab } from "@/context/modal-context"
 import { PROTECTED_ROUTES } from "@/routes/common/route-paths"
 
@@ -121,13 +121,13 @@ const SETTINGS_TABS: {
     icon: Palette,
     keywords: ["theme", "dark", "light", "color", "font", "display", "ui"],
   },
-  {
-    value: "notifications",
-    label: "Notifications",
-    description: "Control which notifications and emails you receive.",
-    icon: Bell,
-    keywords: ["email", "alert", "push", "digest", "unsubscribe", "remind"],
-  },
+  // {
+  //   value: "notifications",
+  //   label: "Notifications",
+  //   description: "Control which notifications and emails you receive.",
+  //   icon: Bell,
+  //   keywords: ["email", "alert", "push", "digest", "unsubscribe", "remind"],
+  // },
 ]
 
 const SECONDARY_ITEMS = [
@@ -307,9 +307,9 @@ const SettingsModal = () => {
                   {resolvedActiveMenu === "appearance" && (
                     <AppearanceSettingsTab />
                   )}
-                  {resolvedActiveMenu === "notifications" && (
+                  {/* {resolvedActiveMenu === "notifications" && (
                     <NotificationSettingsTab />
-                  )}
+                  )} */}
                 </>
               ) : null}
             </div>

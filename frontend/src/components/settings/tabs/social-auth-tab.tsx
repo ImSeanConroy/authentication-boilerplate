@@ -61,7 +61,7 @@ const SocialAuthTab = () => {
   const linkSocialAccount = async (provider: SupportedOAuthProvider) => {
     const result = await authClient.linkSocial({
       provider,
-      callbackURL: toFrontendUrl(PROTECTED_ROUTES.SETTINGS),
+      callbackURL: toFrontendUrl(PROTECTED_ROUTES.DASHBOARD),
     })
 
     if (result.error) {

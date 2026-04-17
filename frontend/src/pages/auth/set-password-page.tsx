@@ -64,7 +64,7 @@ const SetPasswordPage = () => {
 
           setTimeout(() => {
             if (session?.user) {
-              navigate(PROTECTED_ROUTES.SETTINGS)
+              navigate(PROTECTED_ROUTES.DASHBOARD)
               return
             }
 

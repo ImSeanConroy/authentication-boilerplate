@@ -70,7 +70,7 @@ const ProfileSettingsTab = ({ user, onSaved }: ProfileSettingsTabProps) => {
       promises.push(
         authClient.changeEmail({
           newEmail: values.email,
-          callbackURL: toFrontendUrl(PROTECTED_ROUTES.SETTINGS),
+          callbackURL: toFrontendUrl(PROTECTED_ROUTES.DASHBOARD),
         })
       )
     }
