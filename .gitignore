@@ -74,8 +74,11 @@ web_modules/
 
 # dotenv environment variable files
 .env
+.env.dev
 .env.development.local
+.env.test
 .env.test.local
+.env.prod
 .env.production.local
 .env.local
 
@@ -137,3 +140,5 @@ dist
 
 .DS_Store
 /old
+/other
+/certs

@@ -33,10 +33,10 @@ const navMain = [
   { title: "Tasks", url: PROTECTED_ROUTES.TASKS, icon: CheckSquare },
 ]
 
-const navSecondary = [
-  { title: "Support", url: PROTECTED_ROUTES.NOT_IMPLEMENTED, icon: LifeBuoy },
-  { title: "Feedback", url: PROTECTED_ROUTES.NOT_IMPLEMENTED, icon: Send },
-]
+// const navSecondary = [
+//   { title: "Support", url: PROTECTED_ROUTES.NOT_IMPLEMENTED, icon: LifeBuoy },
+//   { title: "Feedback", url: PROTECTED_ROUTES.NOT_IMPLEMENTED, icon: Send },
+// ]
 
 const NavSidebar = ({ ...props }: React.ComponentProps<typeof Sidebar>) => {
   return (
@@ -62,7 +62,7 @@ const NavSidebar = ({ ...props }: React.ComponentProps<typeof Sidebar>) => {
       <SidebarContent className="py-0">
         <NavMain items={navMain} />
         <div className="my-auto" />
-        <NavSecondary items={navSecondary} />
+        {/* <NavSecondary items={navSecondary} /> */}
         <NavUsage />
       </SidebarContent>
 

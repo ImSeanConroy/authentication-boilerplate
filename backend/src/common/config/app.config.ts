@@ -10,19 +10,23 @@ interface AppConfig {
   BASE_PATH: string;
   LOG_LEVEL: "debug" | "info" | "warn" | "error";
 
-  BETTER_AUTH_URL: string;
-  BETTER_AUTH_SECRET: string;
+  BACKEND_URL: string;
+  SECRET: string;
+
   DATABASE_URL: string;
   TRUSTED_ORIGINS: string[];
-  
-  GOOGLE_CLIENT_ID: string;
-  GOOGLE_CLIENT_SECRET: string;
-  GITHUB_CLIENT_ID: string;
-  GITHUB_CLIENT_SECRET: string;
-  
+
+  ENABLE_GOOGLE_AUTH: string;
+  GOOGLE_CLIENT_ID?: string;
+  GOOGLE_CLIENT_SECRET?: string;
+  ENABLE_GITHUB_AUTH: string;
+  GITHUB_CLIENT_ID?: string;
+  GITHUB_CLIENT_SECRET?: string;
+
   RESEND_API_KEY: string;
   RESEND_FROM_EMAIL: string;
-  
+
+  ENABLE_STRIPE_PAYMENT: string;
   STRIPE_SECRET_KEY?: string;
   STRIPE_WEBHOOK_SECRET?: string;
   STRIPE_BASIC_PRICE_ID?: string;
@@ -44,28 +48,32 @@ const appConfig = (): AppConfig => ({
     | "warn"
     | "error",
 
-  BETTER_AUTH_URL: getEnv("BETTER_AUTH_URL", "http://localhost:3000"),
-  BETTER_AUTH_SECRET: getEnv("BETTER_AUTH_SECRET"),
+  BACKEND_URL: getEnv("BACKEND_URL", "http://localhost:3000"),
+  SECRET: getEnv("BETTER_AUTH_SECRET"),
   DATABASE_URL: getEnv("DATABASE_URL"),
   TRUSTED_ORIGINS: getEnv("TRUSTED_ORIGINS", "http://localhost:5173")
     .split(",")
     .map((origin) => origin.trim())
     .filter(Boolean),
 
+  ENABLE_GOOGLE_AUTH: getEnv("ENABLE_GOOGLE_AUTH"),
   GOOGLE_CLIENT_ID: getEnv("GOOGLE_CLIENT_ID"),
   GOOGLE_CLIENT_SECRET: getEnv("GOOGLE_CLIENT_SECRET"),
+  ENABLE_GITHUB_AUTH: getEnv("ENABLE_GITHUB_AUTH"),
   GITHUB_CLIENT_ID: getEnv("GITHUB_CLIENT_ID"),
   GITHUB_CLIENT_SECRET: getEnv("GITHUB_CLIENT_SECRET"),
 
   RESEND_API_KEY: getEnv("RESEND_API_KEY"),
-  RESEND_FROM_EMAIL: getEnv("RESEND_FROM_EMAIL", "Your App <onboarding@resend.dev>"),
+  RESEND_FROM_EMAIL: getEnv(
+    "RESEND_FROM_EMAIL",
+    "Your App <onboarding@resend.dev>",
+  ),
 
-
-  STRIPE_SECRET_KEY: process.env.STRIPE_SECRET_KEY,
-  STRIPE_WEBHOOK_SECRET: process.env.STRIPE_WEBHOOK_SECRET,
-  STRIPE_BASIC_PRICE_ID: process.env.STRIPE_BASIC_PRICE_ID,
-  STRIPE_PRO_PRICE_ID: process.env.STRIPE_PRO_PRICE_ID,
-  STRIPE_FREE_TRIAL_DAYS: process.env.STRIPE_FREE_TRIAL_DAYS,
+  ENABLE_STRIPE_PAYMENT: getEnv("ENABLE_STRIPE_PAYMENT"),
+  STRIPE_SECRET_KEY: getEnv("STRIPE_SECRET_KEY"),
+  STRIPE_WEBHOOK_SECRET: getEnv("STRIPE_WEBHOOK_SECRET"),
+  STRIPE_BASIC_PRICE_ID: getEnv("STRIPE_BASIC_PRICE_ID"),
+  STRIPE_PRO_PRICE_ID: getEnv("STRIPE_PRO_PRICE_ID"),
 });
 
 export const config = appConfig();

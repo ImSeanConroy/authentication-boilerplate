@@ -29,6 +29,7 @@ import {
   Monitor,
   Palette,
   Search,
+  Send,
   Shield,
   ShieldCheck,
   User,
@@ -42,6 +43,7 @@ import AppearanceSettingsTab from "@/components/settings/tabs/appearance-setting
 // import NotificationSettingsTab from "@/components/settings/tabs/notification-settings-tab"
 import { useModal, type SettingsTab } from "@/context/modal-context"
 import { PROTECTED_ROUTES } from "@/routes/common/route-paths"
+import NotificationSettingsTab from "../settings/tabs/notification-settings-tab"
 
 const SETTINGS_TABS: {
   value: SettingsTab
@@ -121,16 +123,22 @@ const SETTINGS_TABS: {
     icon: Palette,
     keywords: ["theme", "dark", "light", "color", "font", "display", "ui"],
   },
-  // {
-  //   value: "notifications",
-  //   label: "Notifications",
-  //   description: "Control which notifications and emails you receive.",
-  //   icon: Bell,
-  //   keywords: ["email", "alert", "push", "digest", "unsubscribe", "remind"],
-  // },
+  {
+    value: "notifications",
+    label: "Notifications",
+    description: "Control which notifications and emails you receive.",
+    icon: Bell,
+    keywords: ["email", "alert", "push", "digest", "unsubscribe", "remind"],
+  },
 ]
 
 const SECONDARY_ITEMS = [
+  {
+    key: "feedback",
+    label: "Feedback",
+    icon: Send,
+    link: PROTECTED_ROUTES.NOT_IMPLEMENTED,
+  },
   {
     key: "privacy",
     label: "Privacy Policy",
@@ -307,9 +315,9 @@ const SettingsModal = () => {
                   {resolvedActiveMenu === "appearance" && (
                     <AppearanceSettingsTab />
                   )}
-                  {/* {resolvedActiveMenu === "notifications" && (
+                  {resolvedActiveMenu === "notifications" && (
                     <NotificationSettingsTab />
-                  )} */}
+                  )}
                 </>
               ) : null}
             </div>

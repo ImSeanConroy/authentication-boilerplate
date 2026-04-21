@@ -13,37 +13,29 @@ import sendChangeEmailConfirmationEmail from "../email/change-email-confirmation
 import sendSetPasswordEmail from "../email/set-password-email.js";
 import { logger } from "../../common/config/logger.config.js";
 
-const hasGoogleOAuth =
-  !!config.GOOGLE_CLIENT_ID && !!config.GOOGLE_CLIENT_SECRET;
-const hasGithubOAuth =
-  !!config.GITHUB_CLIENT_ID && !!config.GITHUB_CLIENT_SECRET;
-const stripeSecretKey = config.STRIPE_SECRET_KEY;
-const stripeWebhookSecret = config.STRIPE_WEBHOOK_SECRET;
-const hasStripe =
-  !!stripeSecretKey &&
-  !!stripeWebhookSecret &&
-  !!config.STRIPE_BASIC_PRICE_ID &&
-  !!config.STRIPE_PRO_PRICE_ID;
-
-const stripeClient = hasStripe
-  ? new Stripe(stripeSecretKey, { apiVersion: "2026-02-25.clover" })
+const stripeClient = config.ENABLE_STRIPE_PAYMENT
+  ? new Stripe(config.STRIPE_SECRET_KEY!, { apiVersion: "2026-02-25.clover" })
   : null;
 
-if (hasStripe) {
+if (config.ENABLE_STRIPE_PAYMENT) {
   logger.info("Stripe plugin enabled", { context: "Auth" });
 } else {
-  logger.warn("Stripe plugin disabled — missing environment variables", { context: "Auth" });
+  logger.warn("Stripe plugin disabled — missing environment variables", {
+    context: "Auth",
+  });
 }
 
 export const auth = betterAuth({
-  baseURL: config.BETTER_AUTH_URL,
-  secret: config.BETTER_AUTH_SECRET,
+  baseURL: config.BACKEND_URL,
+  secret: config.SECRET,
   trustedOrigins: config.TRUSTED_ORIGINS,
   user: {
     changeEmail: {
       enabled: true,
       sendChangeEmailConfirmation: async ({ user, url, newEmail }) => {
-        logger.info(`Change email requested for user ${user.email} to ${newEmail}`);
+        logger.info(
+          `Change email requested for user ${user.email} to ${newEmail}`,
+        );
         await sendChangeEmailConfirmationEmail({ user, newEmail, url });
       },
     },
@@ -77,7 +69,7 @@ export const auth = betterAuth({
     },
   },
   socialProviders: {
-    ...(hasGoogleOAuth
+    ...(config.ENABLE_GOOGLE_AUTH
       ? {
           google: {
             clientId: config.GOOGLE_CLIENT_ID!,
@@ -85,7 +77,7 @@ export const auth = betterAuth({
           },
         }
       : {}),
-    ...(hasGithubOAuth
+    ...(config.ENABLE_GITHUB_AUTH
       ? {
           github: {
             clientId: config.GITHUB_CLIENT_ID!,
@@ -96,11 +88,11 @@ export const auth = betterAuth({
   },
   plugins: [
     twoFactor(),
-    ...(hasStripe && stripeClient
+    ...(config.ENABLE_STRIPE_PAYMENT && stripeClient
       ? [
           stripe({
             stripeClient,
-            stripeWebhookSecret: stripeWebhookSecret!,
+            stripeWebhookSecret: config.STRIPE_WEBHOOK_SECRET!,
             createCustomerOnSignUp: true,
             subscription: {
               authorizeReference: async ({ user, referenceId }) => {

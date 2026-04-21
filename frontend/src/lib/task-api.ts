@@ -1,3 +1,5 @@
+import { config } from "@/config"
+
 export interface Task {
   id: string
   userId: string
@@ -19,10 +21,8 @@ export interface UpdateTaskInput {
   completed?: boolean
 }
 
-const API = "/api/tasks"
-
 export async function getTasks(): Promise<{ message: string; tasks: Task[] }> {
-  const res = await fetch(API, { credentials: "include" })
+  const res = await fetch(`${config.BACKEND_URL}/api/tasks`, { credentials: "include" })
   if (!res.ok) throw new Error("Failed to fetch tasks")
   return res.json()
 }
@@ -30,7 +30,7 @@ export async function getTasks(): Promise<{ message: string; tasks: Task[] }> {
 export async function createTask(
   data: CreateTaskInput
 ): Promise<{ message: string; task: Task }> {
-  const res = await fetch(API, {
+  const res = await fetch(`${config.BACKEND_URL}/api/tasks`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     credentials: "include",
@@ -44,7 +44,7 @@ export async function updateTask(
   id: string,
   data: UpdateTaskInput
 ): Promise<{ message: string; task: Task }> {
-  const res = await fetch(`${API}/${id}`, {
+  const res = await fetch(`${config.BACKEND_URL}/api/tasks/${id}`, {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
     credentials: "include",
@@ -57,7 +57,7 @@ export async function updateTask(
 export async function deleteTask(
   id: string
 ): Promise<{ message: string; deleted: Task }> {
-  const res = await fetch(`${API}/${id}`, {
+  const res = await fetch(`${config.BACKEND_URL}/api/tasks/${id}`, {
     method: "DELETE",
     credentials: "include",
   })

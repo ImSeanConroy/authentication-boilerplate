@@ -1,8 +1,4 @@
-const frontendBaseUrl =
-  import.meta.env.VITE_FRONTEND_URL ?? "http://localhost:5173"
-
-export const backendBaseUrl =
-  import.meta.env.VITE_BACKEND_URL ?? "http://localhost:3000"
+import { config } from "@/config"
 
 function sanitizeUrlPart(value: string) {
   return value.replace(/\r?\n/g, "").trim()
@@ -15,5 +11,5 @@ function sanitizeFrontendBaseUrl(baseUrl: string) {
 }
 
 export function toFrontendUrl(path: string) {
-  return new URL(sanitizeUrlPart(path), sanitizeFrontendBaseUrl(frontendBaseUrl)).toString()
+  return new URL(sanitizeUrlPart(path), sanitizeFrontendBaseUrl(config.FRONTEND_URL)).toString()
 }
