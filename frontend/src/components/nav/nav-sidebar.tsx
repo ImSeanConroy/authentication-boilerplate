@@ -6,11 +6,11 @@ import {
   CheckSquare,
   Command,
   LayoutDashboard,
-  LifeBuoy,
-  Send,
+  // LifeBuoy,
+  // Send,
 } from "lucide-react"
 import NavMain from "@/components/nav/nav-main"
-import NavSecondary from "@/components/nav/nav-secondary"
+// import NavSecondary from "@/components/nav/nav-secondary"
 import NavUsage from "@/components/nav/nav-usage"
 import NavUser from "@/components/nav/nav-user"
 import {

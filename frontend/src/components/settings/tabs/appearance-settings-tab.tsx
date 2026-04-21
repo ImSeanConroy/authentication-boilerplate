@@ -95,10 +95,10 @@ const AppearanceSettingsTab = () => {
               type="button"
               onClick={() => setTheme(option.value)}
               className={cn(
-                "group relative flex flex-col gap-2.5 rounded-lg border p-2.5 text-left transition-all",
+                "group relative flex flex-col gap-2.5 rounded-lg border p-2.5 text-left transition-all cursor-pointer",
                 isActive
                   ? "border-primary/20 ring-primary/20 bg-primary/5"
-                  : "border-border hover:border-primary/40"
+                  : "border border-muted-foreground/40 hover:border-primary/40"
               )}
             >
               <ThemePreview mode={option.preview} />

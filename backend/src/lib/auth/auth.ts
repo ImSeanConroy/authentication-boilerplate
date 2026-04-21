@@ -30,6 +30,12 @@ export const auth = betterAuth({
   secret: config.SECRET,
   trustedOrigins: config.TRUSTED_ORIGINS,
   user: {
+    additionalFields: {
+      onboarded: {
+        type: "boolean",
+        defaultValue: false,
+      }
+    },
     changeEmail: {
       enabled: true,
       sendChangeEmailConfirmation: async ({ user, url, newEmail }) => {

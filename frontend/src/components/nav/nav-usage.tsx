@@ -34,7 +34,7 @@ const NavUsage = () => {
 
   return (
     <SidebarGroup className="px-2 -mt-2">
-      <div className="rounded-lg border border-sidebar-foreground/20 px-3 pt-1 pb-4">
+      <div className="rounded-lg border border-sidebar-foreground/10 px-3 pt-1 pb-4">
         <SidebarGroupLabel className="mb-0.5 flex justify-between px-0 text-[11px] font-medium tracking-wide text-sidebar-foreground/60 uppercase">
           <p>Usage</p>
 

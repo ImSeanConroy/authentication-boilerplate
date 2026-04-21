@@ -21,6 +21,7 @@ export const user = pgTable("user", {
     .notNull(),
   twoFactorEnabled: boolean("two_factor_enabled").default(false),
   stripeCustomerId: text("stripe_customer_id"),
+  onboarded: boolean("onboarded").default(false).notNull(),
 });
 
 export const session = pgTable(

@@ -1,11 +1,11 @@
 export const AUTH_ROUTES = {
-  LOGIN: "/auth/login",
-  REGISTER: "/auth/register",
-  TWO_FACTOR: "/auth/2fa",
-  FORGOT_PASSWORD: "/auth/forgot-password",
-  RESET_PASSWORD: "/auth/reset-password",
-  SET_PASSWORD: "/auth/set-password",
-  REQUEST_EMAIL: "/auth/email-verification",
+  LOGIN: "/login",
+  REGISTER: "/register",
+  TWO_FACTOR: "/2fa",
+  FORGOT_PASSWORD: "/forgot-password",
+  RESET_PASSWORD: "/reset-password",
+  SET_PASSWORD: "/set-password",
+  REQUEST_EMAIL: "/email-verification",
 } as const;
 
 export const PROTECTED_ROUTES = {

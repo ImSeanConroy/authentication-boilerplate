@@ -4,7 +4,7 @@ import { type Task } from "@/lib/task-api"
 
 export type SettingsTab = "account" | "security" | "social" | "sessions" | "billing" | "appearance" | "notifications"
 
-export type ModalType = "createTask" | "editTask" | "deleteTask" | "settings";
+export type ModalType = "createTask" | "editTask" | "deleteTask" | "settings" | "onboarding";
 
 interface ModalDataType {
   taskId?: Task["id"];

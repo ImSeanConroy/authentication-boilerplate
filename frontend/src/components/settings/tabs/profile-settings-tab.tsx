@@ -114,7 +114,7 @@ const ProfileSettingsTab = ({ user, onSaved }: ProfileSettingsTabProps) => {
         description="Update your account's profile information such as name and email address."
       />
 
-      <div className="flex items-center gap-3 rounded-lg border p-4 border-primary/20 bg-primary/5">
+      <div className="flex items-center gap-3 rounded-lg border p-3 border-primary/20 bg-primary/5">
         <Avatar className="h-11 w-11 text-primary">
           <AvatarFallback className="bg-primary/10 text-primary text-lg">{initials}</AvatarFallback>
         </Avatar>
