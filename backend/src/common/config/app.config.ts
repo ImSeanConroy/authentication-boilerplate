@@ -49,7 +49,7 @@ const appConfig = (): AppConfig => ({
     | "error",
 
   BACKEND_URL: getEnv("BACKEND_URL", "http://localhost:3000"),
-  SECRET: getEnv("BETTER_AUTH_SECRET"),
+  SECRET: getEnv("SECRET"),
   DATABASE_URL: getEnv("DATABASE_URL"),
   TRUSTED_ORIGINS: getEnv("TRUSTED_ORIGINS", "http://localhost:5173")
     .split(",")

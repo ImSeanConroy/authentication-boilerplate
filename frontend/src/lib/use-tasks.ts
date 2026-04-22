@@ -26,7 +26,8 @@ export function useTasksProvider() {
     try {
       const data = await getTasks()
       setTasks(data.tasks ?? [])
-    } catch {
+    } catch (err) {
+      if (err instanceof Error && err.message === "UNAUTHENTICATED") return
       toast.error("Failed to load tasks")
     } finally {
       setLoading(false)
@@ -34,8 +35,13 @@ export function useTasksProvider() {
   }, [])
 
   useEffect(() => {
+    if (!userId) {
+      setTasks([])
+      setLoading(false)
+      return
+    }
     void fetchTasks()
-  }, [fetchTasks])
+  }, [userId, fetchTasks])
 
   useEffect(() => {
     if (!userId) return

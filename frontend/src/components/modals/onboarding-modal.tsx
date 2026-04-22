@@ -9,6 +9,7 @@ import {
 
 import { useModal } from "@/context/modal-context"
 import { useState } from "react"
+import { authClient } from "@/lib/auth/auth-client"
 
 import { Button } from "@/components/ui/button"
 import { AspectRatio } from "../ui/aspect-ratio"
@@ -54,10 +55,11 @@ const OnboardingModal = () => {
 
   const isLastStep = stepIndex === steps.length - 1
 
-  const next = () => {
+  const next = async () => {
     if (!isLastStep) {
       setStepIndex((prev) => prev + 1)
     } else {
+      await authClient.updateUser({ onboarded: true } as Parameters<typeof authClient.updateUser>[0])
       onClose()
     }
   }

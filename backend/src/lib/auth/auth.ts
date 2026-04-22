@@ -11,6 +11,9 @@ import sendEmailVerificationEmail from "../email/email-verification-email.js";
 import sendDeleteAccountVerificationEmail from "../email/delete-account-email.js";
 import sendChangeEmailConfirmationEmail from "../email/change-email-confirmation-email.js";
 import sendSetPasswordEmail from "../email/set-password-email.js";
+import sendSubscriptionStartedEmail from "../email/subscription-started-email.js";
+import sendSubscriptionCancelledEmail from "../email/subscription-cancelled-email.js";
+import sendSubscriptionUpdatedEmail from "../email/subscription-updated-email.js";
 import { logger } from "../../common/config/logger.config.js";
 
 const stripeClient = config.ENABLE_STRIPE_PAYMENT
@@ -108,10 +111,72 @@ export const auth = betterAuth({
               enabled: true,
               plans: STRIPE_PLANS,
             },
+            onSubscriptionComplete: async ({
+              plan,
+              user,
+            }: {
+              plan: { name: string };
+              user: { email: string; name?: string | null };
+            }) => {
+              logger.info(`Subscription started: plan=${plan.name} user=${user.email}`, { context: "Stripe" });
+              await sendSubscriptionStartedEmail({
+                user: { email: user.email, name: user.name ?? "there" },
+                plan: plan.name,
+              });
+            },
+            onSubscriptionUpdate: async ({
+              newPlan,
+              subscription,
+              user,
+            }: {
+              newPlan: { name: string };
+              subscription: { plan?: string | null };
+              user: { email: string; name?: string | null };
+            }) => {
+              const oldPlan = subscription.plan ?? "unknown";
+              logger.info(`Subscription updated: ${oldPlan} → ${newPlan.name} user=${user.email}`, { context: "Stripe" });
+              await sendSubscriptionUpdatedEmail({
+                user: { email: user.email, name: user.name ?? "there" },
+                oldPlan,
+                newPlan: newPlan.name,
+              });
+            },
+            onSubscriptionCancel: async ({
+              subscription,
+              stripeSubscription,
+              user,
+            }: {
+              subscription: { plan?: string | null };
+              stripeSubscription: { current_period_end: number };
+              user: { email: string; name?: string | null };
+            }) => {
+              const periodEnd = new Date(stripeSubscription.current_period_end * 1000);
+              logger.info(`Subscription cancelled: plan=${subscription.plan} user=${user.email} periodEnd=${periodEnd.toISOString()}`, { context: "Stripe" });
+              await sendSubscriptionCancelledEmail({
+                user: { email: user.email, name: user.name ?? "there" },
+                plan: subscription.plan ?? "unknown",
+                periodEnd,
+              });
+            },
           }),
         ]
       : []),
   ],
+  rateLimit: {
+    enabled: true,
+    window: 60,
+    max: 100,
+    customRules: {
+      // Stricter limits on sensitive auth endpoints
+      "/sign-in/email":   { window: 30, max: 5  },
+      "/sign-up/email":   { window: 60, max: 5  },
+      "/forget-password": { window: 60, max: 3  },
+      "/reset-password":  { window: 60, max: 3  },
+      "/verify-email":    { window: 60, max: 5  },
+      // No rate limit on read-only session checks
+      "/get-session": false,
+    },
+  },
   database: drizzleAdapter(db, {
     provider: "pg",
   }),

@@ -23,6 +23,7 @@ export interface UpdateTaskInput {
 
 export async function getTasks(): Promise<{ message: string; tasks: Task[] }> {
   const res = await fetch(`${config.BACKEND_URL}/api/tasks`, { credentials: "include" })
+  if (res.status === 401) throw new Error("UNAUTHENTICATED")
   if (!res.ok) throw new Error("Failed to fetch tasks")
   return res.json()
 }

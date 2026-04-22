@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useCallback, useContext, useState } from "react";
 import type { ReactNode } from "react";
 import { type Task } from "@/lib/task-api"
 
@@ -29,17 +29,17 @@ export const ModalProvider = ({ children }: { children: ReactNode }) => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [data, setData] = useState<ModalDataType>({});
 
-  const onOpen = (type: ModalType, data: ModalDataType = {}) => {
+  const onOpen = useCallback((type: ModalType, data: ModalDataType = {}) => {
     setIsOpen(true);
     setType(type);
     setData(data)
-  };
+  }, []);
 
-  const onClose = () => {
+  const onClose = useCallback(() => {
     setIsOpen(false);
     setType(null);
     setData({})
-  };
+  }, []);
 
   return (
     <ModalContext.Provider value={{ type, isOpen, data, onOpen, onClose }}>

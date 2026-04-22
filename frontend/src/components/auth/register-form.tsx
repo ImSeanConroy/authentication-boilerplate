@@ -50,7 +50,7 @@ const RegisterForm = ({ onNeedsEmailVerification }: RegisterFormProps) => {
 
   async function handleRegister(data: ValidationSchemaType) {
     const res = await authClient.signUp.email(
-      { ...data, callbackURL: toFrontendUrl(PROTECTED_ROUTES.DASHBOARD) },
+      { ...data, onboarded: false, callbackURL: toFrontendUrl(PROTECTED_ROUTES.DASHBOARD) },
       {
         onError: (error) => {
           toast.error(error.error.message || "Failed to sign up")
