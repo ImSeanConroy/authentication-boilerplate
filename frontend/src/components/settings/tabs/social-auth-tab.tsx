@@ -122,8 +122,8 @@ const SocialAuthTab = () => {
           </span>
         </p>
         {!canRemoveAccount && (
-          <Badge variant="outline" className="ml-auto text-[10px] bg-accent-foreground/10">
-            Minimum 1 authentication method required
+          <Badge variant="outline" className="ml-auto bg-accent-foreground/20 px-2 py-1 text-xs whitespace-nowrap">
+            You cannot unlink your only sign-in method
           </Badge>
         )}
       </div>
@@ -163,14 +163,6 @@ const SocialAuthTab = () => {
 
                 {linkedAccount ? (
                   <div className="flex flex-row items-center gap-3">
-                    {!canRemoveAccount && (
-                      <Badge
-                        variant="secondary"
-                        className="min-w-24 justify-center px-2 py-1 text-xs whitespace-nowrap"
-                      >
-                        You can’t remove your only sign-in method
-                      </Badge>
-                    )}
                     <Button
                       type="button"
                       size="sm"

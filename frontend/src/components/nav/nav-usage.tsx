@@ -7,6 +7,7 @@ import {
   SidebarGroupLabel,
   useSidebar,
 } from "@/components/ui/sidebar"
+import UsageIndicators from "../settings/usage-indicators"
 
 const NavUsage = () => {
   const { tasks, taskLimit, isAtLimit } = useTasks()
@@ -48,30 +49,9 @@ const NavUsage = () => {
           {/* )} */}
         </SidebarGroupLabel>
         <SidebarGroupContent>
-          <div className="space-y-1.5">
-            <div className="flex items-center justify-between text-xs text-sidebar-foreground/70">
-              <span>Tasks</span>
-              <span>
-                {tasks.length} / {taskLimit}
-              </span>
-            </div>
-            <Progress
-              value={usagePercent}
-              className={`bg-sidebar-foreground/20 ${isAtLimit ? "*:bg-destructive" : "*:bg-sidebar-primary"}`}
-            />
-          </div>
-          {/* <div className="space-y-1.5 pt-3">
-            <div className="flex items-center justify-between text-xs text-sidebar-foreground/70">
-              <span>Emails</span>
-              <span>
-                {tasks.length} / {taskLimit}
-              </span>
-            </div>
-            <Progress
-              value={usagePercent}
-              className={`bg-sidebar-foreground/20 ${isAtLimit ? "*:bg-destructive" : "*:bg-sidebar-primary"}`}
-            />
-          </div> */}
+          
+          <UsageIndicators />
+
         </SidebarGroupContent>
       </div>
     </SidebarGroup>

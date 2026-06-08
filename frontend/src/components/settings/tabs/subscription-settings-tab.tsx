@@ -140,9 +140,9 @@ export default function SubscriptionsTab() {
     return { error: null }
   }
 
-    if (initialLoading) {
-      return <LoadingSettings message="Loading subscription information" />
-    }
+  if (initialLoading) {
+    return <LoadingSettings message="Loading subscription information" />
+  }
 
   const currencyFormatter = new Intl.NumberFormat("en-US", {
     style: "currency",
@@ -166,18 +166,33 @@ export default function SubscriptionsTab() {
             : "You don't have an active subscription."
         }
       />
-      <div className="flex items-center gap-4 rounded-lg border p-3 border-primary/20 bg-primary/5">
-        <div className="rounded-md bg-primary/10 text-primary p-2">
-          {hasActivePlan ? <Sparkles className="size-5" /> : <CreditCard className="size-5" />}
+      <div className="flex items-center gap-4 rounded-lg border border-primary/20 bg-primary/5 p-3">
+        <div className="rounded-md bg-primary/10 p-2 text-primary">
+          {hasActivePlan ? (
+            <Sparkles className="size-5" />
+          ) : (
+            <CreditCard className="size-5" />
+          )}
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
             <p className="text-sm font-medium capitalize">
-              {hasActivePlan && activeSubscription ? `${activeSubscription.plan} Plan` : "Free Plan"}
+              {hasActivePlan && activeSubscription
+                ? `${activeSubscription.plan} Plan`
+                : "Free Plan"}
             </p>
             {activeSubscription && (
-              <Badge variant={activeSubscription.status === "active" ? "secondary" : "outline"} className="text-[10px]">
-                {activeSubscription.status === "active" ? "Active" : activeSubscription.status}
+              <Badge
+                variant={
+                  activeSubscription.status === "active"
+                    ? "secondary"
+                    : "outline"
+                }
+                className="text-[10px]"
+              >
+                {activeSubscription.status === "active"
+                  ? "Active"
+                  : activeSubscription.status}
               </Badge>
             )}
           </div>
@@ -189,19 +204,21 @@ export default function SubscriptionsTab() {
         </div>
       </div>
 
-      <div className="space-y-2">
-        <DropdownWrapper
-          title="Manage your current subscription."
-          description="View plan details, usage, and access the billing portal."
-          toggleButtonText={{ open: "Hide", closed: "Manage Plan" }}
-        >
-          <CurrentPlanCard
-            activeSubscription={activeSubscription}
-            hasActivePlan={hasActivePlan}
-            onBillingPortal={handleBillingPortal}
-          />
-        </DropdownWrapper>
-      </div>
+      {hasActivePlan && activeSubscription && (
+        <div className="space-y-2">
+          <DropdownWrapper
+            title="Manage your current subscription."
+            description="View plan details, usage, and access the billing portal."
+            toggleButtonText={{ open: "Hide", closed: "Manage Plan" }}
+          >
+            <CurrentPlanCard
+              activeSubscription={activeSubscription}
+              hasActivePlan={hasActivePlan}
+              onBillingPortal={handleBillingPortal}
+            />
+          </DropdownWrapper>
+        </div>
+      )}
 
       <SettingsHeader
         title="Available plans"
@@ -212,6 +229,7 @@ export default function SubscriptionsTab() {
           title="Compare and change your plan."
           description="Upgrade, downgrade, or cancel your subscription at any time."
           toggleButtonText={{ open: "Hide", closed: "Change Plan" }}
+          isOpen={!hasActivePlan && !activeSubscription}
         >
           <AvailablePlansCard
             activeSubscription={activeSubscription}

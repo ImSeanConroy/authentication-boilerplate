@@ -132,7 +132,7 @@ const SecuritySettingsTab = ({
               onStatusChanged={onStatusChanged}
             />
           ) : (
-            <div className="rounded-md border p-4 text-sm text-muted-foreground">
+            <div className="rounded-md border border-muted-foreground/40 p-4 text-sm text-muted-foreground">
               You need to set a password before you can enable two-factor
               authentication.
             </div>
