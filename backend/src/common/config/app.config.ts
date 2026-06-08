@@ -12,9 +12,14 @@ interface AppConfig {
 
   BACKEND_URL: string;
   SECRET: string;
-
-  DATABASE_URL: string;
   TRUSTED_ORIGINS: string[];
+
+  POSTGRES_USER: string;
+  POSTGRES_PASSWORD: string;
+  POSTGRES_DB: string;
+  POSTGRES_HOST: string;
+  POSTGRES_PORT: string;
+  DATABASE_URL: string;
 
   ENABLE_GOOGLE_AUTH: string;
   GOOGLE_CLIENT_ID?: string;
@@ -50,11 +55,17 @@ const appConfig = (): AppConfig => ({
 
   BACKEND_URL: getEnv("BACKEND_URL", "http://localhost:3000"),
   SECRET: getEnv("SECRET"),
-  DATABASE_URL: getEnv("DATABASE_URL"),
   TRUSTED_ORIGINS: getEnv("TRUSTED_ORIGINS", "http://localhost:5173")
     .split(",")
     .map((origin) => origin.trim())
     .filter(Boolean),
+
+  POSTGRES_USER: getEnv("POSTGRES_USER"),
+  POSTGRES_PASSWORD: getEnv("POSTGRES_PASSWORD"),
+  POSTGRES_DB: getEnv("POSTGRES_DB"),
+  POSTGRES_HOST: getEnv("POSTGRES_HOST"),
+  POSTGRES_PORT: getEnv("POSTGRES_PORT"),
+  DATABASE_URL: getEnv("DATABASE_URL"),
 
   ENABLE_GOOGLE_AUTH: getEnv("ENABLE_GOOGLE_AUTH"),
   GOOGLE_CLIENT_ID: getEnv("GOOGLE_CLIENT_ID"),
