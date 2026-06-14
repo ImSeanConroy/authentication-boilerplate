@@ -4,6 +4,8 @@ dotenv.config();
 import express, { NextFunction, Request, Response } from "express";
 import { toNodeHandler } from "better-auth/node";
 import cors from "cors";
+import helmet from "helmet";
+import { rateLimit } from "express-rate-limit";
 
 import { config } from "./common/config/app.config.js";
 import { HTTPSTATUS } from "./common/config/http.config.js";
@@ -18,15 +20,13 @@ const app = express();
 const BASE_PATH = config.BASE_PATH;
 const trustedOrigins = config.TRUSTED_ORIGINS;
 
-logger.info("Starting application", {
-  context: "Application",
-  environment: config.NODE_ENV,
-  port: config.PORT,
-});
+logger.info(`Starting in ${config.NODE_ENV} mode on port ${config.PORT}`, { context: "App" });
 
 // ---------------------------
 // Middleware
 // ---------------------------
+
+app.use(helmet());
 
 app.use(
   cors({
@@ -36,9 +36,30 @@ app.use(
   }),
 );
 
+// HTTP request logger
+app.use((req: Request, res: Response, next: NextFunction) => {
+  const start = Date.now();
+  res.on("finish", () => {
+    const ms = Date.now() - start;
+    const level = res.statusCode >= 500 ? "error" : res.statusCode >= 400 ? "warn" : "info";
+    logger.log(level, `${req.method} ${req.path} ${res.statusCode} — ${ms}ms`, {
+      context: "HTTP",
+      ip: req.ip,
+    });
+  });
+  next();
+});
+
+const apiLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  limit: 200,
+  standardHeaders: "draft-8",
+  legacyHeaders: false,
+  message: { error: "Too many requests, please try again later." },
+});
+
 app.all(`${BASE_PATH}/auth/*splat`, toNodeHandler(auth));
 
-// Parse JSON and URL-encoded bodies for all other routes
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
@@ -46,8 +67,8 @@ app.use(express.urlencoded({ extended: true }));
 // Routes
 // ---------------------------
 
-app.use(`${BASE_PATH}/tasks`, taskRoutes);
-app.use(`${BASE_PATH}/protected`, protectedRoutes);
+app.use(`${BASE_PATH}/tasks`, apiLimiter, taskRoutes);
+app.use(`${BASE_PATH}/protected`, apiLimiter, protectedRoutes);
 
 // Health check endpoint
 app.get(
@@ -67,9 +88,5 @@ app.use(errorHandler);
 // ---------------------------
 
 app.listen(config.PORT, async () => {
-  logger.info("Server listening", {
-    context: "Application",
-    environment: config.NODE_ENV,
-    port: config.PORT,
-  });
+  logger.info(`Server ready — http://localhost:${config.PORT}${BASE_PATH}`, { context: "App" });
 });

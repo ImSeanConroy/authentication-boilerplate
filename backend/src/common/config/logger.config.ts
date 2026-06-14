@@ -44,11 +44,13 @@ export const logger = winston.createLogger({
     new winston.transports.Console({
       level: config.LOG_LEVEL || "info",
       format: winston.format.combine(
-        winston.format.colorize({ all: true }),    
-        winston.format.printf(
-          ({ timestamp, level, message, ...meta }) =>
-            `${timestamp} [${level}]: ${message} ${Object.keys(meta).length > 0 ? JSON.stringify(meta, null, 2) : ""}`,
-        ),
+        winston.format.colorize({ all: true }),
+        winston.format.printf(({ timestamp, level, message, ...meta }) => {
+          const { context, ...rest } = meta as Record<string, unknown>;
+          const ctx = context ? ` [${context}]` : "";
+          const extras = Object.keys(rest).length > 0 ? ` ${JSON.stringify(rest)}` : "";
+          return `${timestamp} [${level}]${ctx}: ${message}${extras}`;
+        }),
       ),
     }),
     // Error log file
