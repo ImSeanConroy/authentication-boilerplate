@@ -29,6 +29,79 @@ Before getting started, ensure you have the following installed:
 - [Docker](https://www.docker.com/)
 - [Stripe CLI](https://docs.stripe.com/stripe-cli)
 
+### Option 1 — Run with Docker (Recommended)
+
+This runs PostgreSQL, Backend, Frontend, and PGAdmin in containers:
+
+1. **Clone the repository:**
+
+```bash
+git clone https://github.com/imseanconroy/authentication.git
+cd cookbook
+```
+
+2. **Start the development environment:**
+
+```bash
+docker compose -p authentication --env-file docker/env/.env.dev -f docker/compose/docker-compose.dev.yaml up --build -d
+```
+
+3. **Run database migrations:**
+
+```bash
+docker compose -p authentication --env-file docker/env/.env.dev -f docker/compose/docker-compose.dev.yaml exec backend npm run db:push
+```
+
+4. **Verify the application is running:**
+
+```bash
+# Check all containers are running
+docker compose -p authentication --env-file docker/env/.env.dev -f docker/compose/docker-compose.dev.yaml ps
+
+# Tail logs
+docker compose -p authentication --env-file docker/env/.env.dev -f docker/compose/docker-compose.dev.yaml logs -f
+```
+
+5. **Access the application:**
+ 
+- Frontend (React App) - http://localhost:5173
+- Backend API - http://localhost:3000
+- PGAdmin (Database GUI) - http://localhost:5051
+
+6. **To stop the application:**
+
+```bash
+docker compose -p authentication --env-file docker/env/.env.dev -f docker/compose/docker-compose.dev.yaml down
+```
+
+10. **Start the Stripe CLI**: Forwards webhooks to your local environment:
+```bash
+stripe listen --forward-to localhost:3000/api/auth/stripe/webhook
+```
+
+### Building Docker Images for Production
+
+#### Build Both Backend and Frontend Images
+
+```bash
+# Build backend image
+docker build -t authentication-backend:latest -f backend/Dockerfile .
+
+# Build frontend image
+docker build -t authentication-frontend:latest -f frontend/Dockerfile .
+```
+
+#### Push to Docker Registry
+
+```bash
+# Tag images for your registry
+docker tag authentication-backend:latest your-registry/authentication-backend:latest
+docker tag authentication-frontend:latest your-registry/authentication-frontend:latest
+
+# Push images
+docker push your-registry/authentication-backend:latest
+docker push your-registry/authentication-frontend:latest
+```
 
 ### Option 1 — Run Manually (Without Docker)
 
@@ -86,7 +159,7 @@ nano .env
 npm run dev
 ```
 
-1. **Start the Stripe CLI**: Forwards webhooks to your local environment:
+9. **Start the Stripe CLI**: Forwards webhooks to your local environment:
 ```bash
 stripe listen --forward-to localhost:3000/api/auth/stripe/webhook
 ```
