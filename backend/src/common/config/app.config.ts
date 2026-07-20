@@ -8,7 +8,7 @@ interface AppConfig {
   NODE_ENV: string;
   PORT: string;
   BASE_PATH: string;
-  LOG_LEVEL: "debug" | "info" | "warn" | "error";
+  LOG_LEVEL: "fatal" | "error" | "warn" | "info" | "debug" | "trace";
 
   BACKEND_URL: string;
   SECRET: string;
@@ -47,11 +47,13 @@ const appConfig = (): AppConfig => ({
   NODE_ENV: getEnv("NODE_ENV", "development"),
   PORT: getEnv("PORT", "3000"),
   BASE_PATH: getEnv("BASE_PATH", "/api"),
-  LOG_LEVEL: getEnv("LOG_LEVEL", "debug") as
-    | "debug"
-    | "info"
+  LOG_LEVEL: getEnv("LOG_LEVEL", "info") as
+    | "fatal"
+    | "error"
     | "warn"
-    | "error",
+    | "info"
+    | "debug"
+    | "trace",
 
   BACKEND_URL: getEnv("BACKEND_URL", "http://localhost:3000"),
   SECRET: getEnv("SECRET"),

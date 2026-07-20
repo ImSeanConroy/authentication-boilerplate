@@ -7,7 +7,6 @@ import {
   deleteTaskController,
 } from "../controllers/task.controller.js";
 import { requireAuth } from "../middleware/auth.middleware.js";
-import { asyncHandler } from "../middleware/async-handler.middleware.js";
 
 const taskRoutes = Router();
 

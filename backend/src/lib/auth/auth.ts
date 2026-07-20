@@ -183,7 +183,9 @@ export const auth = betterAuth({
   logger: {
     disabled: false,
     disableColors: false,
-    level: config.LOG_LEVEL,
+    level: (["error", "warn", "info", "debug"].includes(config.LOG_LEVEL)
+      ? config.LOG_LEVEL
+      : "info") as "error" | "warn" | "info" | "debug",
     log: (level, message, ...args) => {
       logger.log({
         level,

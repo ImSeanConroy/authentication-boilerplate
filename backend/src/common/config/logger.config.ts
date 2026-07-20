@@ -1,9 +1,13 @@
 import winston from "winston";
 import path from "path";
+import fs from "fs";
 import { config } from "./app.config.js";
 
 const logDir = path.join(process.cwd(), "logs");
+fs.mkdirSync(logDir, { recursive: true });
 
+// Define custom log levels with numeric values
+// Lower numbers = higher priority in Winston
 const customLevels = {
   levels: {
     fatal: 0,
@@ -46,44 +50,45 @@ export const logger = winston.createLogger({
       format: winston.format.combine(
         winston.format.colorize({ all: true }),
         winston.format.printf(({ timestamp, level, message, ...meta }) => {
-          const { context, ...rest } = meta as Record<string, unknown>;
+          const { context, userAgent: _ua, ...rest } = meta as Record<string, unknown>;
           const ctx = context ? ` [${context}]` : "";
           const extras = Object.keys(rest).length > 0 ? ` ${JSON.stringify(rest)}` : "";
           return `${timestamp} [${level}]${ctx}: ${message}${extras}`;
         }),
       ),
     }),
-    // Error log file
+    // Error log file — error and fatal only
     new winston.transports.File({
       filename: path.join(logDir, "error.log"),
       level: "error",
       maxsize: 5242880, // 5MB
       maxFiles: 5,
-      format: winston.format.combine(
-        winston.format.timestamp({ format: "YYYY-MM-DD HH:mm:ss.SSS" }),
-        winston.format.json()
-      ),
+      format: winston.format.json(),
     }),
-    // Combined log file
+    // Combined log file — all levels
     new winston.transports.File({
       filename: path.join(logDir, "combined.log"),
       maxsize: 5242880, // 5MB
       maxFiles: 5,
-      format: winston.format.combine(
-        winston.format.timestamp({ format: "YYYY-MM-DD HH:mm:ss.SSS" }),
-        winston.format.json()
-      ),
+      format: winston.format.json(),
     }),
-    // Debug log file
+    // Debug log file — debug and below
     new winston.transports.File({
       filename: path.join(logDir, "debug.log"),
       level: "debug",
       maxsize: 5242880, // 5MB
       maxFiles: 5,
-      format: winston.format.combine(
-        winston.format.timestamp({ format: "YYYY-MM-DD HH:mm:ss.SSS" }),
-        winston.format.json()
-      ),
+      format: winston.format.json(),
     }),
   ],
 });
+
+/**
+ * Stream adapter so morgan can pipe HTTP request logs through winston.
+ * Trims the trailing newline morgan appends before handing to the logger.
+ */
+export const morganStream = {
+  write: (message: string) => {
+    logger.info(message.trim(), { context: "HTTP" });
+  },
+};
