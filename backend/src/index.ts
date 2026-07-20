@@ -15,6 +15,7 @@ import { taskRoutes, systemRoutes } from "./routes/index.js";
 import { logger } from "./common/config/logger.config.js";
 import { apiLimiter } from "./middleware/api-limiter.middleware.js";
 import { morganMiddleware } from "./common/config/morgan.config.js";
+import { registerSwagger } from "./common/config/swagger.config.js";
 
 const app = express();
 const BASE_PATH = config.BASE_PATH;
@@ -51,6 +52,12 @@ app.use(express.urlencoded({ extended: true }));
 app.use(morganMiddleware);
 
 // ---------------------------
+// Swagger Documentation
+// ---------------------------
+
+registerSwagger(app);
+
+// ---------------------------
 // Routes
 // ---------------------------
 
@@ -61,6 +68,7 @@ app.use(`${BASE_PATH}/protected`, apiLimiter, protectedRoutes);
 // ---------------------------
 // Error handler
 // ---------------------------
+
 app.use(errorHandler);
 
 // ---------------------------
