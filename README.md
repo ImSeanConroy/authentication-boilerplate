@@ -194,6 +194,24 @@ cd ../frontend
 npm test               # same scripts as the backend
 ```
 
+## Continuous Integration
+
+GitHub Actions workflows live in `.github/workflows`:
+
+- **CI - Lint and Test** (`test.yaml`) runs on pushes and pull requests to `main`: frontend lint, tests and build; backend type-check, tests and build; and a check that `backend/openapi.json` is up to date.
+- **Release - Build and Publish** (`build.yml`) runs when a `v*` tag is pushed (e.g. `git tag v1.0.0 && git push origin v1.0.0`). It reruns the CI checks, pushes multi-arch backend and frontend images to Docker Hub tagged `latest` and the version, then creates a GitHub release using that version's section of `CHANGELOG.md` if there is one, or generated notes otherwise.
+
+The release workflow needs these repository settings (**Settings → Secrets and variables → Actions**):
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `DOCKERHUB_TOKEN` | Secret | Docker Hub access token |
+| `DOCKERHUB_USERNAME` | Variable | Docker Hub username; images are pushed as `<username>/authentication-backend` and `<username>/authentication-frontend` |
+| `VITE_FRONTEND_URL` | Variable | Public frontend URL, baked into the frontend image |
+| `VITE_BACKEND_URL` | Variable | Public backend URL, baked into the frontend image |
+| `VITE_ENABLE_GOOGLE_AUTH` | Variable | `true` to show Google sign-in (default `false`) |
+| `VITE_ENABLE_GITHUB_AUTH` | Variable | `true` to show GitHub sign-in (default `false`) |
+
 ## Contributing
 
 Contributions are welcome. Please open an issue or fork the repository, create a new branch (`feature/your-feature-name`) and submit a pull request for any enhancements or bug fixes.

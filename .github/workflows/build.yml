@@ -1,0 +1,98 @@
+name: Release - Build and Publish
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  checks:
+    name: Lint and Test
+    uses: ./.github/workflows/test.yaml
+
+  build-and-push-docker:
+    name: Docker - Build and Push Images
+    needs: checks
+    runs-on: ubuntu-latest
+
+    env:
+      FRONTEND_IMAGE_NAME: ${{ vars.DOCKERHUB_USERNAME }}/authentication-frontend
+      BACKEND_IMAGE_NAME: ${{ vars.DOCKERHUB_USERNAME }}/authentication-backend
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v6
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v4
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Set up QEMU for Multi-Architecture Builds
+        uses: docker/setup-qemu-action@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Build and Push Frontend Image
+        uses: docker/build-push-action@v7
+        with:
+          context: ./frontend
+          target: production
+          push: true
+          platforms: linux/amd64,linux/arm64
+          # Vite inlines these at build time, so they come from repository variables.
+          build-args: |
+            VITE_FRONTEND_URL=${{ vars.VITE_FRONTEND_URL }}
+            VITE_BACKEND_URL=${{ vars.VITE_BACKEND_URL }}
+            VITE_ENABLE_GOOGLE_AUTH=${{ vars.VITE_ENABLE_GOOGLE_AUTH || 'false' }}
+            VITE_ENABLE_GITHUB_AUTH=${{ vars.VITE_ENABLE_GITHUB_AUTH || 'false' }}
+          cache-from: type=gha,scope=frontend-build
+          cache-to: type=gha,mode=max,scope=frontend-build
+          tags: |
+            ${{ env.FRONTEND_IMAGE_NAME }}:latest
+            ${{ env.FRONTEND_IMAGE_NAME }}:${{ github.ref_name }}
+
+      - name: Build and Push Backend Image
+        uses: docker/build-push-action@v7
+        with:
+          context: ./backend
+          target: production
+          push: true
+          platforms: linux/amd64,linux/arm64
+          cache-from: type=gha,scope=backend-build
+          cache-to: type=gha,mode=max,scope=backend-build
+          tags: |
+            ${{ env.BACKEND_IMAGE_NAME }}:latest
+            ${{ env.BACKEND_IMAGE_NAME }}:${{ github.ref_name }}
+
+  create-github-release:
+    name: GitHub - Create Release
+    needs: build-and-push-docker
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v6
+
+      # Uses the tag's section of CHANGELOG.md (e.g. "## 1.2.0") when there is
+      # one, otherwise GitHub's generated notes.
+      - name: Create GitHub Release
+        run: |
+          NOTES=""
+          if [ -f CHANGELOG.md ]; then
+            NOTES=$(awk "/^## \\[?${GITHUB_REF_NAME#v}\\]?/ {flag=1; next} /^## / {flag=0} flag" CHANGELOG.md)
+          fi
+
+          if [ -n "$NOTES" ]; then
+            gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes "$NOTES"
+          else
+            gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --generate-notes
+          fi
+        env:
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
