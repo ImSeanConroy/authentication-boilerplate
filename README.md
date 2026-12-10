@@ -180,6 +180,17 @@ cd backend
 npm run swagger
 ```
 
+## Testing
+
+Backend tests use [Vitest](https://vitest.dev/) and [Supertest](https://github.com/ladjs/supertest) and need no database:
+
+```bash
+cd backend
+npm test               # run once
+npm run test:watch     # re-run on change
+npm run test:coverage  # with coverage report (backend/coverage)
+```
+
 ## Contributing
 
 Contributions are welcome. Please open an issue or fork the repository, create a new branch (`feature/your-feature-name`) and submit a pull request for any enhancements or bug fixes.

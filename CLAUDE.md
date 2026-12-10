@@ -43,10 +43,13 @@
 - Keep `STRIPE_PLANS` / task limits in sync between `backend/src/lib/auth/stripe.ts` and `frontend/src/lib/auth/stripe.ts`.
 
 ## Testing
-- There is no automated test suite yet. After changes, run the relevant checks:
-  - Backend: `cd backend && npx tsc --noEmit`
-  - Frontend: `cd frontend && npm run build && npm run lint`
-- Add tests for new functionality once a test setup exists.
+- Backend tests use Vitest + Supertest in `backend/test/` (mirrors `src/`: `routes/`, `services/`, `middleware/`, `schemas/`, `utils/`, `config/`, `lib/`).
+  - Run: `cd backend && npm test` (`npm run test:coverage` for coverage, `npm run typecheck` to typecheck src and tests).
+  - Route tests mount one router with `createTestApp` and mock auth with `vi.mock("../../src/middleware/auth.middleware.js", () => import("../helpers/mock-auth.js"))`; call `rejectNextRequest()` for 401 cases.
+  - Service tests mock Drizzle with `helpers/mock-db.ts`: queue results with `queueResults(...)` in the order queries run, assert with `argsOf(...)` and `renderSql(...)`.
+  - Test env vars are set in `backend/vitest.setup.ts`; no database or network is needed.
+- The frontend has no tests yet; check it with `cd frontend && npm run build && npm run lint`.
+- Add tests for new functionality.
 - Do not claim tests or checks pass unless they have actually been run.
 
 ## Git
