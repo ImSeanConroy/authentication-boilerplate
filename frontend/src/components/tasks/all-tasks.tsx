@@ -26,7 +26,7 @@ import {
 } from "lucide-react"
 
 import TaskItem from "@/components/tasks/task-item"
-import type { Task } from "@/lib/task-api"
+import type { Task } from "@/lib/api/tasks"
 import type { ModalType } from "@/context/modal-context"
 
 const AllTasks = ({

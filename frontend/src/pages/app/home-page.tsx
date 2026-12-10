@@ -8,13 +8,13 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
 } from "@/components/ui/breadcrumb"
-import { useTasks } from "@/lib/use-tasks"
+import { useTasks } from "@/hooks/queries/use-task-queries"
 import RecentlyCompleted from "@/components/dashboard/recently-complete"
 import PendingTasks from "@/components/dashboard/dashboard-sections"
 import { authClient } from "@/lib/auth/auth-client"
 
 const HomePage = () => {
-  const { tasks, loading } = useTasks()
+  const { data: tasks = [], isPending } = useTasks()
   const { data: session } = authClient.useSession()
 
   const pendingTasks = tasks.filter((t) => !t.completed)
@@ -57,7 +57,7 @@ const HomePage = () => {
               </p>
             </div>
 
-            {loading ? (
+            {isPending ? (
               <p className="py-8 text-center text-sm text-muted-foreground">
                 Loading...
               </p>

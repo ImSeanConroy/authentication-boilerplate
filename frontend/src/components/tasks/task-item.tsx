@@ -1,6 +1,6 @@
 "use client"
 
-import { type Task } from "@/lib/task-api"
+import { type Task } from "@/lib/api/tasks"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,

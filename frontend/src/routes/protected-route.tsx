@@ -3,12 +3,10 @@ import { Navigate, Outlet } from "react-router-dom"
 import { AUTH_ROUTES } from "./common/route-paths"
 import { Spinner } from "@/components/ui/spinner"
 
-import { TasksContext, useTasksProvider } from "@/lib/use-tasks"
 import { ModalProvider } from "@/context/modal-context"
 
 const ProtectedRoute = () => {
   const { data: session, isPending: isLoading } = authClient.useSession()
-  const tasksValue = useTasksProvider()
 
   const isAuthenticated = session != null
   const user = session?.user
@@ -25,11 +23,9 @@ const ProtectedRoute = () => {
   }
 
   return (
-    <TasksContext.Provider value={tasksValue}>
-      <ModalProvider>
-        <Outlet />
-      </ModalProvider>
-    </TasksContext.Provider>
+    <ModalProvider>
+      <Outlet />
+    </ModalProvider>
   )
 }
 

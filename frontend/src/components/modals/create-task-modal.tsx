@@ -22,9 +22,7 @@ import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"
 import { useModal } from "@/context/modal-context"
-import { createTask } from "@/lib/task-api"
-import { useTasks } from "@/lib/use-tasks"
-import { toast } from "sonner"
+import { useCreateTask, useTaskUsage } from "@/hooks/queries/use-task-queries"
 
 const createTaskSchema = z.object({
   title: z
@@ -38,7 +36,8 @@ type CreateTaskFormValues = z.infer<typeof createTaskSchema>
 
 const CreateTaskModal = () => {
   const { isOpen, onClose, type, onOpen } = useModal()
-  const { fetchTasks, taskLimit, isAtLimit } = useTasks()
+  const { taskLimit, isAtLimit } = useTaskUsage()
+  const createTask = useCreateTask()
   const isModalOpen = isOpen && type === "createTask"
 
   const form = useForm<CreateTaskFormValues>({
@@ -52,16 +51,14 @@ const CreateTaskModal = () => {
   const { isSubmitting } = form.formState
   async function onSubmit(data: CreateTaskFormValues) {
     try {
-      await createTask({
+      await createTask.mutateAsync({
         title: data.title,
         description: data.description || undefined,
       })
-      toast.success("Task created")
       form.reset()
       onClose()
-      await fetchTasks()
     } catch {
-      toast.error("Failed to create task")
+      // Error toast is shown by the query client.
     }
   }
 

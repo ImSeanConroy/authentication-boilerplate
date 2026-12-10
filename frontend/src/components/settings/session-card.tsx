@@ -8,7 +8,7 @@ import BetterAuthButton from "@/components/general/better-auth-button"
 interface SessionCardProps {
   session: Session
   isCurrentSession?: boolean
-  onRevoked?: () => Promise<void>
+  onRevoked?: () => Promise<unknown>
 }
 
 const formatDate = (value: Date | string) => {

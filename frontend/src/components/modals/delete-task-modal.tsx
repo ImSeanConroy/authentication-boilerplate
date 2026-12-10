@@ -1,6 +1,5 @@
 "use client"
 
-import { useState } from "react"
 import {
   Dialog,
   DialogContent,
@@ -12,29 +11,17 @@ import {
 import { Button } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"
 import { useModal } from "@/context/modal-context"
-import { deleteTask } from "@/lib/task-api"
-import { useTasks } from "@/lib/use-tasks"
-import { toast } from "sonner"
+import { useDeleteTask } from "@/hooks/queries/use-task-queries"
 
 const DeleteTaskModal = () => {
   const { isOpen, onClose, type, data } = useModal()
-  const { fetchTasks } = useTasks()
   const isModalOpen = isOpen && type === "deleteTask"
-  const [deleting, setDeleting] = useState(false)
+  const deleteTask = useDeleteTask()
+  const deleting = deleteTask.isPending
 
-  async function handleDelete() {
+  function handleDelete() {
     if (!data?.taskId) return
-    setDeleting(true)
-    try {
-      await deleteTask(data.taskId)
-      toast.success("Task deleted")
-      onClose()
-      await fetchTasks()
-    } catch {
-      toast.error("Failed to delete task")
-    } finally {
-      setDeleting(false)
-    }
+    deleteTask.mutate(data.taskId, { onSuccess: onClose })
   }
 
   return (

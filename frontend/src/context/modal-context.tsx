@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useState } from "react";
 import type { ReactNode } from "react";
-import { type Task } from "@/lib/task-api"
+import { type Task } from "@/lib/api/tasks"
 
 export type SettingsTab = "account" | "security" | "social" | "sessions" | "billing" | "appearance" | "notifications"
 

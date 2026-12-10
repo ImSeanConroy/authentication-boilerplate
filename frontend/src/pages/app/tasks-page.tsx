@@ -1,6 +1,6 @@
 "use client"
 
-import { useTasks } from "@/lib/use-tasks"
+import { useTasks } from "@/hooks/queries/use-task-queries"
 import { useModal } from "@/context/modal-context"
 
 import { SidebarTrigger } from "@/components/ui/sidebar"
@@ -20,11 +20,10 @@ import AllTasks from "@/components/tasks/all-tasks"
 import PendingTasks from "@/components/tasks/pending-tasks"
 
 const TasksPage = () => {
-  const { tasks, loading } = useTasks()
+  const { data: tasks = [], isPending } = useTasks()
   const { onOpen } = useModal()
-  
 
-  if (loading) {
+  if (isPending) {
     return (
       <div className="flex min-h-svh w-full items-center justify-center p-3 sm:p-4 md:p-6">
         <Card className="w-full max-w-2xl">

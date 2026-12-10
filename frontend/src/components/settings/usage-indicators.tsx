@@ -1,9 +1,9 @@
-import { useTasks } from "@/lib/use-tasks"
+import { useTaskUsage } from "@/hooks/queries/use-task-queries"
 import { Progress } from "@/components/ui/progress"
 
 const UsageIndicators = () => {
-  const { tasks, taskLimit, isAtLimit } = useTasks()
-  const taskPercentage = taskLimit === -1 ? 0 : Math.min((tasks.length / taskLimit) * 100, 100)
+  const { taskCount, taskLimit, isAtLimit } = useTaskUsage()
+  const taskPercentage = taskLimit === -1 ? 0 : Math.min((taskCount / taskLimit) * 100, 100)
 
   return (
     <>
@@ -11,7 +11,7 @@ const UsageIndicators = () => {
         <div className="flex items-center justify-between text-xs text-sidebar-foreground/70">
           <span>Tasks</span>
           <span>
-            {tasks.length} / {taskLimit === -1 ? "∞" : taskLimit}
+            {taskCount} / {taskLimit === -1 ? "∞" : taskLimit}
           </span>
         </div>
         <Progress
@@ -23,7 +23,7 @@ const UsageIndicators = () => {
         <div className="flex items-center justify-between text-xs text-sidebar-foreground/70">
           <span>Emails</span>
           <span>
-            {tasks.length} / {taskLimit === -1 ? "∞" : taskLimit}
+            {taskCount} / {taskLimit === -1 ? "∞" : taskLimit}
           </span>
         </div>
         <Progress

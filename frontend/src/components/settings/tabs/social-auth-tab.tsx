@@ -1,7 +1,6 @@
 "use client"
 
-import { useEffect, useMemo, useState } from "react"
-import type { Account } from "better-auth"
+import { useMemo } from "react"
 import { CheckCircle2, Plus, Trash2 } from "lucide-react"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
@@ -17,10 +16,14 @@ import { PROTECTED_ROUTES } from "@/routes/common/route-paths"
 import { authClient } from "@/lib/auth/auth-client"
 import { toFrontendUrl } from "@/lib/auth/auth-urls"
 import LoadingSettings from "../loading-settings"
+import {
+  useLinkedAccounts,
+  useUnlinkAccount,
+} from "@/hooks/queries/use-account-queries"
 
 const SocialAuthTab = () => {
-  const [accounts, setAccounts] = useState<Account[]>([])
-  const [loadingAccounts, setLoadingAccounts] = useState(true)
+  const { data: accounts = [], isPending: loadingAccounts } = useLinkedAccounts()
+  const unlinkAccount = useUnlinkAccount()
 
   const linkedSocialAccounts = useMemo(
     () => accounts.filter((account) => account.providerId !== "credential"),
@@ -28,35 +31,6 @@ const SocialAuthTab = () => {
   )
 
   const canRemoveAccount = accounts.length > 1
-
-  useEffect(() => {
-    let mounted = true
-
-    const loadAccounts = async () => {
-      const result = await authClient.listAccounts()
-      if (!mounted) {
-        return
-      }
-
-      const nextAccounts =
-        "data" in result && Array.isArray(result.data) ? result.data : []
-      setAccounts(nextAccounts)
-      setLoadingAccounts(false)
-    }
-
-    void loadAccounts()
-
-    return () => {
-      mounted = false
-    }
-  }, [])
-
-  const refreshAccounts = async () => {
-    const result = await authClient.listAccounts()
-    const nextAccounts =
-      "data" in result && Array.isArray(result.data) ? result.data : []
-    setAccounts(nextAccounts)
-  }
 
   const linkSocialAccount = async (provider: SupportedOAuthProvider) => {
     const result = await authClient.linkSocial({
@@ -74,31 +48,15 @@ const SocialAuthTab = () => {
     return { error: false }
   }
 
-  const unlinkSocialAccount = async (provider: SupportedOAuthProvider) => {
+  const unlinkSocialAccount = (provider: SupportedOAuthProvider) => {
     const account = linkedSocialAccounts.find(
       (item) => item.providerId === provider
     )
     if (account == null) {
-      return {
-        error: true,
-        message: "Linked account not found",
-      }
+      toast.error("Linked account not found")
+      return
     }
-
-    const result = await authClient.unlinkAccount({
-      accountId: account.accountId,
-      providerId: provider,
-    })
-
-    if (result.error) {
-      return {
-        error: true,
-        message: result.error.message || "Failed to unlink account",
-      }
-    }
-
-    await refreshAccounts()
-    return { error: false, message: "Account unlinked" }
+    unlinkAccount.mutate({ providerId: provider, accountId: account.accountId })
   }
 
   if (loadingAccounts) {
@@ -168,17 +126,8 @@ const SocialAuthTab = () => {
                       size="sm"
                       variant="outline"
                       className="w-24 justify-center"
-                      disabled={!canRemoveAccount}
-                      onClick={async () => {
-                        const result = await unlinkSocialAccount(provider)
-                        if (result.error) {
-                          toast.error(
-                            result.message || "Failed to unlink account"
-                          )
-                        } else {
-                          toast.success(result.message || "Account unlinked")
-                        }
-                      }}
+                      disabled={!canRemoveAccount || unlinkAccount.isPending}
+                      onClick={() => unlinkSocialAccount(provider)}
                     >
                       <Trash2 />
                       Unlink

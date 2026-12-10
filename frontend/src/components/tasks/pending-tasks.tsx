@@ -14,7 +14,7 @@ import {
   Plus,
 } from "lucide-react"
 import type { ModalType } from "@/context/modal-context"
-import type { Task } from "@/lib/task-api"
+import type { Task } from "@/lib/api/tasks"
 
 const PendingTasks = ({ tasks, onOpen }: { tasks: Task[], onOpen: (type: ModalType) => void }) => {
   const completedCount = tasks.filter((t) => t.completed).length

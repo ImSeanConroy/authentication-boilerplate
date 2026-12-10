@@ -24,9 +24,7 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { Button } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"
 import { useModal } from "@/context/modal-context"
-import { updateTask } from "@/lib/task-api"
-import { useTasks } from "@/lib/use-tasks"
-import { toast } from "sonner"
+import { useTasks, useUpdateTask } from "@/hooks/queries/use-task-queries"
 
 const editTaskSchema = z.object({
   title: z
@@ -41,7 +39,8 @@ type EditTaskFormValues = z.infer<typeof editTaskSchema>
 
 const EditTaskModal = () => {
   const { isOpen, onClose, type, data } = useModal()
-  const { tasks, fetchTasks } = useTasks()
+  const { data: tasks = [] } = useTasks()
+  const updateTask = useUpdateTask()
   const isModalOpen = isOpen && type === "editTask"
 
   const form = useForm<EditTaskFormValues>({
@@ -71,17 +70,18 @@ const EditTaskModal = () => {
   async function onSubmit(values: EditTaskFormValues) {
     if (!data?.taskId) return
     try {
-      await updateTask(data.taskId, {
-        title: values.title,
-        description: values.description || undefined,
-        completed: values.completed,
+      await updateTask.mutateAsync({
+        taskId: data.taskId,
+        payload: {
+          title: values.title,
+          description: values.description || undefined,
+          completed: values.completed,
+        },
       })
-      toast.success("Task updated")
       form.reset()
       onClose()
-      await fetchTasks()
     } catch {
-      toast.error("Failed to update task")
+      // Error toast is shown by the query client.
     }
   }
 

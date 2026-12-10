@@ -1,6 +1,5 @@
-import { useTasks } from "@/lib/use-tasks"
+import { useTaskUsage } from "@/hooks/queries/use-task-queries"
 import { useModal } from "@/context/modal-context"
-import { Progress } from "@/components/ui/progress"
 import {
   SidebarGroup,
   SidebarGroupContent,
@@ -10,14 +9,12 @@ import {
 import UsageIndicators from "../settings/usage-indicators"
 
 const NavUsage = () => {
-  const { tasks, taskLimit, isAtLimit } = useTasks()
+  const { taskCount, taskLimit } = useTaskUsage()
   const { state } = useSidebar()
   const { onOpen } = useModal()
   const isCollapsed = state === "collapsed"
 
   if (taskLimit === -1) return null
-
-  const usagePercent = Math.min((tasks.length / taskLimit) * 100, 100)
 
   if (isCollapsed) {
     return (
@@ -25,9 +22,9 @@ const NavUsage = () => {
         <button
           onClick={() => onOpen("settings", { settingPage: "billing" })}
           className="flex size-8 items-center justify-center rounded-md text-[10px] font-medium text-sidebar-foreground/70 hover:bg-sidebar-accent"
-          title={`${tasks.length} / ${taskLimit} tasks used`}
+          title={`${taskCount} / ${taskLimit} tasks used`}
         >
-          {tasks.length}/{taskLimit}
+          {taskCount}/{taskLimit}
         </button>
       </SidebarGroup>
     )

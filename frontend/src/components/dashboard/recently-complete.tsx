@@ -13,7 +13,7 @@ import {
   EmptyTitle,
 } from "@/components/ui/empty"
 import { CalendarClock, PartyPopper } from "lucide-react"
-import type { Task } from "@/lib/task-api"
+import type { Task } from "@/lib/api/tasks"
 import TaskItem from "@/components/tasks/task-item"
 
 const RecentlyCompleted = ({ tasks }: { tasks: Task[] }) => {

@@ -2,7 +2,7 @@
 
 import { useNavigate } from "react-router-dom"
 import { toast } from "sonner"
-import { useEffect, useState } from "react"
+import { useQueryClient } from "@tanstack/react-query"
 import {
   ChevronsUpDown,
   CreditCard,
@@ -31,37 +31,16 @@ import {
 import { authClient } from "@/lib/auth/auth-client"
 import { AUTH_ROUTES } from "@/routes/common/route-paths"
 import { useModal } from "@/context/modal-context"
+import { useActiveSubscription } from "@/hooks/queries/use-subscription-queries"
 
 const NavUser = () => {
   const { isMobile } = useSidebar()
   const { data: session } = authClient.useSession()
   const navigate = useNavigate()
   const { onOpen } = useModal()
-  const [isProPlan, setIsProPlan] = useState(false)
-
-  const userId = session?.user?.id
-
-  useEffect(() => {
-    if (!userId) return
-    let isMounted = true
-    const checkPlan = async () => {
-      const result = await authClient.subscription.list({
-        query: { referenceId: userId },
-      })
-      if (!isMounted) return
-      if (!result.error) {
-        const activeSub = result.data.find(
-          (sub: { status: string }) =>
-            sub.status === "active" || sub.status === "trialing"
-        )
-        setIsProPlan(activeSub?.plan === "pro")
-      }
-    }
-    checkPlan()
-    return () => {
-      isMounted = false
-    }
-  }, [userId])
+  const queryClient = useQueryClient()
+  const { activeSubscription } = useActiveSubscription()
+  const isProPlan = activeSubscription?.plan === "pro"
 
   const user = session?.user
 
@@ -79,6 +58,8 @@ const NavUser = () => {
     if (res.error) {
       toast.error(res.error.message || "Failed to sign out")
     } else {
+      // Drop every cached query so the next account starts clean.
+      queryClient.clear()
       toast.success("Signed out successfully")
       navigate(AUTH_ROUTES.LOGIN)
     }

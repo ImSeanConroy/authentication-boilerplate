@@ -1,9 +1,11 @@
 "use client"
 
 import { authClient } from "@/lib/auth/auth-client"
-import { useCallback, useEffect, useState } from "react"
-import { type Subscription } from "@better-auth/stripe"
 import { toast } from "sonner"
+import {
+  useInvalidateSubscriptions,
+  useSubscriptions,
+} from "@/hooks/queries/use-subscription-queries"
 import { CreditCard, Sparkles } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { STRIPE_PLANS, PLAN_TO_PRICE } from "@/lib/auth/stripe"
@@ -15,48 +17,14 @@ import DropdownWrapper from "@/components/settings/dropdown-wrapper"
 
 export default function SubscriptionsTab() {
   const { data: session } = authClient.useSession()
-  const [subscriptions, setSubscriptions] = useState<Subscription[]>([])
-  const [initialLoading, setInitialLoading] = useState(false)
-  const [error, setError] = useState<string | null>(null)
   const userId = session?.user.id
-
-  const refreshSubscriptions = useCallback(async () => {
-    if (!userId) return
-    const result = await authClient.subscription.list({
-      query: { referenceId: userId },
-    })
-    if (result.error) {
-      setSubscriptions([])
-      toast.error("Failed to refresh subscriptions")
-    } else {
-      setSubscriptions(result.data)
-    }
-  }, [userId])
-
-  useEffect(() => {
-    if (!userId) return
-    let isMounted = true
-    const fetchSubscriptions = async () => {
-      setInitialLoading(true)
-      setError(null)
-      const result = await authClient.subscription.list({
-        query: { referenceId: userId },
-      })
-      if (!isMounted) return
-      if (result.error) {
-        setSubscriptions([])
-        setError("Failed to load subscriptions")
-        toast.error("Failed to load subscriptions")
-      } else {
-        setSubscriptions(result.data)
-      }
-      setInitialLoading(false)
-    }
-    fetchSubscriptions()
-    return () => {
-      isMounted = false
-    }
-  }, [userId])
+  const {
+    data: subscriptions = [],
+    isPending: initialLoading,
+    isError,
+  } = useSubscriptions()
+  const refreshSubscriptions = useInvalidateSubscriptions()
+  const error = isError ? "Failed to load subscriptions" : null
 
   const visibleSubscriptions = userId ? subscriptions : []
   const activeSubscription = visibleSubscriptions.find(

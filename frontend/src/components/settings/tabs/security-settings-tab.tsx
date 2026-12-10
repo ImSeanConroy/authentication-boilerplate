@@ -1,9 +1,7 @@
 "use client"
 
-import { useEffect, useState } from "react"
-import type { Account } from "better-auth"
 import { KeyRound, Shield } from "lucide-react"
-import { authClient } from "@/lib/auth/auth-client"
+import { useLinkedAccounts } from "@/hooks/queries/use-account-queries"
 import ChangePasswordForm from "@/components/settings/forms/change-password-form"
 import SetPasswordButton from "@/components/settings/set-password-button"
 import TwoFactorAuthentication from "@/components/settings/two-factor-authentication"
@@ -22,35 +20,10 @@ const SecuritySettingsTab = ({
   isTwoFactorEnabled,
   onStatusChanged,
 }: SecuritySettingsTabProps) => {
-  const [isLoadingAccounts, setIsLoadingAccounts] = useState(true)
-  const [accounts, setAccounts] = useState<Account[]>([])
+  const { data: accounts = [], isPending: isLoadingAccounts } = useLinkedAccounts()
   const hasPasswordAccount = accounts.some(
     (account) => account.providerId === "credential"
   )
-
-  useEffect(() => {
-    let mounted = true
-
-    const loadAccounts = async () => {
-      const result = await authClient.listAccounts()
-
-      if (!mounted) {
-        return
-      }
-
-      const nextAccounts: Account[] =
-        "data" in result && Array.isArray(result.data) ? result.data : []
-
-      setAccounts(nextAccounts)
-      setIsLoadingAccounts(false)
-    }
-
-    void loadAccounts()
-
-    return () => {
-      mounted = false
-    }
-  }, [])
 
   if (isLoadingAccounts) {
     return <LoadingSettings message="Loading account information" />

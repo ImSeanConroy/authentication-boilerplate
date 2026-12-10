@@ -1,8 +1,11 @@
 "use client"
 
-import { useEffect, useMemo, useState } from "react"
-import type { Session } from "better-auth"
+import { useMemo } from "react"
 import { authClient } from "@/lib/auth/auth-client"
+import {
+  useInvalidateSessions,
+  useSessions,
+} from "@/hooks/queries/use-session-queries"
 import BetterAuthButton from "@/components/general/better-auth-button"
 import LoadingSettings from "@/components/settings/loading-settings"
 import SessionCard from "@/components/settings/session-card"
@@ -16,38 +19,8 @@ interface SessionManagementTabProps {
 const SessionManagementTab = ({
   currentSessionToken,
 }: SessionManagementTabProps) => {
-  const [isLoadingSessions, setIsLoadingSessions] = useState(true)
-  const [sessions, setSessions] = useState<Session[]>([])
-
-  useEffect(() => {
-    let mounted = true
-
-    const loadSessions = async () => {
-      const result = await authClient.listSessions()
-
-      if (!mounted) {
-        return
-      }
-
-      const nextSessions =
-        "data" in result && Array.isArray(result.data) ? result.data : []
-      setSessions(nextSessions)
-      setIsLoadingSessions(false)
-    }
-
-    void loadSessions()
-
-    return () => {
-      mounted = false
-    }
-  }, [])
-
-  const refreshSessions = async () => {
-    const result = await authClient.listSessions()
-    const nextSessions =
-      "data" in result && Array.isArray(result.data) ? result.data : []
-    setSessions(nextSessions)
-  }
+  const { data: sessions = [], isPending: isLoadingSessions } = useSessions()
+  const refreshSessions = useInvalidateSessions()
 
   const currentSession = useMemo(
     () => sessions.find((session) => session.token === currentSessionToken),
