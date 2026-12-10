@@ -59,6 +59,23 @@ export const sessionKeys = {
   list: (userId: string) => [...sessionKeys.all, userId] as const,
 }
 
+export type AdminUserListParams = {
+  page: number
+  search: string
+  searchField: "email" | "name"
+}
+
+export const adminUserKeys = {
+  all: ["admin-users"] as const,
+  list: (params: AdminUserListParams) => [...adminUserKeys.all, "list", params] as const,
+  sessions: (userId: string) => [...adminUserKeys.all, "sessions", userId] as const,
+}
+
+export const adminAccessKeys = {
+  all: ["admin-access"] as const,
+  check: (userId: string) => [...adminAccessKeys.all, userId] as const,
+}
+
 export const accountKeys = {
   all: ["accounts"] as const,
   list: (userId: string) => [...accountKeys.all, userId] as const,

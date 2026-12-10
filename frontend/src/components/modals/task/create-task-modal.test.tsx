@@ -1,7 +1,7 @@
 import { screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { describe, expect, it, vi } from "vitest"
-import CreateTaskModal from "@/components/modals/create-task-modal"
+import CreateTaskModal from "@/components/modals/task/create-task-modal"
 import { useModal } from "@/context/modal-context"
 import { useTaskLimit } from "@/hooks/queries/use-subscription-queries"
 import * as TaskApi from "@/lib/api/tasks"

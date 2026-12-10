@@ -1,5 +1,5 @@
 import { betterAuth } from "better-auth";
-import { twoFactor } from "better-auth/plugins";
+import { admin, twoFactor } from "better-auth/plugins";
 import { drizzleAdapter } from "@better-auth/drizzle-adapter";
 import { stripe } from "@better-auth/stripe";
 import Stripe from "stripe";
@@ -59,6 +59,7 @@ export const auth = betterAuth({
   emailAndPassword: {
     enabled: true,
     requireEmailVerification: true,
+    revokeSessionsOnPasswordReset: true,
     sendResetPassword: async ({ user, url }) => {
       if (url.includes("set-password")) {
         logger.info(`Set password requested for user ${user.email}`);
@@ -97,6 +98,14 @@ export const auth = betterAuth({
   },
   plugins: [
     twoFactor(),
+    admin({
+      defaultRole: "user",
+      adminRoles: ["admin"],
+      adminUserIds: config.ADMIN_USER_IDS,
+      impersonationSessionDuration: 60 * 60,
+      bannedUserMessage:
+        "Your account has been suspended. Please contact support if you believe this is a mistake.",
+    }),
     ...(config.ENABLE_STRIPE_PAYMENT && stripeClient
       ? [
           stripe({

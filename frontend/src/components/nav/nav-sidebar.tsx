@@ -6,6 +6,7 @@ import {
   CheckSquare,
   Command,
   LayoutDashboard,
+  Users,
   // LifeBuoy,
   // Send,
 } from "lucide-react"
@@ -22,7 +23,8 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
-import { PROTECTED_ROUTES } from "@/routes/common/route-paths"
+import { ADMIN_ROUTES, PROTECTED_ROUTES } from "@/routes/common/route-paths"
+import { useIsAdmin } from "@/lib/auth/use-is-admin"
 
 const navMain = [
   {
@@ -33,12 +35,18 @@ const navMain = [
   { title: "Tasks", url: PROTECTED_ROUTES.TASKS, icon: CheckSquare },
 ]
 
+const navAdmin = [
+  { title: "Users", url: ADMIN_ROUTES.USERS, icon: Users },
+]
+
 // const navSecondary = [
 //   { title: "Support", url: PROTECTED_ROUTES.NOT_IMPLEMENTED, icon: LifeBuoy },
 //   { title: "Feedback", url: PROTECTED_ROUTES.NOT_IMPLEMENTED, icon: Send },
 // ]
 
 const NavSidebar = ({ ...props }: React.ComponentProps<typeof Sidebar>) => {
+  const { isAdmin } = useIsAdmin()
+
   return (
     <Sidebar collapsible="icon" variant="inset" {...props}>
       <SidebarHeader>
@@ -61,6 +69,7 @@ const NavSidebar = ({ ...props }: React.ComponentProps<typeof Sidebar>) => {
 
       <SidebarContent className="py-0">
         <NavMain items={navMain} />
+        {isAdmin && <NavMain items={navAdmin} groupLabel="Admin" />}
         <div className="my-auto" />
         {/* <NavSecondary items={navSecondary} /> */}
         <NavUsage />

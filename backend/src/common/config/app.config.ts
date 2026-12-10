@@ -13,6 +13,7 @@ interface AppConfig {
   BACKEND_URL: string;
   SECRET: string;
   TRUSTED_ORIGINS: string[];
+  ADMIN_USER_IDS: string[];
 
   POSTGRES_USER: string;
   POSTGRES_PASSWORD: string;
@@ -67,6 +68,10 @@ const appConfig = (): AppConfig => ({
   TRUSTED_ORIGINS: getEnv("TRUSTED_ORIGINS", "http://localhost:5173")
     .split(",")
     .map((origin) => origin.trim())
+    .filter(Boolean),
+  ADMIN_USER_IDS: getEnv("ADMIN_USER_IDS", "")
+    .split(",")
+    .map((id) => id.trim())
     .filter(Boolean),
 
   POSTGRES_USER: getEnv("POSTGRES_USER"),

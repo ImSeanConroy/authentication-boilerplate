@@ -15,6 +15,7 @@ The application is designed with security, performance, and developer experience
 - User account management and profile settings.
 - Create, update, and delete tasks.
 - Protected routes and role-based access control.
+- Admin dashboard for user management: create, edit, ban/unban, impersonate and delete users, set passwords, and revoke sessions.
 - Responsive user interface built with React, Tailwind CSS, and shadcn/ui.
 - RESTful API powered by Node.js and Express.
 
@@ -211,6 +212,16 @@ The release workflow needs these repository settings (**Settings → Secrets and
 | `VITE_BACKEND_URL` | Variable | Public backend URL, baked into the frontend image |
 | `VITE_ENABLE_GOOGLE_AUTH` | Variable | `true` to show Google sign-in (default `false`) |
 | `VITE_ENABLE_GITHUB_AUTH` | Variable | `true` to show GitHub sign-in (default `false`) |
+## Admin & User Management
+
+Admin features use the Better Auth [admin plugin](https://www.better-auth.com/docs/plugins/admin). After running migrations (`npm run db:migrate`), make an existing user an admin in one of two ways:
+
+- **By email** (from `backend/`): `npm run admin:promote -- you@example.com`
+- **By user ID**: add it to `ADMIN_USER_IDS` (comma-separated) in your backend env. These users are always admins, whatever their role.
+
+Admins see a **Users** item under **Admin** in the sidebar (`/admin/users`). From there they can search and page through users and create, edit, ban/unban, impersonate or delete them. They can also set a user's password or revoke their sessions. While impersonating, a banner at the top of the app lets the admin return to their own account. Impersonation sessions expire after 1 hour.
+
+The backend admin endpoints live under `/api/auth/admin/*` and check permissions themselves. Custom Express routes can use the `requireAdmin` middleware from `src/middleware/auth.middleware.ts`.
 
 ## Contributing
 

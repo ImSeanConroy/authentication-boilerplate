@@ -38,6 +38,7 @@
 - Handle errors appropriately (backend: throw `AppError` subclasses from `utils/app-error.ts`).
 - Keep changes focused and minimal.
 - Data fetching on the frontend goes through TanStack Query hooks; call Better Auth directly for one-off actions and use `authClient.useSession()` for the session (don't wrap it in TanStack Query).
+- Modals live in `frontend/src/components/modals/<feature>/`, are registered in `modals.tsx`, and are opened with `useModal().onOpen(type, data)`; add new types to `ModalType` in `context/modal-context.tsx`. Modals refresh data by invalidating TanStack Query keys, not via callbacks.
 - After changing a route or Zod schema, regenerate the API spec: `cd backend && npm run swagger`.
 - After changing a Drizzle schema, generate a migration: `cd backend && npm run db:generate`.
 - Keep `STRIPE_PLANS` / task limits in sync between `backend/src/lib/auth/stripe.ts` and `frontend/src/lib/auth/stripe.ts`.

@@ -1,14 +1,33 @@
 import { createContext, useCallback, useContext, useState } from "react";
 import type { ReactNode } from "react";
 import { type Task } from "@/lib/api/tasks"
+import type { AdminUser } from "@/lib/auth/admin"
 
 export type SettingsTab = "account" | "security" | "social" | "sessions" | "billing" | "appearance" | "notifications"
 
-export type ModalType = "createTask" | "editTask" | "deleteTask" | "settings" | "onboarding";
+/** Admin modals that act on a user picked from the users table. */
+export type AdminUserModalType =
+  | "editUser"
+  | "resetUserPassword"
+  | "userSessions"
+  | "banUser"
+  | "unbanUser"
+  | "impersonateUser"
+  | "deleteUser";
+
+export type ModalType =
+  | "createTask"
+  | "editTask"
+  | "deleteTask"
+  | "settings"
+  | "onboarding"
+  | "createUser"
+  | AdminUserModalType;
 
 interface ModalDataType {
   taskId?: Task["id"];
   settingPage?: SettingsTab;
+  user?: AdminUser;
 }
 
 /**

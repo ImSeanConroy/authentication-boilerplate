@@ -13,3 +13,7 @@ export const PROTECTED_ROUTES = {
   TASKS: "/tasks",
   NOT_IMPLEMENTED: "/not-implemented",
 } as const;
+
+export const ADMIN_ROUTES = {
+  USERS: "/admin/users",
+} as const;

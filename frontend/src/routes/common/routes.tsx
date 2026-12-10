@@ -7,8 +7,9 @@ import SetPasswordPage from "../../pages/auth/set-password-page";
 import EmailVerificationPage from "../../pages/auth/email-verification-page";
 import HomePage from "../../pages/app/home-page";
 import TasksPage from "../../pages/app/tasks-page";
+import AdminUsersPage from "../../pages/admin/admin-users-page";
 
-import { AUTH_ROUTES, PROTECTED_ROUTES } from "./route-paths";
+import { ADMIN_ROUTES, AUTH_ROUTES, PROTECTED_ROUTES } from "./route-paths";
 import NotImplemented from "@/pages/app/not-implemented";
 
 export const authenticationRoutePaths = [
@@ -25,4 +26,8 @@ export const protectedRoutePaths = [
   { path: PROTECTED_ROUTES.DASHBOARD, element: <HomePage /> },
   { path: PROTECTED_ROUTES.TASKS, element: <TasksPage /> },
   { path: PROTECTED_ROUTES.NOT_IMPLEMENTED, element: <NotImplemented /> },
+];
+
+export const adminRoutePaths = [
+  { path: ADMIN_ROUTES.USERS, element: <AdminUsersPage /> },
 ];
