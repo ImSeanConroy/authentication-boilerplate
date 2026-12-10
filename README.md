@@ -84,11 +84,16 @@ stripe listen --forward-to localhost:3000/api/auth/stripe/webhook
 #### Build Both Backend and Frontend Images
 
 ```bash
-# Build backend image
-docker build -t authentication-backend:latest -f backend/Dockerfile .
+# Build backend image (runtime config comes from environment variables)
+docker build --target production -t authentication-backend:latest backend
 
-# Build frontend image
-docker build -t authentication-frontend:latest -f frontend/Dockerfile .
+# Build frontend image (Vite inlines these at build time)
+docker build --target production -t authentication-frontend:latest \
+  --build-arg VITE_FRONTEND_URL=https://app.example.com \
+  --build-arg VITE_BACKEND_URL=https://api.example.com \
+  --build-arg VITE_ENABLE_GOOGLE_AUTH=false \
+  --build-arg VITE_ENABLE_GITHUB_AUTH=false \
+  frontend
 ```
 
 #### Push to Docker Registry

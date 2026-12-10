@@ -146,11 +146,16 @@ export const auth = betterAuth({
               stripeSubscription,
               user,
             }: {
-              subscription: { plan?: string | null };
-              stripeSubscription: { current_period_end: number };
+              subscription: { plan?: string | null; periodEnd?: Date | null };
+              stripeSubscription: Stripe.Subscription;
               user: { email: string; name?: string | null };
             }) => {
-              const periodEnd = new Date(stripeSubscription.current_period_end * 1000);
+              const itemPeriodEnd = stripeSubscription.items?.data?.[0]?.current_period_end;
+              const periodEnd = itemPeriodEnd
+                ? new Date(itemPeriodEnd * 1000)
+                : subscription.periodEnd
+                  ? new Date(subscription.periodEnd)
+                  : new Date();
               logger.info(`Subscription cancelled: plan=${subscription.plan} user=${user.email} periodEnd=${periodEnd.toISOString()}`, { context: "Stripe" });
               await sendSubscriptionCancelledEmail({
                 user: { email: user.email, name: user.name ?? "there" },
@@ -170,7 +175,7 @@ export const auth = betterAuth({
       // Stricter limits on sensitive auth endpoints
       "/sign-in/email":   { window: 30, max: 5  },
       "/sign-up/email":   { window: 60, max: 5  },
-      "/forget-password": { window: 60, max: 3  },
+      "/request-password-reset": { window: 60, max: 3  },
       "/reset-password":  { window: 60, max: 3  },
       "/verify-email":    { window: 60, max: 5  },
       // No rate limit on read-only session checks

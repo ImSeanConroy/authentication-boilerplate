@@ -1,4 +1,4 @@
-import { and, eq, count, asc } from "drizzle-orm";
+import { and, eq, count, asc, inArray } from "drizzle-orm";
 import { db } from "../db/db.js";
 import { task, subscription } from "../db/schema.js";
 import crypto from "node:crypto";
@@ -13,7 +13,7 @@ const getTaskLimit = async (userId: string): Promise<number> => {
     .where(
       and(
         eq(subscription.referenceId, userId),
-        eq(subscription.status, "active"),
+        inArray(subscription.status, ["active", "trialing"]),
       ),
     )
     .limit(1);
