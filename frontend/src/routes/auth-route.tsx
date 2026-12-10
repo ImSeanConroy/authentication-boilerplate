@@ -9,6 +9,7 @@ const AuthRoute = () => {
   const isAuthenticated = session != null
   const user = session?.user
   const isSetPasswordRoute = location.pathname === AUTH_ROUTES.SET_PASSWORD
+  const isVerificationRoute = location.pathname === AUTH_ROUTES.REQUEST_EMAIL
 
   if (isLoading) {
     return <Spinner />
@@ -18,7 +19,7 @@ const AuthRoute = () => {
     return <Navigate to={PROTECTED_ROUTES.DASHBOARD} replace />
   }
 
-  if (isAuthenticated && !user?.emailVerified && !isSetPasswordRoute) {
+  if (isAuthenticated && !user?.emailVerified && !isSetPasswordRoute && !isVerificationRoute) {
     return <Navigate to={AUTH_ROUTES.REQUEST_EMAIL} replace />
   }
 

@@ -182,13 +182,16 @@ npm run swagger
 
 ## Testing
 
-Backend tests use [Vitest](https://vitest.dev/) and [Supertest](https://github.com/ladjs/supertest) and need no database:
+Both apps use [Vitest](https://vitest.dev/). Backend tests use [Supertest](https://github.com/ladjs/supertest) and frontend tests use [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/); neither needs a database or running server.
 
 ```bash
 cd backend
 npm test               # run once
 npm run test:watch     # re-run on change
 npm run test:coverage  # with coverage report (backend/coverage)
+
+cd ../frontend
+npm test               # same scripts as the backend
 ```
 
 ## Contributing

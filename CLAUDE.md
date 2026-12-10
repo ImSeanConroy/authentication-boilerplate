@@ -48,7 +48,10 @@
   - Route tests mount one router with `createTestApp` and mock auth with `vi.mock("../../src/middleware/auth.middleware.js", () => import("../helpers/mock-auth.js"))`; call `rejectNextRequest()` for 401 cases.
   - Service tests mock Drizzle with `helpers/mock-db.ts`: queue results with `queueResults(...)` in the order queries run, assert with `argsOf(...)` and `renderSql(...)`.
   - Test env vars are set in `backend/vitest.setup.ts`; no database or network is needed.
-- The frontend has no tests yet; check it with `cd frontend && npm run build && npm run lint`.
+- Frontend tests use Vitest + React Testing Library (jsdom), colocated as `*.test.ts(x)` next to the code; helpers live in `frontend/src/test/` (`setup.ts`, `utils.tsx`, `fixtures.ts`).
+  - Run: `cd frontend && npm test` (`npm run test:coverage` for coverage); also run `npm run build && npm run lint`.
+  - Mock the session with `vi.mock("@/lib/auth/auth-client", () => ({ authClient: { useSession: vi.fn() } }))` plus `mockSession(...)`; mock `@/lib/api/*` modules rather than `fetch`.
+  - Render hooks and components that use TanStack Query with `createQueryWrapper` / `renderWithQueryClient`.
 - Add tests for new functionality.
 - Do not claim tests or checks pass unless they have actually been run.
 
