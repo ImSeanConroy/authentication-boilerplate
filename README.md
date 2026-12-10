@@ -164,6 +164,17 @@ npm run dev
 stripe listen --forward-to localhost:3000/api/auth/stripe/webhook
 ```
 
+## API Documentation
+
+Swagger UI is served at `http://localhost:3000/api/docs` (and the raw spec at `/api/docs.json`) outside production.
+
+The spec is generated from the Zod schemas in `backend/src/common/schema` and the `registry.registerPath` calls next to each route. Better Auth endpoints are documented in `backend/src/routes/auth.route.ts`. After changing a route or schema, regenerate `backend/openapi.json`:
+
+```bash
+cd backend
+npm run swagger
+```
+
 ## Contributing
 
 Contributions are welcome. Please open an issue or fork the repository, create a new branch (`feature/your-feature-name`) and submit a pull request for any enhancements or bug fixes.

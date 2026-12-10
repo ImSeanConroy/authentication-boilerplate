@@ -1,54 +1,42 @@
 import { Router } from "express";
+import { z } from "zod";
 import { HTTPSTATUS } from "../common/config/http.config.js";
 import { requireAuth } from "../middleware/auth.middleware.js";
 import { asyncHandler } from "../middleware/async-handler.middleware.js";
+import { authenticated, registry } from "../lib/openapi.js";
+import { errorResponses } from "../common/schema/common.schema.js";
+import {
+  authSessionSchema,
+  authUserSchema,
+} from "../common/schema/auth.schema.js";
 
 const protectedRoutes = Router();
 
-/**
- * @swagger
- * /protected/me:
- *   get:
- *     summary: Get current user information
- *     description: Retrieves the authenticated user's profile and session information
- *     tags:
- *       - User
- *     security:
- *       - bearerAuth: []
- *       - cookieAuth: []
- *     responses:
- *       200:
- *         description: User information retrieved successfully
- *         content:
- *           application/json:
- *             schema:
- *               type: object
- *               properties:
- *                 message:
- *                   type: string
- *                   example: "Authenticated"
- *                 user:
- *                   $ref: '#/components/schemas/User'
- *                 session:
- *                   type: object
- *                   properties:
- *                     id:
- *                       type: string
- *                       format: uuid
- *                     token:
- *                       type: string
- *                     expiresAt:
- *                       type: string
- *                       format: date-time
- *                     createdAt:
- *                       type: string
- *                       format: date-time
- *                     updatedAt:
- *                       type: string
- *                       format: date-time
- *       401:
- *         description: Unauthorized - missing or invalid authentication
- */
+registry.registerPath({
+  method: "get",
+  path: "/protected/me",
+  summary: "Get current user information",
+  description:
+    "Retrieves the authenticated user's profile and session information.",
+  tags: ["User"],
+  security: authenticated,
+  responses: {
+    200: {
+      description: "User information retrieved successfully",
+      content: {
+        "application/json": {
+          schema: z.object({
+            message: z.string().openapi({ example: "Authenticated" }),
+            user: authUserSchema,
+            session: authSessionSchema,
+          }),
+        },
+      },
+    },
+    ...errorResponses.unauthorized,
+    ...errorResponses.tooManyRequests,
+  },
+});
 protectedRoutes.get(
   "/me",
   requireAuth,

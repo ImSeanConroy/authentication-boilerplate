@@ -4,7 +4,7 @@ import {
   createTaskSchema,
   taskIdSchema,
   updateTaskSchema,
-} from "../validation/task.validation.js";
+} from "../common/schema/task.schema.js";
 import { HTTPSTATUS } from "../common/config/http.config.js";
 import { asyncHandler } from "../middleware/async-handler.middleware.js";
 
