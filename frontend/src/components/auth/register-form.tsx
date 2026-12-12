@@ -16,10 +16,9 @@ import { Spinner } from "@/components/ui/spinner"
 import { authClient } from "@/lib/auth/auth-client"
 import { toFrontendUrl } from "@/lib/auth/auth-urls"
 import { toast } from "sonner"
-import { PROTECTED_ROUTES } from "@/routes/common/route-paths"
+import { SETUP_ROUTES } from "@/routes/common/route-paths"
 
 const registerFormSchema = z.object({
-  name: z.string().min(3, { message: "A name is required" }),
   email: z
     .string()
     .min(8, { message: "An email address is required" })
@@ -42,7 +41,6 @@ const RegisterForm = ({ onNeedsEmailVerification }: RegisterFormProps) => {
   const form = useForm<ValidationSchemaType>({
     resolver: zodResolver(registerFormSchema),
     defaultValues: {
-      name: "",
       email: "",
       password: "",
     },
@@ -50,7 +48,12 @@ const RegisterForm = ({ onNeedsEmailVerification }: RegisterFormProps) => {
 
   async function handleRegister(data: ValidationSchemaType) {
     const res = await authClient.signUp.email(
-      { ...data, onboarded: false, callbackURL: toFrontendUrl(PROTECTED_ROUTES.DASHBOARD) },
+      {
+        ...data,
+        name: "",
+        onboarded: false,
+        callbackURL: toFrontendUrl(SETUP_ROUTES.PROFILE),
+      },
       {
         onError: (error) => {
           toast.error(error.error.message || "Failed to sign up")
@@ -66,29 +69,6 @@ const RegisterForm = ({ onNeedsEmailVerification }: RegisterFormProps) => {
   return (
     <form className="space-y-5" onSubmit={form.handleSubmit(handleRegister)}>
       <FieldGroup className="gap-5">
-        <Controller
-          name="name"
-          control={form.control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid} className="gap-2">
-              <FieldLabel htmlFor="form-register-name">Name</FieldLabel>
-              <FieldContent className="gap-2">
-                <Input
-                  {...field}
-                  id="form-register-name"
-                  aria-invalid={fieldState.invalid}
-                  autoComplete="name"
-                  placeholder="Enter your full name"
-                  disabled={form.formState.isSubmitting}
-                />
-                {fieldState.invalid && (
-                  <FieldError errors={[fieldState.error]} />
-                )}
-              </FieldContent>
-            </Field>
-          )}
-        />
-
         <Controller
           name="email"
           control={form.control}

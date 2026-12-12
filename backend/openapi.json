@@ -153,6 +153,24 @@
           "onboarded": {
             "type": "boolean"
           },
+          "username": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "displayUsername": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "bio": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "createdAt": {
             "type": "string",
             "format": "date-time"
@@ -223,7 +241,7 @@
         "properties": {
           "name": {
             "type": "string",
-            "minLength": 1
+            "description": "The app sends an empty name; it is set on the profile setup page."
           },
           "email": {
             "type": "string",
@@ -458,8 +476,45 @@
           },
           "onboarded": {
             "type": "boolean"
+          },
+          "username": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 30
+          },
+          "displayUsername": {
+            "type": "string"
+          },
+          "bio": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 160
           }
         }
+      },
+      "IsUsernameAvailableInput": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "username"
+        ]
+      },
+      "IsUsernameAvailableResponse": {
+        "type": "object",
+        "properties": {
+          "available": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "available"
+        ]
       },
       "ChangeEmailInput": {
         "type": "object",
@@ -997,7 +1052,7 @@
     "/auth/sign-up/email": {
       "post": {
         "summary": "Register a new user with email and password",
-        "description": "Creates an account and sends a verification email. The user must verify their email before signing in. Rate limited to 5 requests per minute.",
+        "description": "Creates an account and sends a verification email. The user must verify their email before signing in, then sets their name and username on the profile setup page. Rate limited to 5 requests per minute.",
         "tags": [
           "Authentication"
         ],
@@ -1520,7 +1575,7 @@
     "/auth/update-user": {
       "post": {
         "summary": "Update the current user's profile",
-        "description": "Updates profile fields such as name, image and the onboarding flag.",
+        "description": "Updates profile fields such as name, image, username, bio and the onboarding flag. Usernames are lowercased, must be 3-30 letters, numbers, underscores or dots, and must be unique.",
         "tags": [
           "Account"
         ],
@@ -1569,6 +1624,47 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/is-username-available": {
+      "post": {
+        "summary": "Check whether a username is free",
+        "description": "Returns `available: false` if another account already uses the username. Invalid usernames return 422.",
+        "tags": [
+          "Account"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IsUsernameAvailableInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Availability",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IsUsernameAvailableResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
                 }
               }
             }

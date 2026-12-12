@@ -1,5 +1,6 @@
 import { betterAuth } from "better-auth";
-import { admin, twoFactor } from "better-auth/plugins";
+import { z } from "zod";
+import { admin, twoFactor, username } from "better-auth/plugins";
 import { drizzleAdapter } from "@better-auth/drizzle-adapter";
 import { stripe } from "@better-auth/stripe";
 import Stripe from "stripe";
@@ -15,6 +16,12 @@ import sendSubscriptionStartedEmail from "../email/subscription-started-email.js
 import sendSubscriptionCancelledEmail from "../email/subscription-cancelled-email.js";
 import sendSubscriptionUpdatedEmail from "../email/subscription-updated-email.js";
 import { logger } from "../../common/config/logger.config.js";
+import {
+  BIO_MAX_LENGTH,
+  USERNAME_MAX_LENGTH,
+  USERNAME_MIN_LENGTH,
+  isValidUsername,
+} from "./username.js";
 
 const stripeClient = config.ENABLE_STRIPE_PAYMENT
   ? new Stripe(config.STRIPE_SECRET_KEY!, { apiVersion: "2026-02-25.clover" })
@@ -28,6 +35,11 @@ if (config.ENABLE_STRIPE_PAYMENT) {
   });
 }
 
+const withGreetingName = <T extends { name: string }>(user: T): T => ({
+  ...user,
+  name: user.name || "there",
+});
+
 export const auth = betterAuth({
   baseURL: config.BACKEND_URL,
   secret: config.SECRET,
@@ -37,7 +49,12 @@ export const auth = betterAuth({
       onboarded: {
         type: "boolean",
         defaultValue: false,
-      }
+      },
+      bio: {
+        type: "string",
+        required: false,
+        validator: { input: z.string().trim().max(BIO_MAX_LENGTH) },
+      },
     },
     changeEmail: {
       enabled: true,
@@ -61,12 +78,13 @@ export const auth = betterAuth({
     requireEmailVerification: true,
     revokeSessionsOnPasswordReset: true,
     sendResetPassword: async ({ user, url }) => {
+      const recipient = withGreetingName(user);
       if (url.includes("set-password")) {
         logger.info(`Set password requested for user ${user.email}`);
-        await sendSetPasswordEmail({ user, url });
+        await sendSetPasswordEmail({ user: recipient, url });
       } else {
         logger.info(`Password reset requested for user ${user.email}`);
-        await sendPasswordResetEmail({ user, url });
+        await sendPasswordResetEmail({ user: recipient, url });
       }
     },
   },
@@ -75,7 +93,7 @@ export const auth = betterAuth({
     sendOnSignUp: true,
     sendVerificationEmail: async ({ user, url }) => {
       logger.info(`Sign up verification email sent to ${user.email}`);
-      await sendEmailVerificationEmail({ user, url });
+      await sendEmailVerificationEmail({ user: withGreetingName(user), url });
     },
   },
   socialProviders: {
@@ -105,6 +123,11 @@ export const auth = betterAuth({
       impersonationSessionDuration: 60 * 60,
       bannedUserMessage:
         "Your account has been suspended. Please contact support if you believe this is a mistake.",
+    }),
+    username({
+      minUsernameLength: USERNAME_MIN_LENGTH,
+      maxUsernameLength: USERNAME_MAX_LENGTH,
+      usernameValidator: isValidUsername,
     }),
     ...(config.ENABLE_STRIPE_PAYMENT && stripeClient
       ? [
@@ -185,6 +208,7 @@ export const auth = betterAuth({
       "/sign-in/email":   { window: 30, max: 5  },
       "/sign-up/email":   { window: 60, max: 5  },
       "/request-password-reset": { window: 60, max: 3  },
+      "/is-username-available": { window: 60, max: 20 },
       "/reset-password":  { window: 60, max: 3  },
       "/verify-email":    { window: 60, max: 5  },
       // No rate limit on read-only session checks

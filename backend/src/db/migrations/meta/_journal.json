@@ -15,6 +15,13 @@
       "when": 1796897260774,
       "tag": "0001_admin_plugin",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796998972941,
+      "tag": "0002_username_profile",
+      "breakpoints": true
     }
   ]
 }

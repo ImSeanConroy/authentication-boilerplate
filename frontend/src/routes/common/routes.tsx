@@ -5,11 +5,12 @@ import ForgotPasswordPage from "../../pages/auth/forgot-password-page";
 import ResetPasswordPage from "../../pages/auth/reset-password-page";
 import SetPasswordPage from "../../pages/auth/set-password-page";
 import EmailVerificationPage from "../../pages/auth/email-verification-page";
+import ProfileSetupPage from "../../pages/auth/profile-setup-page";
 import HomePage from "../../pages/app/home-page";
 import TasksPage from "../../pages/app/tasks-page";
 import AdminUsersPage from "../../pages/admin/admin-users-page";
 
-import { ADMIN_ROUTES, AUTH_ROUTES, PROTECTED_ROUTES } from "./route-paths";
+import { ADMIN_ROUTES, AUTH_ROUTES, PROTECTED_ROUTES, SETUP_ROUTES } from "./route-paths";
 import NotImplemented from "@/pages/app/not-implemented";
 
 export const authenticationRoutePaths = [
@@ -20,6 +21,10 @@ export const authenticationRoutePaths = [
   { path: AUTH_ROUTES.RESET_PASSWORD, element: <ResetPasswordPage /> },
   { path: AUTH_ROUTES.SET_PASSWORD, element: <SetPasswordPage /> },
   { path: AUTH_ROUTES.REQUEST_EMAIL, element: <EmailVerificationPage /> },
+];
+
+export const setupRoutePaths = [
+  { path: SETUP_ROUTES.PROFILE, element: <ProfileSetupPage /> },
 ];
 
 export const protectedRoutePaths = [

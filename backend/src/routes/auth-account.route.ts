@@ -19,6 +19,8 @@ import {
   changePasswordInputSchema,
   deleteUserInputSchema,
   deleteUserResponseSchema,
+  isUsernameAvailableInputSchema,
+  isUsernameAvailableResponseSchema,
   linkSocialInputSchema,
   linkedAccountSchema,
   redirectUrlResponseSchema,
@@ -45,13 +47,27 @@ registry.registerPath({
   method: "post",
   path: `${AUTH_BASE_PATH}/update-user`,
   summary: "Update the current user's profile",
-  description: "Updates profile fields such as name, image and the onboarding flag.",
+  description:
+    "Updates profile fields such as name, image, username, bio and the onboarding flag. Usernames are lowercased, must be 3-30 letters, numbers, underscores or dots, and must be unique.",
   tags: ["Account"],
   security: authenticated,
   request: { body: { required: true, content: jsonContent(updateUserInputSchema) } },
   responses: {
     200: { description: "Profile updated", content: jsonContent(statusResponseSchema) },
     ...accountErrors,
+  },
+});
+
+registry.registerPath({
+  method: "post",
+  path: `${AUTH_BASE_PATH}/is-username-available`,
+  summary: "Check whether a username is free",
+  description: "Returns `available: false` if another account already uses the username. Invalid usernames return 422.",
+  tags: ["Account"],
+  request: { body: { required: true, content: jsonContent(isUsernameAvailableInputSchema) } },
+  responses: {
+    200: { description: "Availability", content: jsonContent(isUsernameAvailableResponseSchema) },
+    ...errorResponses.badRequest,
   },
 });
 

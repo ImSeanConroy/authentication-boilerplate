@@ -1,8 +1,12 @@
-import { adminClient, twoFactorClient } from "better-auth/client/plugins"
+import {
+  adminClient,
+  inferAdditionalFields,
+  twoFactorClient,
+  usernameClient,
+} from "better-auth/client/plugins"
 import { createAuthClient } from "better-auth/react"
 import { stripeClient } from "@better-auth/stripe/client"
 import { AUTH_ROUTES } from "@/routes/common/route-paths"
-import { inferAdditionalFields } from "better-auth/client/plugins";
 import { config } from "@/config"
 
 export const authClient = createAuthClient({
@@ -14,15 +18,20 @@ export const authClient = createAuthClient({
       },
     }),
     adminClient(),
+    usernameClient(),
     stripeClient({
       subscription: true,
     }),
     inferAdditionalFields({
       user: {
         onboarded: {
-          type: "boolean"
-        }
-      }
-  })
+          type: "boolean",
+        },
+        bio: {
+          type: "string",
+          required: false,
+        },
+      },
+    }),
   ],
 })

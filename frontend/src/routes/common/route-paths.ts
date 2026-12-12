@@ -8,6 +8,10 @@ export const AUTH_ROUTES = {
   REQUEST_EMAIL: "/email-verification",
 } as const;
 
+export const SETUP_ROUTES = {
+  PROFILE: "/profile-setup",
+} as const;
+
 export const PROTECTED_ROUTES = {
   DASHBOARD: "/",
   TASKS: "/tasks",

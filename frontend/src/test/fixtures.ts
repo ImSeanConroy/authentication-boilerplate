@@ -20,6 +20,7 @@ export const buildSession = (userOverrides: Record<string, unknown> = {}) => ({
     id: USER_ID,
     name: "Test User",
     email: "test@example.com",
+    username: "testuser",
     emailVerified: true,
     image: null,
     onboarded: true,

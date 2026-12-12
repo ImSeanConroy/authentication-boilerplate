@@ -1,5 +1,10 @@
 import { z } from "zod";
 import { registry } from "../../lib/openapi.js";
+import {
+  BIO_MAX_LENGTH,
+  USERNAME_MAX_LENGTH,
+  USERNAME_MIN_LENGTH,
+} from "../../lib/auth/username.js";
 
 export const authUserSchema = registry.register(
   "AuthUser",
@@ -11,6 +16,9 @@ export const authUserSchema = registry.register(
     emailVerified: z.boolean(),
     twoFactorEnabled: z.boolean().nullable().optional(),
     onboarded: z.boolean(),
+    username: z.string().nullable().optional(),
+    displayUsername: z.string().nullable().optional(),
+    bio: z.string().nullable().optional(),
     createdAt: z.iso.datetime(),
     updatedAt: z.iso.datetime(),
   }),
@@ -33,7 +41,9 @@ export const authSessionSchema = registry.register(
 export const signUpEmailInputSchema = registry.register(
   "SignUpEmailInput",
   z.object({
-    name: z.string().trim().min(1),
+    name: z.string().trim().openapi({
+      description: "The app sends an empty name; it is set on the profile setup page.",
+    }),
     email: z.email(),
     password: z.string().min(8),
     image: z.url().optional(),
@@ -164,7 +174,20 @@ export const updateUserInputSchema = registry.register(
     name: z.string().optional(),
     image: z.string().nullable().optional(),
     onboarded: z.boolean().optional(),
+    username: z.string().min(USERNAME_MIN_LENGTH).max(USERNAME_MAX_LENGTH).optional(),
+    displayUsername: z.string().optional(),
+    bio: z.string().max(BIO_MAX_LENGTH).nullable().optional(),
   }),
+);
+
+export const isUsernameAvailableInputSchema = registry.register(
+  "IsUsernameAvailableInput",
+  z.object({ username: z.string() }),
+);
+
+export const isUsernameAvailableResponseSchema = registry.register(
+  "IsUsernameAvailableResponse",
+  z.object({ available: z.boolean() }),
 );
 
 export const changeEmailInputSchema = registry.register(

@@ -287,6 +287,8 @@ const SettingsModal = () => {
                       user={{
                         name: session.user.name,
                         email: session.user.email,
+                        username: session.user.username ?? "",
+                        bio: session.user.bio ?? "",
                       }}
                       onSaved={async () => {
                         await refetchSession()

@@ -42,7 +42,7 @@ registry.registerPath({
   path: `${AUTH_BASE_PATH}/sign-up/email`,
   summary: "Register a new user with email and password",
   description:
-    "Creates an account and sends a verification email. The user must verify their email before signing in. Rate limited to 5 requests per minute.",
+    "Creates an account and sends a verification email. The user must verify their email before signing in, then sets their name and username on the profile setup page. Rate limited to 5 requests per minute.",
   tags,
   request: { body: { required: true, content: jsonContent(signUpEmailInputSchema) } },
   responses: {
